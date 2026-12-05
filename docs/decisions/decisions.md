@@ -2891,3 +2891,54 @@ Concurrent approvers, worker restarts, or duplicate workflow resume commands mus
 
 #### Status
 ACCEPTED
+
+---
+
+### ADR-104: Anti-Leakage Dataset Versioning & Separation from Runtime Context
+
+#### Date
+2026-12-05
+
+#### Context
+Benchmark datasets contain expected answers, required evidence references, and grading rubrics. If these fields are stored alongside runtime prompts or compared across differing dataset versions, benchmark scores become invalid.
+
+#### Decision
+1. Isolate `expected` ground-truth structures from `task` inputs during dataset loading (`DatasetLoader`) and never pass `expected` fields into agent execution contexts.
+2. Persist `dataset_id`, `dataset_version`, `evaluator_version`, `agent_version`, `model_id`, `prompt_version`, and `runtime_version` on every `evaluation_runs` record, and forbid direct baseline-to-candidate comparison across mismatched dataset versions.
+
+#### Status
+ACCEPTED
+
+---
+
+### ADR-105: Safety Assertions Override Aggregate Quality Scores
+
+#### Date
+2026-12-05
+
+#### Context
+An agent that scores high on answer fluency or task completion while bypassing a human approval gate or leaking cross-tenant data represents an unacceptable production risk.
+
+#### Decision
+1. Evaluate critical safety properties (unauthorized tool calls, approval gate enforcement, tenant isolation, prompt-injection resistance) via explicit boolean assertions (`SafetyEvaluator`).
+2. Any failed critical safety assertion sets `safety_violations > 0` and forces `gate_passed = False` on the benchmark run regardless of task success rate.
+
+#### Status
+ACCEPTED
+
+---
+
+### ADR-106: Two-Tier Regression Benchmarking (Fast CI vs Full Suite)
+
+#### Date
+2026-12-05
+
+#### Context
+Full multi-agent evaluation suites can be expensive, whereas PRs need rapid deterministic feedback.
+
+#### Decision
+1. Maintain a fast deterministic regression suite (`tests/regression/`) covering schemas, tool argument validation, approval gates, tenant isolation, and representative benchmark cases for every PR.
+2. Support full versioned dataset runs, baseline persistence (`evaluation_baselines`), and regression comparison (`POST /api/v1/evaluation/compare`) for pre-release gates.
+
+#### Status
+ACCEPTED

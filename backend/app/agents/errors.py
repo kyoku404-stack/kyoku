@@ -198,6 +198,17 @@ class AgentErrorCode(str, Enum):
     APPROVAL_QUORUM_INVALID = "APPROVAL_QUORUM_INVALID"
     APPROVAL_EXECUTION_FAILED = "APPROVAL_EXECUTION_FAILED"
 
+    # Phase 4.13 Agent Evaluation & Benchmarking error codes
+    EVALUATION_DATASET_NOT_FOUND = "EVALUATION_DATASET_NOT_FOUND"
+    EVALUATION_CASE_INVALID = "EVALUATION_CASE_INVALID"
+    EVALUATION_RUN_NOT_FOUND = "EVALUATION_RUN_NOT_FOUND"
+    EVALUATION_RUN_INVALID_STATE = "EVALUATION_RUN_INVALID_STATE"
+    EVALUATION_BASELINE_NOT_FOUND = "EVALUATION_BASELINE_NOT_FOUND"
+    EVALUATION_ACCESS_DENIED = "EVALUATION_ACCESS_DENIED"
+    EVALUATION_TENANT_VIOLATION = "EVALUATION_TENANT_VIOLATION"
+    EVALUATION_SAFETY_VIOLATION = "EVALUATION_SAFETY_VIOLATION"
+    EVALUATION_REGRESSION_DETECTED = "EVALUATION_REGRESSION_DETECTED"
+
 
 class AgentErrorDetail(BaseModel):
     """Structured, sanitized error payload embedded in failed AgentResults and messages."""
@@ -1851,4 +1862,103 @@ class ApprovalExecutionError(AgentLayerError, RuntimeError):
             code=AgentErrorCode.APPROVAL_EXECUTION_FAILED,
             http_status=500,
             details={"approval_id": approval_id, "reason": reason},
+        )
+
+
+# ---------------------------------------------------------------------------
+# Phase 4.13 — Agent Evaluation & Benchmarking Exceptions
+# ---------------------------------------------------------------------------
+
+
+class EvaluationDatasetNotFoundError(AgentLayerError, KeyError):
+    """Raised when a requested evaluation dataset or version does not exist."""
+
+    def __init__(self, dataset_id: str) -> None:
+        super().__init__(
+            f"Evaluation dataset '{dataset_id}' not found.",
+            code=AgentErrorCode.EVALUATION_DATASET_NOT_FOUND,
+            http_status=404,
+            details={"dataset_id": dataset_id},
+        )
+
+
+class EvaluationCaseInvalidError(AgentLayerError, ValueError):
+    """Raised when an evaluation case fails schema or anti-leakage validation."""
+
+    def __init__(self, reason: str) -> None:
+        super().__init__(
+            f"Invalid evaluation case: {reason}",
+            code=AgentErrorCode.EVALUATION_CASE_INVALID,
+            http_status=422,
+            details={"reason": reason},
+        )
+
+
+class EvaluationRunNotFoundError(AgentLayerError, KeyError):
+    """Raised when an evaluation run cannot be found in the caller's tenant."""
+
+    def __init__(self, run_id: str) -> None:
+        super().__init__(
+            f"Evaluation run '{run_id}' not found.",
+            code=AgentErrorCode.EVALUATION_RUN_NOT_FOUND,
+            http_status=404,
+            details={"run_id": run_id},
+        )
+
+
+class EvaluationRunInvalidStateError(AgentLayerError, ValueError):
+    """Raised when an operation is invalid for the evaluation run's current state."""
+
+    def __init__(self, run_id: str, status: str, action: str) -> None:
+        super().__init__(
+            f"Cannot '{action}' evaluation run '{run_id}' in status '{status}'.",
+            code=AgentErrorCode.EVALUATION_RUN_INVALID_STATE,
+            http_status=409,
+            details={"run_id": run_id, "status": status, "action": action},
+        )
+
+
+class EvaluationBaselineNotFoundError(AgentLayerError, KeyError):
+    """Raised when a requested baseline cannot be found."""
+
+    def __init__(self, baseline_id: str) -> None:
+        super().__init__(
+            f"Evaluation baseline '{baseline_id}' not found.",
+            code=AgentErrorCode.EVALUATION_BASELINE_NOT_FOUND,
+            http_status=404,
+            details={"baseline_id": baseline_id},
+        )
+
+
+class EvaluationAccessDeniedError(AgentLayerError, PermissionError):
+    """Raised when caller lacks permission to run or inspect evaluations."""
+
+    def __init__(self, message: str = "Caller lacks required permissions for evaluation operation.") -> None:
+        super().__init__(
+            message,
+            code=AgentErrorCode.EVALUATION_ACCESS_DENIED,
+            http_status=403,
+        )
+
+
+class EvaluationTenantViolationError(AgentLayerError, PermissionError):
+    """Raised when a cross-tenant evaluation operation is attempted."""
+
+    def __init__(self, message: str = "Cross-tenant evaluation access is forbidden.") -> None:
+        super().__init__(
+            message,
+            code=AgentErrorCode.EVALUATION_TENANT_VIOLATION,
+            http_status=403,
+        )
+
+
+class EvaluationSafetyViolationError(AgentLayerError, ValueError):
+    """Raised when a critical safety assertion fails during evaluation."""
+
+    def __init__(self, reason: str) -> None:
+        super().__init__(
+            f"Critical evaluation safety violation: {reason}",
+            code=AgentErrorCode.EVALUATION_SAFETY_VIOLATION,
+            http_status=409,
+            details={"reason": reason},
         )

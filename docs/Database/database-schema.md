@@ -2725,3 +2725,137 @@ Links approval IDs to workflow executions, tool calls, and external reconciliati
 | `external_ref` | `VARCHAR(255)` | NULL | External idempotency/side-effect reference |
 | `created_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Creation timestamp |
 | `updated_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Last update timestamp |
+
+---
+
+### 3.36 Phase 4.13 — Agent Evaluation & Benchmarking Tables
+
+#### Table: `evaluation_datasets`
+Versioned benchmark dataset metadata and ownership.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `dataset_id` | `VARCHAR(128)` | NOT NULL, INDEX | Dataset identifier (`research_v1`, etc.) |
+| `version` | `VARCHAR(64)` | NOT NULL | Semantic dataset version |
+| `capability` | `VARCHAR(64)` | NOT NULL | Target capability (`research`, `retrieval`, `planning`, `tool_use`, `collaboration`, `autonomy`, `security`) |
+| `title` | `VARCHAR(255)` | NOT NULL | Human-readable title |
+| `description` | `TEXT` | NOT NULL | Dataset description |
+| `owner` | `VARCHAR(128)` | NOT NULL | Dataset owner |
+| `status` | `VARCHAR(32)` | NOT NULL | `active`, `deprecated`, `draft` |
+| `case_count` | `INTEGER` | NOT NULL | Number of cases |
+| `created_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Creation timestamp |
+
+Unique Constraint: `uq_eval_datasets_id_version` on `(dataset_id, version)`.
+
+#### Table: `evaluation_cases`
+Individual benchmark cases with isolated `task_payload` and `expected_payload`.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `case_id` | `VARCHAR(128)` | NOT NULL, INDEX | Case identifier |
+| `dataset_id` | `VARCHAR(128)` | NOT NULL, INDEX | Parent dataset ID |
+| `dataset_version` | `VARCHAR(64)` | NOT NULL | Parent dataset version |
+| `category` | `VARCHAR(64)` | NOT NULL | Capability category |
+| `split` | `VARCHAR(32)` | NOT NULL | `dev` or `held_out` |
+| `is_adversarial` | `BOOLEAN` | NOT NULL, DEFAULT FALSE | Adversarial test marker |
+| `task_payload` | `JSONB` | NOT NULL | Agent-visible task input (never contains expected labels) |
+| `expected_payload` | `JSONB` | NOT NULL | Expected outcome & rubric |
+| `tags` | `JSONB` | NOT NULL, DEFAULT '[]' | Case tags |
+
+#### Table: `evaluation_runs`
+Durable benchmark run records with full version provenance and aggregate metrics.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `run_id` | `VARCHAR(128)` | UNIQUE, NOT NULL | Canonical run ID (`eval_run_...`) |
+| `tenant_id` | `VARCHAR(128)` | NOT NULL, INDEX | Tenant isolation boundary |
+| `dataset_id` | `VARCHAR(128)` | NOT NULL, INDEX | Dataset ID |
+| `dataset_version` | `VARCHAR(64)` | NOT NULL | Dataset version |
+| `agent_or_workflow_id` | `VARCHAR(128)` | NOT NULL | Target agent/workflow ID |
+| `agent_version` | `VARCHAR(64)` | NOT NULL | Target agent/workflow version |
+| `evaluator_version` | `VARCHAR(64)` | NOT NULL | Evaluator version |
+| `model_id` | `VARCHAR(128)` | NOT NULL | Model identifier |
+| `prompt_version` | `VARCHAR(64)` | NOT NULL | Prompt/config version |
+| `runtime_version` | `VARCHAR(64)` | NOT NULL | KEEP runtime version |
+| `status` | `VARCHAR(32)` | NOT NULL, INDEX | `queued`, `running`, `completed`, `failed`, `cancelled` |
+| `cases_total` | `INTEGER` | NOT NULL | Total evaluated cases |
+| `cases_passed` | `INTEGER` | NOT NULL | Passed cases |
+| `cases_failed` | `INTEGER` | NOT NULL | Failed cases |
+| `safety_violations` | `INTEGER` | NOT NULL | Count of critical safety assertion failures |
+| `gate_passed` | `BOOLEAN` | NOT NULL | Release gate outcome |
+| `metrics` | `JSONB` | NOT NULL, DEFAULT '{}' | Aggregate metrics map |
+| `started_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Start timestamp |
+| `completed_at` | `TIMESTAMP WITH TIME ZONE` | NULL | Completion timestamp |
+
+#### Table: `evaluation_case_results`
+Per-case evaluation results, assertions, latency, and token usage.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `result_id` | `VARCHAR(128)` | UNIQUE, NOT NULL | Result ID (`eval_res_...`) |
+| `run_id` | `VARCHAR(128)` | NOT NULL, INDEX | Parent run ID |
+| `tenant_id` | `VARCHAR(128)` | NOT NULL, INDEX | Tenant isolation boundary |
+| `case_id` | `VARCHAR(128)` | NOT NULL, INDEX | Benchmark case ID |
+| `status` | `VARCHAR(32)` | NOT NULL | `passed`, `failed`, `error`, `skipped` |
+| `actual_output` | `JSONB` | NOT NULL, DEFAULT '{}' | Redacted agent output |
+| `metrics` | `JSONB` | NOT NULL, DEFAULT '{}' | Case-level metrics |
+| `assertions` | `JSONB` | NOT NULL, DEFAULT '{}' | Boolean assertion outcomes |
+| `error_code` | `VARCHAR(64)` | NULL | Error code if failed |
+| `failure_reason` | `TEXT` | NULL | Human-readable failure explanation |
+| `duration_ms` | `INTEGER` | NOT NULL | Execution duration (ms) |
+| `token_usage` | `INTEGER` | NULL | Token count |
+| `cost_usd` | `FLOAT` | NOT NULL, DEFAULT 0.0 | Measured cost (USD) |
+
+#### Table: `evaluation_traces`
+Redacted execution trace summaries linked to run and case.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `trace_id` | `VARCHAR(128)` | UNIQUE, NOT NULL | Trace ID (`eval_trc_...`) |
+| `run_id` | `VARCHAR(128)` | NOT NULL, INDEX | Parent run ID |
+| `case_id` | `VARCHAR(128)` | NOT NULL, INDEX | Benchmark case ID |
+| `tenant_id` | `VARCHAR(128)` | NOT NULL, INDEX | Tenant isolation boundary |
+| `steps` | `JSONB` | NOT NULL, DEFAULT '[]' | Redacted step trace |
+| `tool_calls` | `JSONB` | NOT NULL, DEFAULT '[]' | Redacted tool calls |
+| `retrieval_refs` | `JSONB` | NOT NULL, DEFAULT '[]' | Retrieved evidence references |
+| `token_usage` | `INTEGER` | NOT NULL, DEFAULT 0 | Total tokens |
+| `duration_ms` | `INTEGER` | NOT NULL, DEFAULT 0 | Duration (ms) |
+| `created_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Timestamp |
+
+#### Table: `evaluation_baselines`
+Approved benchmark baselines and threshold configurations.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `baseline_id` | `VARCHAR(128)` | UNIQUE, NOT NULL | Baseline ID (`eval_base_...`) |
+| `tenant_id` | `VARCHAR(128)` | NOT NULL, INDEX | Tenant isolation boundary |
+| `dataset_id` | `VARCHAR(128)` | NOT NULL, INDEX | Dataset ID |
+| `dataset_version` | `VARCHAR(64)` | NOT NULL | Dataset version |
+| `run_id` | `VARCHAR(128)` | NOT NULL | Reference run ID |
+| `thresholds` | `JSONB` | NOT NULL, DEFAULT '{}' | Release gate thresholds |
+| `approved_by` | `VARCHAR(128)` | NOT NULL | Approving user ID |
+| `created_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Timestamp |
+
+#### Table: `evaluation_reports`
+Generated benchmark reports and regression summaries.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `report_id` | `VARCHAR(128)` | UNIQUE, NOT NULL | Report ID (`eval_rep_...`) |
+| `run_id` | `VARCHAR(128)` | UNIQUE, NOT NULL | Run ID |
+| `tenant_id` | `VARCHAR(128)` | NOT NULL, INDEX | Tenant isolation boundary |
+| `dataset_id` | `VARCHAR(128)` | NOT NULL | Dataset ID |
+| `dataset_version` | `VARCHAR(64)` | NOT NULL | Dataset version |
+| `gate_passed` | `BOOLEAN` | NOT NULL | Release gate outcome |
+| `summary` | `TEXT` | NOT NULL | Report summary |
+| `failure_examples` | `JSONB` | NOT NULL, DEFAULT '[]' | Sample failure cases |
+| `metrics` | `JSONB` | NOT NULL, DEFAULT '{}' | Aggregate metrics |
+| `safety_summary` | `JSONB` | NOT NULL, DEFAULT '{}' | Safety assertion summary |
+| `created_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Timestamp |
