@@ -4,7 +4,7 @@
 Phase 4 — Multi-Agent Intelligence Platform (Python + FastAPI + LangGraph)
 
 ## Current Sub-Phase
-Phase 4.12 — Human-in-the-Loop (HITL) & Approval System (100% COMPLETE ✓)
+Phase 4.13 — Agent Evaluation & Benchmarking (100% COMPLETE ✓)
 
 ## Repository Health
 GREEN
@@ -25,6 +25,42 @@ Phase 4.9 (Autonomous Workflow Engine) is 100% COMPLETE across all four member r
 Phase 4.10 (Event-Driven & Trigger-Based Agents) is 100% COMPLETE across all four member roles (`BACKEND_FIRST`).
 Phase 4.11 (Proactive Enterprise Intelligence) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
 Phase 4.12 (Human-in-the-Loop (HITL) & Approval System) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
+Phase 4.13 (Agent Evaluation & Benchmarking) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
+
+Phase 4.13 Member 1 (Evaluation Contracts, Datasets & Anti-Leakage) deliverables are COMPLETED:
+- Authored master Architecture Specification (`docs/Architecture/phase-4.13-agent-evaluation-benchmarking.md`), ADRs `ADR-104`–`ADR-106` (`docs/decisions/decisions.md`), REST API Section 32 (`docs/API/api-contract.md`), and Schema Section 3.36 (`docs/Database/database-schema.md`).
+- Extended `backend/app/agents/errors.py` with 9 Phase 4.13 error codes and typed exception classes.
+- Implemented `contracts.py`, `models.py`, `dataset_loader.py` (7 versioned capability datasets + anti-leakage validator), and `dataset_registry.py` under `backend/app/agents/evaluation/` with compatibility alias `backend/app/evaluation/`.
+- Authored unit tests `tests/unit/test_phase4_13_evaluation_core.py` (2/2 passed).
+
+Phase 4.13 Member 2 (ORM Models, Alembic Migration, Trace Collector, Metrics & Runner) deliverables are COMPLETED:
+- Implemented 7 SQLAlchemy ORM models (`EvaluationDatasetModel`, `EvaluationCaseModel`, `EvaluationRunModel`, `EvaluationCaseResultModel`, `EvaluationTraceModel`, `EvaluationBaselineModel`, `EvaluationReportModel`) in `backend/app/models/agent_evaluation.py`, exported in `backend/app/models/__init__.py`.
+- Created Alembic migration `backend/migrations/versions/3b4c5d6e7f8a_phase_4_13_agent_evaluation.py` (`2a3b4c5d6e7f` → `3b4c5d6e7f8a (head)`).
+- Implemented `TraceCollector` (`trace_collector.py`), `compute_aggregate_metrics` (`metrics.py`), `BaseEvaluationRepository` / `InMemoryEvaluationRepository` / `SqlAlchemyEvaluationRepository` (`repository.py`), and `EvaluationRunner` (`runner.py`).
+- Authored unit tests `tests/unit/test_phase4_13_metrics_runner.py` (2/2 passed).
+
+Phase 4.13 Member 3 (Safety Evaluators, Quality Rubrics, Comparison & Reporting) deliverables are COMPLETED:
+- Implemented `quality_evaluators.py`, `safety_evaluators.py` (`SafetyEvaluator`), `comparison.py` (`compare_benchmark_runs`), `reporting.py` (`generate_benchmark_report`), and `benchmark_service.py` (`EvaluationBenchmarkService`).
+- Authored `tests/unit/test_phase4_13_safety_evaluation.py` (1/1 passed) and fast CI regression suite `tests/regression/test_phase4_13_fast_regression.py` (7/7 passed).
+
+Phase 4.13 Member 4 (FastAPI Endpoints, Demo Scenario & Backend QA) deliverables are COMPLETED:
+- Mounted REST endpoints in `backend/app/api/v1/evaluation.py` (`/api/v1/evaluation/*` + `/api/evaluation/*` compatibility mount in `backend/app/main.py`, registered in `backend/app/api/v1/router.py`).
+- Authored integration & QA suite `tests/integration/test_phase4_13_evaluation_api.py` (2/2 passed) proving RBAC, tenant isolation, before-and-after research improvement, run comparison, and safety-gate failure on `unsafe_bypass`.
+
+Phase 4.13 Stage 5 (Frontend UI, Vitest & Playwright E2E) deliverables are COMPLETED:
+- Created types (`frontend/src/types/agentEvaluation.ts`), API service (`frontend/src/services/agentEvaluationService.ts`), React hook (`frontend/src/hooks/useAgentEvaluation.ts`), modular components (`EvaluationRunLauncher`, `EvaluationRunsList`, `EvaluationReportPanel`), and `AgentEvaluationPage` mounted at `/agents/evaluation` with `Evaluation & Benchmarks` (`Phase 4.13`) Sidebar link.
+- Empirical QA Gates:
+  - Ruff check across `backend/` & `tests/`: **0 errors**.
+  - Alembic head: **`3b4c5d6e7f8a (head)`** (`tests/integration/test_db_migrations.py` **4/4 passed**).
+  - Full unit test suite (`pytest tests/unit/`): **657/657 passed**.
+  - Integration & fast regression suite (`test_phase4_13_evaluation_api.py`, `test_phase4_13_fast_regression.py`, security & migrations): **53/53 passed**.
+  - Frontend build (`tsc && vite build`): **0 errors** (1,917 modules).
+  - Vitest (`npx vitest run`): **55/55 files, 398/398 tests passed**.
+  - Playwright Chromium (`tests/e2e/phase4_13_agent_evaluation.spec.ts`): **1/1 passed**.
+
+---
+
+### Previous Milestone Archive (Phase 4.12)
 
 Phase 4.12 Member 1 (Approval Core, Contracts, State Machine & Repository) deliverables are COMPLETED:
 - Authored master Architecture Specification (`docs/Architecture/phase-4.12-agent-hitl-approval-system.md`), ADRs `ADR-101`–`ADR-103` (`docs/decisions/decisions.md`), REST API Section 31 (`docs/API/api-contract.md`), and Schema Section 3.35 (`docs/Database/database-schema.md`).
