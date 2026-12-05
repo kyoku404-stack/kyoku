@@ -7417,3 +7417,18 @@ COMPLETED ✓
 - Extended `backend/app/agents/errors.py` with 12 Phase 4.12 error codes and typed exception classes.
 - Implemented `enums.py`, `contracts.py`, `action_digest.py`, `transitions.py`, `models.py`, and `repository.py` (`BaseApprovalRepository` + `InMemoryApprovalRepository`) under `backend/app/agents/approvals/` with compatibility re-export `backend/app/approvals/`.
 - Authored unit tests `tests/unit/test_phase4_12_approval_core.py` (3/3 passed).
+
+---
+
+### Handoff Entry — Phase 4.12 Member 2: ORM Models, Alembic Migration, Policy Engine & Approval Service
+
+- **Date:** 2026-12-05
+- **Author:** Member 2 (Policy Engine & Security Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.12-agent-hitl-approval-system`
+- **Status:** COMPLETED — Ready for Member 3 (Workflow & Execution Integration)
+
+#### Summary of Deliverables
+- Implemented 5 SQLAlchemy ORM models (`ApprovalRequestModel`, `ApprovalDecisionModel`, `ApprovalAuditEventModel`, `ApprovalNotificationModel`, `ApprovalExecutionLinkModel`) in `backend/app/models/agent_approvals.py`, exported in `backend/app/models/__init__.py`.
+- Created Alembic migration `backend/migrations/versions/2a3b4c5d6e7f_phase_4_12_hitl_approvals.py` (`1f2a3b4c5d6e` → `2a3b4c5d6e7f (head)`), verified via `tests/integration/test_db_migrations.py` (4/4 passed).
+- Implemented `SqlAlchemyApprovalRepository`, `ApprovalPolicyEngine` (`policy.py`), `ApprovalExpiryValidator` (`expiry.py`), `ApprovalNotificationDispatcher` (`notifications.py`), `build_audit_event` (`audit.py`), and `ApprovalService` (`service.py`).
+- Authored unit tests `tests/unit/test_phase4_12_approval_policy.py` (2/2 passed).

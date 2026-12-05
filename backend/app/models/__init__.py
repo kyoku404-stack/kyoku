@@ -1,4 +1,11 @@
 from backend.app.models.activity import ActivityLog
+from backend.app.models.agent_approvals import (
+    ApprovalAuditEventModel,
+    ApprovalDecisionModel,
+    ApprovalExecutionLinkModel,
+    ApprovalNotificationModel,
+    ApprovalRequestModel,
+)
 from backend.app.models.agent_autonomy import (
     AutonomousWorkflowModel,
     AutonomousWorkflowStepModel,
@@ -144,6 +151,11 @@ __all__ = [
     "AgentWorkflowExecution",
     "AgentWorkflowStep",
     "AnalyticsSnapshot",
+    "ApprovalAuditEventModel",
+    "ApprovalDecisionModel",
+    "ApprovalExecutionLinkModel",
+    "ApprovalNotificationModel",
+    "ApprovalRequestModel",
     "AssistantApproval",
     "AssistantReport",
     "AssistantTask",
