@@ -10,6 +10,7 @@ from backend.app.api.v1.agent_workflows import router as agent_workflows_router
 from backend.app.api.v1.agents import router as agents_router
 from backend.app.api.v1.ai import router as ai_router
 from backend.app.api.v1.analytics import router as analytics_router
+from backend.app.api.v1.approvals import router as approvals_router
 from backend.app.api.v1.assistant import router as assistant_router
 from backend.app.api.v1.audit import router as audit_router
 from backend.app.api.v1.auth import router as auth_router
@@ -85,6 +86,7 @@ api_v1_router.include_router(agent_collaboration_router)
 api_v1_router.include_router(autonomous_workflows_router)
 api_v1_router.include_router(triggers_router)
 api_v1_router.include_router(intelligence_router)
+api_v1_router.include_router(approvals_router)
 api_v1_router.include_router(events_router)
 api_v1_router.include_router(security_router)
 api_v1_router.include_router(workflows_router)

@@ -7446,3 +7446,16 @@ COMPLETED ✓
 - Implemented `approval_gate` and `WorkflowApprovalCoordinator` (`backend/app/agents/workflows/approval_gate.py`) for durable workflow pause/resume backed by KEEP's persistent `ApprovalService`.
 - Implemented `ToolExecutionGate` (`backend/app/agents/tools/execution_gate.py`) wrapping Phase 4.6 `KeepToolExecutor` with pre-execution revalidation, action-digest verification, atomic execution claims, and uncertain-outcome reconciliation.
 - Authored unit tests `tests/unit/test_phase4_12_approval_integration.py` (2/2 passed) proving workflow pause/resume, rejection stopping, worker restart recovery via `SqlAlchemyApprovalRepository`, and reconciliation.
+
+---
+
+### Handoff Entry — Phase 4.12 Member 4: FastAPI Endpoints, Demo Scenario & Backend QA
+
+- **Date:** 2026-12-05
+- **Author:** Member 4 (API, Approval Inbox, Audit & QA Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.12-agent-hitl-approval-system`
+- **Status:** COMPLETED — Ready for Stage 5 Frontend UI (`UI_MODE = YES`)
+
+#### Summary of Deliverables
+- Mounted all Phase 4.12 REST endpoints in `backend/app/api/v1/approvals.py` (`/api/v1/approvals/*` + `/api/approvals/*` compatibility mount in `backend/app/main.py`, registered in `backend/app/api/v1/router.py`).
+- Authored integration & QA suite `tests/integration/test_phase4_12_hitl_approvals.py` (3/3 passed) proving RBAC, SoD, cross-tenant isolation, Final Demonstration Scenario (Phase 4.11 policy change → Phase 4.12 pause/approve → worker restart → Phase 4.6 execution gate → audit history & metrics), multi-approver quorum, and cancellation.
