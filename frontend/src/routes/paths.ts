@@ -54,6 +54,7 @@ export const ROUTES = {
   AGENT_AUTONOMY: '/agents/autonomy',
   AGENT_INTELLIGENCE: '/agents/intelligence',
   AGENT_APPROVALS: '/agents/approvals',
+  AGENT_EVALUATION: '/agents/evaluation',
   RESEARCH: '/research',
   NOT_FOUND: '*',
 } as const;
