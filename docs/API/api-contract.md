@@ -5682,3 +5682,19 @@ All intelligence endpoints require JWT authentication, strict tenant scoping, an
 - `GET /api/v1/intelligence/runs/{run_id}` — Inspect a detection run, detector versions, candidate counts, and recorded detector errors (`agent.read`).
 - `POST /api/v1/intelligence/scans` — Request an authorized proactive intelligence scan across supplied or recent observations (`agent.invoke`).
 - `GET /api/v1/intelligence/metrics` — View authorized operational & evaluation metrics (alert volume, duplicate suppression rate, feedback breakdown) (`agent.read`).
+
+---
+
+## 31. Phase 4.12 — Human-in-the-Loop (HITL) & Approval System Endpoints
+
+All approval endpoints require JWT authentication, strict tenant scoping, and `ApiResponse[T]` envelopes. Mounted under `/api/v1/approvals/*` and `/api/approvals/*`.
+
+### 31.1 Approval Inbox & Request Lifecycle
+- `GET /api/v1/approvals` — List approval requests visible to the authenticated user within their tenant, supporting `status`, `risk_level`, `action_type`, and pagination filters (`agent.read`).
+- `POST /api/v1/approvals` — Create a durable approval request with canonical `action_digest` and idempotency key (`agent.invoke`).
+- `GET /api/v1/approvals/metrics` — Retrieve approval latency, pending queue age, status counts, and execution outcomes (`agent.read`).
+- `GET /api/v1/approvals/{approval_id}` — Retrieve permitted approval request details, decisions, and masked payload (`agent.read`).
+- `POST /api/v1/approvals/{approval_id}/approve` — Record an authorized approval decision; advances to `approved` when quorum is satisfied (`agent.manage` or `admin`).
+- `POST /api/v1/approvals/{approval_id}/reject` — Record an authorized rejection decision and terminate approval path (`agent.manage` or `admin`).
+- `POST /api/v1/approvals/{approval_id}/cancel` — Cancel a pending/approved request when permitted by requester or admin (`agent.invoke` / `agent.manage`).
+- `GET /api/v1/approvals/{approval_id}/history` — Retrieve the append-only audit history for the approval request (`agent.read`).

@@ -184,6 +184,20 @@ class AgentErrorCode(str, Enum):
     INTELLIGENCE_DETECTOR_ERROR = "INTELLIGENCE_DETECTOR_ERROR"
     INTELLIGENCE_SCAN_REJECTED = "INTELLIGENCE_SCAN_REJECTED"
 
+    # Phase 4.12 Human-in-the-Loop (HITL) & Approval System error codes
+    APPROVAL_NOT_FOUND = "APPROVAL_NOT_FOUND"
+    APPROVAL_INVALID_TRANSITION = "APPROVAL_INVALID_TRANSITION"
+    APPROVAL_EXPIRED = "APPROVAL_EXPIRED"
+    APPROVAL_ACCESS_DENIED = "APPROVAL_ACCESS_DENIED"
+    APPROVAL_TENANT_VIOLATION = "APPROVAL_TENANT_VIOLATION"
+    APPROVAL_SELF_APPROVAL_FORBIDDEN = "APPROVAL_SELF_APPROVAL_FORBIDDEN"
+    APPROVAL_DUPLICATE_DECISION = "APPROVAL_DUPLICATE_DECISION"
+    APPROVAL_IDEMPOTENCY_CONFLICT = "APPROVAL_IDEMPOTENCY_CONFLICT"
+    APPROVAL_DIGEST_MISMATCH = "APPROVAL_DIGEST_MISMATCH"
+    APPROVAL_POLICY_INVALIDATED = "APPROVAL_POLICY_INVALIDATED"
+    APPROVAL_QUORUM_INVALID = "APPROVAL_QUORUM_INVALID"
+    APPROVAL_EXECUTION_FAILED = "APPROVAL_EXECUTION_FAILED"
+
 
 class AgentErrorDetail(BaseModel):
     """Structured, sanitized error payload embedded in failed AgentResults and messages."""
@@ -1686,4 +1700,155 @@ class IntelligenceScanRejectedError(AgentLayerError, ValueError):
             code=AgentErrorCode.INTELLIGENCE_SCAN_REJECTED,
             http_status=400,
             details={"reason": reason},
+        )
+
+
+# ---------------------------------------------------------------------------
+# Phase 4.12 — Human-in-the-Loop (HITL) & Approval System Exceptions
+# ---------------------------------------------------------------------------
+
+
+class ApprovalNotFoundError(AgentLayerError, KeyError):
+    """Raised when an approval request cannot be found in the caller's tenant."""
+
+    def __init__(self, approval_id: str) -> None:
+        super().__init__(
+            f"Approval request '{approval_id}' not found.",
+            code=AgentErrorCode.APPROVAL_NOT_FOUND,
+            http_status=404,
+            details={"approval_id": approval_id},
+        )
+
+
+class ApprovalInvalidTransitionError(AgentLayerError, ValueError):
+    """Raised when an approval status transition violates the state machine."""
+
+    def __init__(self, approval_id: str, current_status: str, target_status: str) -> None:
+        super().__init__(
+            f"Invalid approval transition for '{approval_id}': '{current_status}' -> '{target_status}'.",
+            code=AgentErrorCode.APPROVAL_INVALID_TRANSITION,
+            http_status=409,
+            details={
+                "approval_id": approval_id,
+                "current_status": current_status,
+                "target_status": target_status,
+            },
+        )
+
+
+class ApprovalExpiredError(AgentLayerError, ValueError):
+    """Raised when an approval request has passed its expiration timestamp."""
+
+    def __init__(self, approval_id: str) -> None:
+        super().__init__(
+            f"Approval request '{approval_id}' has expired.",
+            code=AgentErrorCode.APPROVAL_EXPIRED,
+            http_status=409,
+            details={"approval_id": approval_id},
+        )
+
+
+class ApprovalAccessDeniedError(AgentLayerError, PermissionError):
+    """Raised when an actor is not authorized to view, decide, or cancel an approval."""
+
+    def __init__(self, message: str = "Caller lacks required permissions for approval action.") -> None:
+        super().__init__(
+            message,
+            code=AgentErrorCode.APPROVAL_ACCESS_DENIED,
+            http_status=403,
+        )
+
+
+class ApprovalTenantViolationError(AgentLayerError, PermissionError):
+    """Raised when a cross-tenant approval operation is attempted."""
+
+    def __init__(self, message: str = "Cross-tenant approval access is forbidden.") -> None:
+        super().__init__(
+            message,
+            code=AgentErrorCode.APPROVAL_TENANT_VIOLATION,
+            http_status=403,
+        )
+
+
+class ApprovalSelfApprovalError(AgentLayerError, PermissionError):
+    """Raised when the requester attempts to approve their own request under SoD rules."""
+
+    def __init__(self, approval_id: str, actor_id: str) -> None:
+        super().__init__(
+            f"Self-approval is forbidden for approval '{approval_id}' (actor '{actor_id}').",
+            code=AgentErrorCode.APPROVAL_SELF_APPROVAL_FORBIDDEN,
+            http_status=403,
+            details={"approval_id": approval_id, "actor_id": actor_id},
+        )
+
+
+class ApprovalDuplicateDecisionError(AgentLayerError, ValueError):
+    """Raised when the same approver submits a duplicate decision on an approval."""
+
+    def __init__(self, approval_id: str, approver_id: str) -> None:
+        super().__init__(
+            f"Approver '{approver_id}' has already recorded a decision for '{approval_id}'.",
+            code=AgentErrorCode.APPROVAL_DUPLICATE_DECISION,
+            http_status=409,
+            details={"approval_id": approval_id, "approver_id": approver_id},
+        )
+
+
+class ApprovalIdempotencyConflictError(AgentLayerError, ValueError):
+    """Raised when an idempotency key is reused with different action parameters."""
+
+    def __init__(self, idempotency_key: str) -> None:
+        super().__init__(
+            f"Idempotency key '{idempotency_key}' conflicts with an existing approval request.",
+            code=AgentErrorCode.APPROVAL_IDEMPOTENCY_CONFLICT,
+            http_status=409,
+            details={"idempotency_key": idempotency_key},
+        )
+
+
+class ApprovalDigestMismatchError(AgentLayerError, ValueError):
+    """Raised when action parameters at execution time do not match the approved action digest."""
+
+    def __init__(self, approval_id: str) -> None:
+        super().__init__(
+            f"Action digest mismatch for approval '{approval_id}'; parameters changed after approval.",
+            code=AgentErrorCode.APPROVAL_DIGEST_MISMATCH,
+            http_status=409,
+            details={"approval_id": approval_id},
+        )
+
+
+class ApprovalPolicyInvalidatedError(AgentLayerError, ValueError):
+    """Raised when policy version or rules invalidate a previously approved request."""
+
+    def __init__(self, approval_id: str, reason: str = "Policy invalidated approval.") -> None:
+        super().__init__(
+            f"Approval '{approval_id}' invalidated: {reason}",
+            code=AgentErrorCode.APPROVAL_POLICY_INVALIDATED,
+            http_status=409,
+            details={"approval_id": approval_id, "reason": reason},
+        )
+
+
+class ApprovalQuorumInvalidError(AgentLayerError, ValueError):
+    """Raised when quorum or approval configuration constraints are invalid."""
+
+    def __init__(self, reason: str) -> None:
+        super().__init__(
+            f"Invalid approval quorum configuration: {reason}",
+            code=AgentErrorCode.APPROVAL_QUORUM_INVALID,
+            http_status=422,
+            details={"reason": reason},
+        )
+
+
+class ApprovalExecutionError(AgentLayerError, RuntimeError):
+    """Raised when executing or claiming an approved action fails."""
+
+    def __init__(self, approval_id: str, reason: str) -> None:
+        super().__init__(
+            f"Approved action execution failed for '{approval_id}': {reason}",
+            code=AgentErrorCode.APPROVAL_EXECUTION_FAILED,
+            http_status=500,
+            details={"approval_id": approval_id, "reason": reason},
         )

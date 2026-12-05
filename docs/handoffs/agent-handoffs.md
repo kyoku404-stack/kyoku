@@ -7402,3 +7402,18 @@ COMPLETED ✓
 - Bridged `handle_proactive_event()` to Phase 4.10 events and `/insights/{insight_id}/investigate` to Phase 4.3 `KeepOrchestrationService`.
 - Authored integration & QA suite `tests/integration/test_phase4_11_proactive_intelligence.py` (4/4 passed) proving RBAC, cross-tenant isolation, Recommended First Demonstration, deduplication, restart persistence, and operational metrics.
 - Verified Ruff (0 errors), full unit suite (645/645 passed), and full Phase 4.1–4.11 + migrations + security integration suite (110/110 passed).
+
+---
+
+### Handoff Entry — Phase 4.12 Member 1: Approval Core, Contracts, State Machine & Repository
+
+- **Date:** 2026-12-05
+- **Author:** Member 1 (Approval Core & Persistence Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.12-agent-hitl-approval-system`
+- **Status:** COMPLETED — Ready for Member 2 (Policy Engine, ORM Models & Migrations)
+
+#### Summary of Deliverables
+- Authored `docs/Architecture/phase-4.12-agent-hitl-approval-system.md`, ADRs `ADR-101`–`ADR-103`, API contract §31, and DB schema §3.35.
+- Extended `backend/app/agents/errors.py` with 12 Phase 4.12 error codes and typed exception classes.
+- Implemented `enums.py`, `contracts.py`, `action_digest.py`, `transitions.py`, `models.py`, and `repository.py` (`BaseApprovalRepository` + `InMemoryApprovalRepository`) under `backend/app/agents/approvals/` with compatibility re-export `backend/app/approvals/`.
+- Authored unit tests `tests/unit/test_phase4_12_approval_core.py` (3/3 passed).
