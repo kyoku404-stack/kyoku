@@ -420,6 +420,34 @@ class ApprovalService:
         )
         return updated
 
+    async def mark_execution_uncertain(
+        self,
+        *,
+        approval_id: str,
+        actor: ApprovalSecurityContext,
+        execution_claim_id: str,
+        reason: str,
+    ) -> ApprovalRequestRecord:
+        """Records an uncertain external outcome (e.g. timeout) without prematurely marking failed."""
+        request = await self.get_request(approval_id, actor)
+        link = await self.repository.get_execution_link(approval_id, actor.tenant_id)
+        now = utc_now()
+        await self.repository.upsert_execution_link(
+            ApprovalExecutionLinkRecord(
+                link_id=link.link_id if link else new_link_id(),
+                approval_id=approval_id,
+                tenant_id=actor.tenant_id,
+                workflow_execution_id=request.workflow_execution_id,
+                tool_call_id=request.tool_call_id,
+                execution_claim_id=execution_claim_id,
+                reconciliation_status="uncertain",
+                external_ref=link.external_ref if link else None,
+                created_at=link.created_at if link else now,
+                updated_at=now,
+            )
+        )
+        return request
+
     async def reconcile_uncertain_execution(
         self,
         *,

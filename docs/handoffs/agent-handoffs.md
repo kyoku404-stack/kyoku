@@ -7432,3 +7432,17 @@ COMPLETED ✓
 - Created Alembic migration `backend/migrations/versions/2a3b4c5d6e7f_phase_4_12_hitl_approvals.py` (`1f2a3b4c5d6e` → `2a3b4c5d6e7f (head)`), verified via `tests/integration/test_db_migrations.py` (4/4 passed).
 - Implemented `SqlAlchemyApprovalRepository`, `ApprovalPolicyEngine` (`policy.py`), `ApprovalExpiryValidator` (`expiry.py`), `ApprovalNotificationDispatcher` (`notifications.py`), `build_audit_event` (`audit.py`), and `ApprovalService` (`service.py`).
 - Authored unit tests `tests/unit/test_phase4_12_approval_policy.py` (2/2 passed).
+
+---
+
+### Handoff Entry — Phase 4.12 Member 3: Workflow Approval Gate & Tool Execution Gate
+
+- **Date:** 2026-12-05
+- **Author:** Member 3 (Workflow & Execution Integration Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.12-agent-hitl-approval-system`
+- **Status:** COMPLETED — Ready for Member 4 (FastAPI Endpoints, Audit & QA)
+
+#### Summary of Deliverables
+- Implemented `approval_gate` and `WorkflowApprovalCoordinator` (`backend/app/agents/workflows/approval_gate.py`) for durable workflow pause/resume backed by KEEP's persistent `ApprovalService`.
+- Implemented `ToolExecutionGate` (`backend/app/agents/tools/execution_gate.py`) wrapping Phase 4.6 `KeepToolExecutor` with pre-execution revalidation, action-digest verification, atomic execution claims, and uncertain-outcome reconciliation.
+- Authored unit tests `tests/unit/test_phase4_12_approval_integration.py` (2/2 passed) proving workflow pause/resume, rejection stopping, worker restart recovery via `SqlAlchemyApprovalRepository`, and reconciliation.
