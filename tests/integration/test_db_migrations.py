@@ -59,6 +59,7 @@ class TestDatabaseMigrations:
             "1f2a3b4c5d6e",
             "2a3b4c5d6e7f",
             "3b4c5d6e7f8a",
+            "4c5d6e7f8a9b",
         )
 
     def test_schema_metadata_tables_completeness(self):
@@ -179,6 +180,7 @@ class TestDatabaseMigrations:
             "evaluation_traces",
             "evaluation_baselines",
             "evaluation_reports",
+            "execution_diagnostics",
         }
 
         missing_tables = expected_tables - table_names

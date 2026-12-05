@@ -7556,3 +7556,19 @@ COMPLETED ✓
 - Extended `backend/app/agents/errors.py` with 5 Phase 4.14 error codes and typed exception classes.
 - Implemented `config.py`, `attributes.py` (bounded metric label validator), `redaction.py`, `context.py` (async/worker trace propagation), and `tracing.py` (`KeepTracer` with bounded backpressure & exporter outage resilience) under `backend/app/agents/observability/` with compatibility alias `backend/app/observability/`.
 - Authored unit tests `tests/unit/test_phase4_14_tracing.py` (2/2 passed).
+
+---
+
+### Handoff Entry — Phase 4.14 Member 2: Metrics, ORM Models, Alembic Migration & Dashboards
+
+- **Date:** 2026-12-05
+- **Author:** Member 2 (Metrics & Dashboards Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.14-agent-monitoring-observability`
+- **Status:** COMPLETED — Ready for Member 3 (Structured Logs, Alerts & Health)
+
+#### Summary of Deliverables
+- Implemented `ExecutionDiagnosticModel` (`execution_diagnostics`) in `backend/app/models/agent_observability.py`, exported in `backend/app/models/__init__.py`.
+- Created Alembic migration `backend/migrations/versions/4c5d6e7f8a9b_phase_4_14_agent_observability.py` (`3b4c5d6e7f8a` → `4c5d6e7f8a9b (head)`).
+- Implemented `AgentObservabilityMetrics` (`metrics.py`) with bounded-label Prometheus counters/histograms/gauges and `BaseObservabilityRepository` / `InMemoryObservabilityRepository` / `SqlAlchemyObservabilityRepository` (`repository.py`).
+- Added Prometheus & Grafana operational dashboard configs under `observability/`.
+- Authored unit tests `tests/unit/test_phase4_14_metrics.py` (2/2 passed).

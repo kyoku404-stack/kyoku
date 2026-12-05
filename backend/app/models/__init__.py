@@ -45,6 +45,7 @@ from backend.app.models.agent_memory import (
     MemoryProposalModel,
     MemoryVersionModel,
 )
+from backend.app.models.agent_observability import ExecutionDiagnosticModel
 from backend.app.models.agent_plan import (
     AgentPlan,
     AgentPlanEvent,
@@ -202,6 +203,7 @@ __all__ = [
     "EvaluationTraceModel",
     "EventAuditLogModel",
     "EventDeliveryModel",
+    "ExecutionDiagnosticModel",
     "IngestionJob",
     "IntelligenceAuditEventModel",
     "IntelligenceEvidenceModel",
