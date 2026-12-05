@@ -5715,3 +5715,19 @@ All evaluation endpoints require JWT authentication, strict tenant scoping, and 
 - `GET /api/v1/evaluation/benchmarks` — List registered benchmarks, thresholds, and baselines (`agent.view`).
 - `POST /api/v1/evaluation/compare` — Compare a candidate run against a baseline run and detect regressions (`agent.view`).
 - `GET /api/v1/evaluation/metrics` — Retrieve supported metric definitions and release thresholds (`agent.view`).
+
+---
+
+## 33. Phase 4.14 — Agent Monitoring & Observability Endpoints
+
+All operational observability endpoints require JWT authentication, strict tenant scoping, and `ApiResponse[T]` envelopes. Mounted under `/api/v1/observability/*` and `/api/observability/*`.
+
+### 33.1 Operational Overview, Diagnostics, Traces & Alerts
+- `GET /api/v1/observability/overview` — Return platform health, throughput, p95 latency, error rate, token usage, and active alert summary (`agent.view`).
+- `GET /api/v1/observability/executions/{execution_id}` — Return execution status, timing, error category, and diagnostic trace references (`agent.view`).
+- `GET /api/v1/observability/executions/{execution_id}/events` — Retrieve correlated, redacted execution events and structured logs (`agent.view`).
+- `GET /api/v1/observability/traces/{trace_id}` — Retrieve tenant-scoped distributed trace and child spans (`agent.view`).
+- `GET /api/v1/observability/agents/{agent_id}/metrics` — Return performance metrics (throughput, latency, retries, error rate) for an agent (`agent.view`).
+- `GET /api/v1/observability/dependencies` — Return dependency health and error summaries (`agent.view`).
+- `GET /api/v1/observability/alerts` — List deduplicated operational alerts visible to the caller's tenant (`agent.view`).
+- `GET /api/v1/observability/health` — Return application and telemetry subsystem health (`agent.view`).

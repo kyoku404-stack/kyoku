@@ -2942,3 +2942,53 @@ Full multi-agent evaluation suites can be expensive, whereas PRs need rapid dete
 
 #### Status
 ACCEPTED
+
+---
+
+### ADR-107: Non-Blocking Bounded Telemetry Export & Authoritative Business State
+
+#### Date
+2026-12-05
+
+#### Context
+Observability exporters (OTLP/Tempo/Prometheus/Loki) can experience transient network outages or backpressure. Workflow execution and business state persistence must never fail because telemetry export is unavailable.
+
+#### Decision
+1. Wrap telemetry export in bounded queues with non-blocking drop-oldest backpressure and exception isolation (`KeepTracer`).
+2. Keep authoritative execution state in KEEP's relational database (`agent_executions`, `execution_diagnostics`, `approval_requests`) so business state remains intact during telemetry outages.
+
+#### Status
+ACCEPTED
+
+---
+
+### ADR-108: Bounded Prometheus Metric Labels & Mandatory Telemetry Redaction
+
+#### Date
+2026-12-05
+
+#### Context
+Unbounded labels (`trace_id`, `user_id`, `execution_id`, `document_id`) cause Prometheus cardinality explosions, while unredacted spans or logs risk leaking secrets and tenant-confidential arguments.
+
+#### Decision
+1. Enforce a strict allowlist of bounded metric labels (`workflow_id`, `agent_id`, `tool_id`, `outcome`, `model_id`, `dependency`) via `validate_metric_labels()`.
+2. Run `redact_telemetry_payload()` on all span attributes, tool-call summaries, and structured JSON log extras prior to storage or export.
+
+#### Status
+ACCEPTED
+
+---
+
+### ADR-109: Event-Based Representation of Long HITL Approval Waits
+
+#### Date
+2026-12-05
+
+#### Context
+Human-in-the-loop approvals (Phase 4.12) can pause workflows for minutes or hours. Keeping an in-memory OpenTelemetry span open across an indefinite human pause leaks resources and breaks across worker restarts.
+
+#### Decision
+1. Record an explicit `approval.wait_started` span event with `keep.approval_id` when pausing, close the pre-approval span cleanly, and link the resumed execution span back to the original `trace_id` via persisted `execution_diagnostics`.
+
+#### Status
+ACCEPTED

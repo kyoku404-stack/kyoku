@@ -209,6 +209,13 @@ class AgentErrorCode(str, Enum):
     EVALUATION_SAFETY_VIOLATION = "EVALUATION_SAFETY_VIOLATION"
     EVALUATION_REGRESSION_DETECTED = "EVALUATION_REGRESSION_DETECTED"
 
+    # Phase 4.14 Agent Monitoring & Observability error codes
+    OBSERVABILITY_TRACE_NOT_FOUND = "OBSERVABILITY_TRACE_NOT_FOUND"
+    OBSERVABILITY_EXECUTION_NOT_FOUND = "OBSERVABILITY_EXECUTION_NOT_FOUND"
+    OBSERVABILITY_ACCESS_DENIED = "OBSERVABILITY_ACCESS_DENIED"
+    OBSERVABILITY_TENANT_VIOLATION = "OBSERVABILITY_TENANT_VIOLATION"
+    OBSERVABILITY_EXPORTER_UNAVAILABLE = "OBSERVABILITY_EXPORTER_UNAVAILABLE"
+
 
 class AgentErrorDetail(BaseModel):
     """Structured, sanitized error payload embedded in failed AgentResults and messages."""
@@ -1961,4 +1968,55 @@ class EvaluationSafetyViolationError(AgentLayerError, ValueError):
             code=AgentErrorCode.EVALUATION_SAFETY_VIOLATION,
             http_status=409,
             details={"reason": reason},
+        )
+
+
+# ---------------------------------------------------------------------------
+# Phase 4.14 — Agent Monitoring & Observability Exceptions
+# ---------------------------------------------------------------------------
+
+
+class ObservabilityTraceNotFoundError(AgentLayerError, KeyError):
+    """Raised when a trace cannot be found in the caller's tenant."""
+
+    def __init__(self, trace_id: str) -> None:
+        super().__init__(
+            f"Trace '{trace_id}' not found.",
+            code=AgentErrorCode.OBSERVABILITY_TRACE_NOT_FOUND,
+            http_status=404,
+            details={"trace_id": trace_id},
+        )
+
+
+class ObservabilityExecutionNotFoundError(AgentLayerError, KeyError):
+    """Raised when execution diagnostics cannot be found in the caller's tenant."""
+
+    def __init__(self, execution_id: str) -> None:
+        super().__init__(
+            f"Execution diagnostics for '{execution_id}' not found.",
+            code=AgentErrorCode.OBSERVABILITY_EXECUTION_NOT_FOUND,
+            http_status=404,
+            details={"execution_id": execution_id},
+        )
+
+
+class ObservabilityAccessDeniedError(AgentLayerError, PermissionError):
+    """Raised when caller lacks permission for operational observability access."""
+
+    def __init__(self, message: str = "Caller lacks required observability permissions.") -> None:
+        super().__init__(
+            message,
+            code=AgentErrorCode.OBSERVABILITY_ACCESS_DENIED,
+            http_status=403,
+        )
+
+
+class ObservabilityTenantViolationError(AgentLayerError, PermissionError):
+    """Raised when a cross-tenant observability query is attempted."""
+
+    def __init__(self, message: str = "Cross-tenant observability access is forbidden.") -> None:
+        super().__init__(
+            message,
+            code=AgentErrorCode.OBSERVABILITY_TENANT_VIOLATION,
+            http_status=403,
         )

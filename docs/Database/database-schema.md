@@ -2859,3 +2859,29 @@ Generated benchmark reports and regression summaries.
 | `metrics` | `JSONB` | NOT NULL, DEFAULT '{}' | Aggregate metrics |
 | `safety_summary` | `JSONB` | NOT NULL, DEFAULT '{}' | Safety assertion summary |
 | `created_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Timestamp |
+
+---
+
+### 3.37 Phase 4.14 — Agent Monitoring & Observability Tables
+
+#### Table: `execution_diagnostics`
+Lightweight durable link connecting KEEP execution/workflow IDs to distributed trace IDs, service versions, and outcomes without duplicating every span in PostgreSQL.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `diagnostic_id` | `VARCHAR(128)` | UNIQUE, NOT NULL | Diagnostic record ID (`diag_...`) |
+| `tenant_id` | `VARCHAR(128)` | NOT NULL, INDEX | Tenant isolation boundary |
+| `execution_id` | `VARCHAR(128)` | NOT NULL, INDEX | Agent/workflow execution ID |
+| `workflow_execution_id` | `VARCHAR(128)` | NULL, INDEX | Parent workflow execution ID |
+| `agent_id` | `VARCHAR(128)` | NULL, INDEX | Primary agent identifier |
+| `trace_id` | `VARCHAR(128)` | NOT NULL, INDEX | Distributed trace ID |
+| `service_version` | `VARCHAR(64)` | NOT NULL | Service/agent release version |
+| `started_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Execution start timestamp |
+| `completed_at` | `TIMESTAMP WITH TIME ZONE` | NULL | Execution completion timestamp |
+| `duration_ms` | `INTEGER` | NOT NULL, DEFAULT 0 | Total duration in milliseconds |
+| `retry_count` | `INTEGER` | NOT NULL, DEFAULT 0 | Recorded retry count |
+| `token_usage` | `INTEGER` | NOT NULL, DEFAULT 0 | Total token usage |
+| `outcome` | `VARCHAR(32)` | NOT NULL | `running`, `succeeded`, `failed`, `awaiting_approval`, `timed_out`, `cancelled` |
+| `error_code` | `VARCHAR(64)` | NULL | Sanitized error code |
+| `created_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Record creation timestamp |
