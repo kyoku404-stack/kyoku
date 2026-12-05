@@ -66,6 +66,11 @@ const IntelligenceFeedPage = lazy(() =>
     default: m.IntelligenceFeedPage,
   }))
 );
+const ApprovalInboxPage = lazy(() =>
+  import('@/pages/ApprovalInboxPage').then((m) => ({
+    default: m.ApprovalInboxPage,
+  }))
+);
 const DashboardPage = lazy(() =>
 
   import('@/pages/DashboardPage').then((m) => ({ default: m.DashboardPage }))
@@ -498,6 +503,14 @@ export const router = createBrowserRouter([
         element: (
           <SuspenseWrapper>
             <IntelligenceFeedPage />
+          </SuspenseWrapper>
+        ),
+      },
+      {
+        path: 'agents/approvals',
+        element: (
+          <SuspenseWrapper>
+            <ApprovalInboxPage />
           </SuspenseWrapper>
         ),
       },

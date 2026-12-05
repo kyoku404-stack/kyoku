@@ -57,6 +57,7 @@ class TestDatabaseMigrations:
             "9d0e1f2a3b4c",
             "0e1f2a3b4c5d",
             "1f2a3b4c5d6e",
+            "2a3b4c5d6e7f",
         )
 
     def test_schema_metadata_tables_completeness(self):
@@ -165,6 +166,11 @@ class TestDatabaseMigrations:
             "intelligence_feedback",
             "intelligence_suppressions",
             "intelligence_audit_events",
+            "approval_requests",
+            "approval_decisions",
+            "approval_audit_events",
+            "approval_notifications",
+            "approval_execution_links",
         }
 
         missing_tables = expected_tables - table_names

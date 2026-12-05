@@ -7402,3 +7402,73 @@ COMPLETED ✓
 - Bridged `handle_proactive_event()` to Phase 4.10 events and `/insights/{insight_id}/investigate` to Phase 4.3 `KeepOrchestrationService`.
 - Authored integration & QA suite `tests/integration/test_phase4_11_proactive_intelligence.py` (4/4 passed) proving RBAC, cross-tenant isolation, Recommended First Demonstration, deduplication, restart persistence, and operational metrics.
 - Verified Ruff (0 errors), full unit suite (645/645 passed), and full Phase 4.1–4.11 + migrations + security integration suite (110/110 passed).
+
+---
+
+### Handoff Entry — Phase 4.12 Member 1: Approval Core, Contracts, State Machine & Repository
+
+- **Date:** 2026-12-05
+- **Author:** Member 1 (Approval Core & Persistence Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.12-agent-hitl-approval-system`
+- **Status:** COMPLETED — Ready for Member 2 (Policy Engine, ORM Models & Migrations)
+
+#### Summary of Deliverables
+- Authored `docs/Architecture/phase-4.12-agent-hitl-approval-system.md`, ADRs `ADR-101`–`ADR-103`, API contract §31, and DB schema §3.35.
+- Extended `backend/app/agents/errors.py` with 12 Phase 4.12 error codes and typed exception classes.
+- Implemented `enums.py`, `contracts.py`, `action_digest.py`, `transitions.py`, `models.py`, and `repository.py` (`BaseApprovalRepository` + `InMemoryApprovalRepository`) under `backend/app/agents/approvals/` with compatibility re-export `backend/app/approvals/`.
+- Authored unit tests `tests/unit/test_phase4_12_approval_core.py` (3/3 passed).
+
+---
+
+### Handoff Entry — Phase 4.12 Member 2: ORM Models, Alembic Migration, Policy Engine & Approval Service
+
+- **Date:** 2026-12-05
+- **Author:** Member 2 (Policy Engine & Security Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.12-agent-hitl-approval-system`
+- **Status:** COMPLETED — Ready for Member 3 (Workflow & Execution Integration)
+
+#### Summary of Deliverables
+- Implemented 5 SQLAlchemy ORM models (`ApprovalRequestModel`, `ApprovalDecisionModel`, `ApprovalAuditEventModel`, `ApprovalNotificationModel`, `ApprovalExecutionLinkModel`) in `backend/app/models/agent_approvals.py`, exported in `backend/app/models/__init__.py`.
+- Created Alembic migration `backend/migrations/versions/2a3b4c5d6e7f_phase_4_12_hitl_approvals.py` (`1f2a3b4c5d6e` → `2a3b4c5d6e7f (head)`), verified via `tests/integration/test_db_migrations.py` (4/4 passed).
+- Implemented `SqlAlchemyApprovalRepository`, `ApprovalPolicyEngine` (`policy.py`), `ApprovalExpiryValidator` (`expiry.py`), `ApprovalNotificationDispatcher` (`notifications.py`), `build_audit_event` (`audit.py`), and `ApprovalService` (`service.py`).
+- Authored unit tests `tests/unit/test_phase4_12_approval_policy.py` (2/2 passed).
+
+---
+
+### Handoff Entry — Phase 4.12 Member 3: Workflow Approval Gate & Tool Execution Gate
+
+- **Date:** 2026-12-05
+- **Author:** Member 3 (Workflow & Execution Integration Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.12-agent-hitl-approval-system`
+- **Status:** COMPLETED — Ready for Member 4 (FastAPI Endpoints, Audit & QA)
+
+#### Summary of Deliverables
+- Implemented `approval_gate` and `WorkflowApprovalCoordinator` (`backend/app/agents/workflows/approval_gate.py`) for durable workflow pause/resume backed by KEEP's persistent `ApprovalService`.
+- Implemented `ToolExecutionGate` (`backend/app/agents/tools/execution_gate.py`) wrapping Phase 4.6 `KeepToolExecutor` with pre-execution revalidation, action-digest verification, atomic execution claims, and uncertain-outcome reconciliation.
+- Authored unit tests `tests/unit/test_phase4_12_approval_integration.py` (2/2 passed) proving workflow pause/resume, rejection stopping, worker restart recovery via `SqlAlchemyApprovalRepository`, and reconciliation.
+
+---
+
+### Handoff Entry — Phase 4.12 Member 4: FastAPI Endpoints, Demo Scenario & Backend QA
+
+- **Date:** 2026-12-05
+- **Author:** Member 4 (API, Approval Inbox, Audit & QA Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.12-agent-hitl-approval-system`
+- **Status:** COMPLETED — Ready for Stage 5 Frontend UI (`UI_MODE = YES`)
+
+#### Summary of Deliverables
+- Mounted all Phase 4.12 REST endpoints in `backend/app/api/v1/approvals.py` (`/api/v1/approvals/*` + `/api/approvals/*` compatibility mount in `backend/app/main.py`, registered in `backend/app/api/v1/router.py`).
+- Authored integration & QA suite `tests/integration/test_phase4_12_hitl_approvals.py` (3/3 passed) proving RBAC, SoD, cross-tenant isolation, Final Demonstration Scenario (Phase 4.11 policy change → Phase 4.12 pause/approve → worker restart → Phase 4.6 execution gate → audit history & metrics), multi-approver quorum, and cancellation.
+
+---
+
+### Handoff Entry — Phase 4.12 Stage 5: Frontend Approval Inbox UI, Vitest & Playwright E2E
+
+- **Date:** 2026-12-05
+- **Author:** Stage 5 Frontend Lead
+- **Branch:** `agent/ai-lead/feature/phase-4.12-agent-hitl-approval-system`
+- **Status:** COMPLETED — Phase 4.12 100% Ready for Review & Merge
+
+#### Summary of Deliverables
+- Implemented `frontend/src/types/hitlApprovals.ts`, `frontend/src/services/hitlApprovalService.ts`, `frontend/src/hooks/useHitlApprovals.ts`, `frontend/src/components/approvals/{ApprovalMetricsBar,ApprovalInboxList,ApprovalDetailPanel}.tsx`, and `frontend/src/pages/ApprovalInboxPage.tsx` mounted at `/agents/approvals` with `Approval Inbox` (`Phase 4.12`) Sidebar link.
+- Verified `tsc && vite build` (0 errors, 1,911 modules), Vitest (`54/54` files, `397/397` tests passed), and Playwright Chromium (`tests/e2e/phase4_12_hitl_approvals.spec.ts`, `1/1` passed).

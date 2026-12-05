@@ -2615,3 +2615,113 @@ Append-only audit trail for candidate creation, validation, publication, suppres
 | `reason` | `TEXT` | NULL | Explanation |
 | `details` | `JSONB` | NOT NULL, DEFAULT '{}' | Sanitized diagnostic metadata |
 | `created_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Audit timestamp |
+
+---
+
+### 3.35 Phase 4.12 — Human-in-the-Loop (HITL) & Approval System Tables
+
+#### Table: `approval_requests`
+Durable approval requests with tenant isolation, canonical `action_digest`, optimistic version, and execution claim tracking.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `approval_id` | `VARCHAR(128)` | UNIQUE, NOT NULL | Canonical approval ID (`apr_...`) |
+| `tenant_id` | `VARCHAR(128)` | NOT NULL, INDEX | Tenant isolation boundary |
+| `requester_id` | `VARCHAR(128)` | NOT NULL, INDEX | Authenticated requester user ID |
+| `workflow_execution_id` | `VARCHAR(128)` | NULL, INDEX | Originating workflow execution ID |
+| `tool_call_id` | `VARCHAR(128)` | NULL, INDEX | Originating tool call ID |
+| `action_type` | `VARCHAR(128)` | NOT NULL, INDEX | Protected action/tool identifier |
+| `action_summary` | `TEXT` | NOT NULL | Human-readable action summary |
+| `action_digest` | `VARCHAR(128)` | NOT NULL, INDEX | Canonical SHA-256 digest of action & arguments |
+| `action_payload` | `JSONB` | NOT NULL, DEFAULT '{}' | Validated (and masked) action payload |
+| `evidence_refs` | `JSONB` | NOT NULL, DEFAULT '[]' | Supporting evidence references |
+| `reason` | `TEXT` | NOT NULL | Justification for approval request |
+| `risk_level` | `VARCHAR(32)` | NOT NULL | `low`, `medium`, `high`, `critical` |
+| `policy_version` | `VARCHAR(64)` | NOT NULL | Policy version evaluated at creation |
+| `status` | `VARCHAR(32)` | NOT NULL, INDEX | Lifecycle status (`pending`, `approved`, `rejected`, `expired`, `cancelled`, `executing`, `executed`, `failed`, `invalidated`) |
+| `required_approvals` | `INTEGER` | NOT NULL, CHECK (>= 1) | Required quorum count |
+| `allowed_approver_roles` | `JSONB` | NOT NULL, DEFAULT '[]' | Authorized approver role list |
+| `target_resource_ref` | `VARCHAR(255)` | NULL | Target document/resource reference |
+| `action_version` | `VARCHAR(64)` | NULL | Target version at request time |
+| `idempotency_key` | `VARCHAR(255)` | NOT NULL | Tenant-scoped idempotency key |
+| `version` | `INTEGER` | NOT NULL, DEFAULT 1 | Optimistic concurrency version |
+| `execution_claim_id` | `VARCHAR(128)` | NULL | Atomic execution claim token |
+| `execution_outcome` | `JSONB` | NULL | Persisted execution result or error |
+| `created_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Creation timestamp |
+| `expires_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, INDEX | Expiration deadline |
+| `decided_at` | `TIMESTAMP WITH TIME ZONE` | NULL | Quorum completion or rejection timestamp |
+| `executed_at` | `TIMESTAMP WITH TIME ZONE` | NULL | Execution completion timestamp |
+
+Indexes & Constraints:
+- `uq_approval_requests_tenant_idempotency` on `(tenant_id, idempotency_key)`
+- `ix_approval_requests_tenant_status` on `(tenant_id, status)`
+- `ix_approval_requests_tenant_created` on `(tenant_id, created_at)`
+- `ix_approval_requests_pending_expiry` on `(status, expires_at)`
+
+#### Table: `approval_decisions`
+Individual approve/reject decisions supporting multi-approver quorum and duplicate prevention.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `decision_id` | `VARCHAR(128)` | UNIQUE, NOT NULL | Decision identifier (`apd_...`) |
+| `approval_id` | `VARCHAR(128)` | NOT NULL, INDEX | Parent approval request ID |
+| `tenant_id` | `VARCHAR(128)` | NOT NULL, INDEX | Tenant isolation boundary |
+| `approver_id` | `VARCHAR(128)` | NOT NULL | Authenticated approver user ID |
+| `decision` | `VARCHAR(16)` | NOT NULL | `approve` or `reject` |
+| `comment` | `TEXT` | NULL | Optional reviewer comment |
+| `decided_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Server-assigned decision timestamp |
+
+Unique Constraint: `uq_approval_decisions_approval_approver` on `(approval_id, approver_id)`.
+
+#### Table: `approval_audit_events`
+Append-only audit trail of approval lifecycle events.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `event_id` | `VARCHAR(128)` | UNIQUE, NOT NULL | Audit event ID (`apa_...`) |
+| `approval_id` | `VARCHAR(128)` | NOT NULL, INDEX | Related approval ID |
+| `tenant_id` | `VARCHAR(128)` | NOT NULL, INDEX | Tenant isolation boundary |
+| `action` | `VARCHAR(64)` | NOT NULL, INDEX | Lifecycle/audit event action |
+| `actor_id` | `VARCHAR(128)` | NOT NULL | Authenticated actor or system |
+| `from_status` | `VARCHAR(32)` | NULL | Previous status |
+| `to_status` | `VARCHAR(32)` | NULL | New status |
+| `action_digest` | `VARCHAR(128)` | NOT NULL | Digest at time of event |
+| `reason` | `TEXT` | NULL | Explanation/comment |
+| `details` | `JSONB` | NOT NULL, DEFAULT '{}' | Sanitized metadata |
+| `created_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Event timestamp |
+
+#### Table: `approval_notifications`
+Delivery state for notifications dispatched to eligible approvers.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `notification_id` | `VARCHAR(128)` | UNIQUE, NOT NULL | Notification ID (`apn_...`) |
+| `approval_id` | `VARCHAR(128)` | NOT NULL, INDEX | Related approval ID |
+| `tenant_id` | `VARCHAR(128)` | NOT NULL, INDEX | Tenant isolation boundary |
+| `recipient_id` | `VARCHAR(128)` | NULL, INDEX | Target user ID (if targeted) |
+| `recipient_role` | `VARCHAR(64)` | NULL | Target approver role |
+| `channel` | `VARCHAR(32)` | NOT NULL | `in_app`, `webhook`, `email` |
+| `status` | `VARCHAR(32)` | NOT NULL | `pending`, `sent`, `failed` |
+| `delivered_at` | `TIMESTAMP WITH TIME ZONE` | NULL | Delivery timestamp |
+| `created_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Creation timestamp |
+
+#### Table: `approval_execution_links`
+Links approval IDs to workflow executions, tool calls, and external reconciliation status.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `link_id` | `VARCHAR(128)` | UNIQUE, NOT NULL | Link ID (`apl_...`) |
+| `approval_id` | `VARCHAR(128)` | NOT NULL, INDEX | Related approval ID |
+| `tenant_id` | `VARCHAR(128)` | NOT NULL, INDEX | Tenant isolation boundary |
+| `workflow_execution_id` | `VARCHAR(128)` | NULL, INDEX | Linked workflow execution ID |
+| `tool_call_id` | `VARCHAR(128)` | NULL, INDEX | Linked tool call ID |
+| `execution_claim_id` | `VARCHAR(128)` | NULL | Active/latest execution claim ID |
+| `reconciliation_status` | `VARCHAR(32)` | NOT NULL | `pending`, `claimed`, `completed`, `uncertain`, `reconciled`, `aborted` |
+| `external_ref` | `VARCHAR(255)` | NULL | External idempotency/side-effect reference |
+| `created_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Creation timestamp |
+| `updated_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Last update timestamp |

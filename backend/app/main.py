@@ -68,6 +68,7 @@ from backend.app.api.middleware import (
 )
 from backend.app.api.v1 import api_v1_router
 from backend.app.api.v1.agent_collaboration import router as agent_collaboration_router
+from backend.app.api.v1.approvals import router as approvals_router
 from backend.app.api.v1.autonomous_workflows import (
     router as autonomous_workflows_router,
 )
@@ -446,6 +447,9 @@ app.include_router(events_router, prefix="/api")
 
 # 12. Mount Phase 4.11 Proactive Intelligence Compatibility Router (/api/intelligence/*)
 app.include_router(intelligence_router, prefix="/api")
+
+# 13. Mount Phase 4.12 HITL Approvals Compatibility Router (/api/approvals/*)
+app.include_router(approvals_router, prefix="/api")
 
 # 6. Mount Root-Level Observability & Health Probes (/health, /health/*)
 app.include_router(health_router)

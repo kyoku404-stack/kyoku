@@ -2840,3 +2840,54 @@ Phase 4.11 must reuse KEEP's Phase 4.10 triggers and Phase 4.3/4.5/4.9 workflow 
 
 #### Status
 ACCEPTED
+
+---
+
+### ADR-101: KEEP Persistent Database as Authoritative HITL Approval Store
+
+#### Date
+2026-12-05
+
+#### Context
+LangGraph workflows support graph checkpointing and interrupts, which could tempt implementations to store approval state solely inside graph state or memory.
+
+#### Decision
+1. KEEP's relational database (`approval_requests`, `approval_decisions`, `approval_audit_events`, `approval_notifications`, `approval_execution_links`) is the sole authoritative store for approval state, quorum counts, and audit history.
+2. LangGraph checkpoints act only as workflow resumption coordinates; before any protected action executes, KEEP's `ApprovalService` and `ExecutionGate` revalidate database status, expiry, caller/policy state, and `action_digest`.
+
+#### Status
+ACCEPTED
+
+---
+
+### ADR-102: Canonical SHA-256 Action Digest Binding
+
+#### Date
+2026-12-05
+
+#### Context
+Approving a generic action name (e.g., `knowledge.update_summary`) without binding its exact arguments and target version would allow an agent to substitute different documents or parameters after approval.
+
+#### Decision
+1. Compute `action_digest` as the SHA-256 hex digest of canonical JSON (`sort_keys=True`, compact separators) over `{action_type, action_arguments, target_resource_ref, action_version}`.
+2. Recompute and verify `action_digest` immediately before execution inside the Execution Gate; any mismatch transitions/invalidates execution and raises `ApprovalDigestMismatchError`.
+
+#### Status
+ACCEPTED
+
+---
+
+### ADR-103: Deterministic Policy Engine with Separation of Duties & Idempotent Execution Claims
+
+#### Date
+2026-12-05
+
+#### Context
+Concurrent approvers, worker restarts, or duplicate workflow resume commands must neither corrupt approval state nor execute an external side effect twice.
+
+#### Decision
+1. Evaluate approval requirements, self-approval prohibitions (SoD), allowed approver roles, quorum, and policy-version validity deterministically in `ApprovalPolicyEngine`.
+2. Protect decision recording with optimistic/transactional version checks (`version` column + duplicate approver rejection) and guard execution via an atomic `approved -> executing` claim (`execution_claim_id`) and reconciliation record (`approval_execution_links`).
+
+#### Status
+ACCEPTED
