@@ -21,6 +21,15 @@ from backend.app.models.agent_collaboration import (
     CollaborationSessionModel,
     CollaborationTaskModel,
 )
+from backend.app.models.agent_evaluation import (
+    EvaluationBaselineModel,
+    EvaluationCaseModel,
+    EvaluationCaseResultModel,
+    EvaluationDatasetModel,
+    EvaluationReportModel,
+    EvaluationRunModel,
+    EvaluationTraceModel,
+)
 from backend.app.models.agent_execution import AgentCheckpoint, AgentExecution
 from backend.app.models.agent_intelligence import (
     IntelligenceAuditEventModel,
@@ -184,6 +193,13 @@ __all__ = [
     "DocumentComment",
     "DocumentVersion",
     "DocumentVersionHistory",
+    "EvaluationBaselineModel",
+    "EvaluationCaseModel",
+    "EvaluationCaseResultModel",
+    "EvaluationDatasetModel",
+    "EvaluationReportModel",
+    "EvaluationRunModel",
+    "EvaluationTraceModel",
     "EventAuditLogModel",
     "EventDeliveryModel",
     "IngestionJob",
