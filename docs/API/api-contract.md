@@ -5698,3 +5698,20 @@ All approval endpoints require JWT authentication, strict tenant scoping, and `A
 - `POST /api/v1/approvals/{approval_id}/reject` — Record an authorized rejection decision and terminate approval path (`agent.manage` or `admin`).
 - `POST /api/v1/approvals/{approval_id}/cancel` — Cancel a pending/approved request when permitted by requester or admin (`agent.invoke` / `agent.manage`).
 - `GET /api/v1/approvals/{approval_id}/history` — Retrieve the append-only audit history for the approval request (`agent.read`).
+
+---
+
+## 32. Phase 4.13 — Agent Evaluation & Benchmarking Endpoints
+
+All evaluation endpoints require JWT authentication, strict tenant scoping, and `ApiResponse[T]` envelopes. Mounted under `/api/v1/evaluation/*` and `/api/evaluation/*`.
+
+### 32.1 Benchmark Runs, Datasets & Reporting
+- `POST /api/v1/evaluation/runs` — Start and execute a benchmark run against a versioned dataset (`agent.invoke`).
+- `GET /api/v1/evaluation/runs` — List evaluation runs in the caller's tenant (`agent.view`).
+- `GET /api/v1/evaluation/runs/{run_id}` — Retrieve status, versions, and aggregate metrics for a run (`agent.view`).
+- `GET /api/v1/evaluation/runs/{run_id}/cases` — Inspect per-case outcomes, assertions, and failure reasons (`agent.view`).
+- `GET /api/v1/evaluation/runs/{run_id}/report` — Retrieve the structured evaluation report and release-gate verdict (`agent.view`).
+- `GET /api/v1/evaluation/datasets` — List registered benchmark datasets and versions (`agent.view`).
+- `GET /api/v1/evaluation/benchmarks` — List registered benchmarks, thresholds, and baselines (`agent.view`).
+- `POST /api/v1/evaluation/compare` — Compare a candidate run against a baseline run and detect regressions (`agent.view`).
+- `GET /api/v1/evaluation/metrics` — Retrieve supported metric definitions and release thresholds (`agent.view`).

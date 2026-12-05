@@ -7472,3 +7472,18 @@ COMPLETED ✓
 #### Summary of Deliverables
 - Implemented `frontend/src/types/hitlApprovals.ts`, `frontend/src/services/hitlApprovalService.ts`, `frontend/src/hooks/useHitlApprovals.ts`, `frontend/src/components/approvals/{ApprovalMetricsBar,ApprovalInboxList,ApprovalDetailPanel}.tsx`, and `frontend/src/pages/ApprovalInboxPage.tsx` mounted at `/agents/approvals` with `Approval Inbox` (`Phase 4.12`) Sidebar link.
 - Verified `tsc && vite build` (0 errors, 1,911 modules), Vitest (`54/54` files, `397/397` tests passed), and Playwright Chromium (`tests/e2e/phase4_12_hitl_approvals.spec.ts`, `1/1` passed).
+
+---
+
+### Handoff Entry — Phase 4.13 Member 1: Evaluation Contracts, Datasets & Architecture
+
+- **Date:** 2026-12-05
+- **Author:** Member 1 (Evaluation Contracts & Datasets Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.13-agent-evaluation-benchmarking`
+- **Status:** COMPLETED — Ready for Member 2 (ORM Models, Alembic Migration, Runner & Metrics Engine)
+
+#### Summary of Deliverables
+- Authored `docs/Architecture/phase-4.13-agent-evaluation-benchmarking.md`, ADRs `ADR-104`–`ADR-106`, API contract §32, and DB schema §3.36.
+- Extended `backend/app/agents/errors.py` with 9 Phase 4.13 error codes and typed exception classes.
+- Implemented `contracts.py`, `models.py`, `dataset_loader.py` (7 versioned datasets + anti-leakage validator), and `dataset_registry.py` under `backend/app/agents/evaluation/` with compatibility alias `backend/app/evaluation/`.
+- Authored unit tests `tests/unit/test_phase4_13_evaluation_core.py` (2/2 passed).
