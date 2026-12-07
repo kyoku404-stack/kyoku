@@ -2986,3 +2986,22 @@ Append-only security decision audit trail and deterministic threat alerts.
 | `incident_action_attempts` | `attempt_id`, `tenant_id`, `action_id`, `attempt_number`, `status`, `outcome`, `error_message`, `created_at` | Attempt results, retries, and uncertain outcomes |
 | `incident_verifications` | `verification_id`, `tenant_id`, `incident_id`, `verified_by`, `passed`, `evidence_summary`, `checks`, `created_at` | Evidence that recovery succeeded |
 | `incident_postmortems` | `postmortem_id`, `tenant_id`, `incident_id`, `root_cause`, `impact_summary`, `corrective_actions`, `lessons_learned`, `author_id`, `created_at` | Root cause, impact, and corrective actions |
+
+---
+
+### 3.41 Phase 4.18 — Agent Deployment, Versioning & Release Management Tables
+
+10 tenant-scoped tables supporting immutable releases, validation gates, environment deployments, canary rollouts, health checks, and audit trails:
+
+| Table | Key Columns | Purpose |
+| :--- | :--- | :--- |
+| `agent_releases` | `release_id`, `tenant_id`, `agent_id`, `version`, `status`, `artifact_digest`, `prompt_digest`, `config_digest`, `tool_versions`, `workflow_version`, `created_by` | Immutable agent release records |
+| `workflow_releases` | `workflow_release_id`, `tenant_id`, `workflow_id`, `version`, `graph_digest`, `agent_release_ids`, `created_by` | Immutable workflow release records |
+| `release_artifacts` | `artifact_id`, `tenant_id`, `release_id`, `artifact_type`, `digest`, `manifest_json`, `created_at` | Artifact references, digests, and manifests |
+| `release_validation_runs` | `run_id`, `tenant_id`, `release_id`, `status`, `evaluation_run_id`, `validated_at` | Validation run metadata |
+| `release_validation_checks` | `check_id`, `tenant_id`, `run_id`, `gate_name`, `passed`, `details`, `created_at` | Individual gate outcomes |
+| `deployments` | `deployment_id`, `tenant_id`, `target_id`, `environment`, `release_id`, `previous_release_id`, `status`, `strategy`, `rollout_percentage`, `revision`, `approval_id` | Environment-specific deployment state |
+| `deployment_revisions` | `rev_id`, `tenant_id`, `deployment_id`, `revision`, `release_id`, `previous_release_id`, `action`, `actor_id`, `created_at` | Historical active-release changes |
+| `deployment_rollouts` | `rollout_id`, `tenant_id`, `deployment_id`, `stage_index`, `target_percentage`, `status`, `created_at` | Canary stages and routing percentages |
+| `deployment_health_checks` | `health_id`, `tenant_id`, `deployment_id`, `release_id`, `error_rate`, `citation_accuracy`, `p95_latency_ms`, `sample_size`, `healthy`, `incident_id` | Health observations and regression status |
+| `release_audit_events` | `event_id`, `tenant_id`, `entity_type`, `entity_id`, `action`, `actor_id`, `details`, `created_at` | Actor, action, and release-history records |

@@ -7814,3 +7814,18 @@ COMPLETED ✓
 - Created `frontend/src/types/agentIncidents.ts`, `frontend/src/services/agentIncidentService.ts`, `frontend/src/hooks/useAgentIncidents.ts`, and `frontend/src/pages/AgentIncidentsPage.tsx`.
 - Wired `/agents/incidents` into `frontend/src/routes/paths.ts`, `frontend/src/routes/index.tsx`, and `frontend/src/components/common/Sidebar.tsx`.
 - Authored Vitest component test `frontend/src/tests/phase4_17_incidents.test.tsx` (passed) and Playwright Chromium E2E test `frontend/e2e/incidents.spec.ts` (`1 passed` in headless Chromium).
+
+---
+
+### Handoff Entry — Phase 4.18 Member 1: Version Registry, Artifact Digests & Compatibility
+
+- **Date:** 2026-12-08
+- **Author:** Member 1 (Version Registry & Artifact Metadata Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.18-agent-deployment-versioning-release`
+- **Status:** COMPLETED — Ready for Member 2 (Validation Pipeline, ORM & Migration)
+
+#### Summary of Deliverables
+- Authored architecture spec `docs/Architecture/phase-4.18-agent-deployment-versioning-release.md`, ADRs (`ADR-119`..`ADR-121`), API contract (`Section 37`), and DB schema (`Section 3.41`).
+- Extended `backend/app/agents/errors.py` with Phase 4.18 error codes and exception classes.
+- Implemented `backend/app/agents/releases/` (`contracts.py`, `artifact_digest.py`, `manifest.py`, `compatibility.py`, `registry.py`) and compatibility alias `backend/app/releases/__init__.py`.
+- Authored unit tests `tests/unit/test_phase4_18_release_registry.py` (3/3 passed).

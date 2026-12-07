@@ -3129,3 +3129,54 @@ Alert storms from failing connectors or repeated policy denials can flood respon
 
 #### Status
 ACCEPTED
+
+---
+
+### ADR-119: Immutable Release Manifests with Canonical Content Digests
+
+#### Date
+2026-12-08
+
+#### Context
+Relying solely on semantic version strings (e.g. `1.1.0`) allows silent mutation of prompts, tool lists, or model configs without traceability.
+
+#### Decision
+1. Compute canonical SHA-256 `artifact_digest`, `prompt_digest`, and `config_digest` at release registration time.
+2. Enforce release immutability: once registered, a release cannot be overwritten; any change must register a new version.
+
+#### Status
+ACCEPTED
+
+---
+
+### ADR-120: Non-Compensable Validation Gates & Trusted Execution Version Pinning
+
+#### Date
+2026-12-08
+
+#### Context
+A high benchmark average score must never mask a failed security or governance gate, and long-running workflows must not silently switch versions mid-execution.
+
+#### Decision
+1. Store individual check outcomes in `release_validation_checks` and block staging/production promotion whenever any mandatory gate fails.
+2. Resolve `agent_release_id`, `workflow_release_id`, and `tool_versions` strictly from trusted `deployments` records at execution start, never from client or LLM payloads.
+
+#### Status
+ACCEPTED
+
+---
+
+### ADR-121: Optimistic-Locked Deployments & Non-Destructive Pointer Rollback
+
+#### Date
+2026-12-08
+
+#### Context
+Concurrent deployment promotions or rollbacks can corrupt active routing state, and rollback must never erase failed release history or duplicate irreversible external side effects.
+
+#### Decision
+1. Guard deployment mutations with an explicit `revision` optimistic lock (`expected_revision`).
+2. Implement rollback as a compatibility-checked pointer switch to `previous_release_id`, preserving `deployment_revisions`, incident links, and historical trace provenance.
+
+#### Status
+ACCEPTED
