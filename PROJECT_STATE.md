@@ -4,7 +4,7 @@
 Phase 4 — Multi-Agent Intelligence Platform (Python + FastAPI + LangGraph)
 
 ## Current Sub-Phase
-Phase 4.15 — Agent Security, Permissions & Governance (100% COMPLETE ✓)
+Phase 4.16 — Agent Governance, Compliance & Risk Management (100% COMPLETE ✓)
 
 ## Repository Health
 GREEN
@@ -28,6 +28,23 @@ Phase 4.12 (Human-in-the-Loop (HITL) & Approval System) is 100% COMPLETE across 
 Phase 4.13 (Agent Evaluation & Benchmarking) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
 Phase 4.14 (Agent Monitoring & Observability) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
 Phase 4.15 (Agent Security, Permissions & Governance) is 100% COMPLETE across all four member roles (`UI_MODE = BACKEND_FIRST`, Stage 5 Frontend intentionally skipped).
+Phase 4.16 (Agent Governance, Compliance & Risk Management) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
+
+Phase 4.16 Member 1–4 + Stage 5 Frontend deliverables are COMPLETED:
+- Authored Architecture Specification (`docs/Architecture/phase-4.16-agent-governance-compliance-risk.md`), ADRs `ADR-113`–`ADR-115` (`docs/decisions/decisions.md`), API Section 35 (`docs/API/api-contract.md`), and DB Schema Section 3.39 (`docs/Database/database-schema.md`).
+- Implemented `backend/app/agents/governance/`, `backend/app/agents/risk/`, and `backend/app/agents/compliance/` (with `backend/app/governance/`, `backend/app/risk/`, `backend/app/compliance/` compatibility aliases).
+- Added 10 SQLAlchemy ORM models in `backend/app/models/agent_governance.py` and Alembic migration `backend/migrations/versions/6e7f8a9b0c1d_phase_4_16_agent_governance.py` (`5d6e7f8a9b0c` → `6e7f8a9b0c1d (head)`).
+- Mounted Phase 4.16 REST endpoints in `backend/app/api/v1/governance.py` (`/api/v1/governance/*` and `/api/governance/*`).
+- Built Stage 5 Frontend UI (`frontend/src/pages/AgentGovernancePage.tsx`, `frontend/src/hooks/useAgentGovernance.ts`, `frontend/src/services/agentGovernanceService.ts`, `frontend/src/types/agentGovernance.ts`) wired into routes & `Sidebar.tsx`.
+- Empirical QA Gates:
+  - Ruff check across `backend/` & `tests/`: **0 errors**.
+  - Full unit test suite (`pytest tests/unit/`): **679 passed**.
+  - Integration & Demo QA (`test_db_migrations.py`, `test_phase4_15_agent_security_api.py`, `test_phase4_16_governance_api.py`): **7 passed**.
+  - Frontend build (`npm.cmd run build`), Vitest (`57 test files, 400 passed`), and Playwright Chromium E2E (`e2e/governance.spec.ts`, `1 passed`).
+
+---
+
+### Previous Milestone Archive (Phase 4.15)
 
 Phase 4.15 Member 1 (Identity, Security Context & Least-Privilege Roles) deliverables are COMPLETED:
 - Authored master Architecture Specification (`docs/Architecture/phase-4.15-agent-security-permissions-governance.md`), ADRs `ADR-110`–`ADR-112` (`docs/decisions/decisions.md`), REST API Section 34 (`docs/API/api-contract.md`), and Schema Section 3.38 (`docs/Database/database-schema.md`).

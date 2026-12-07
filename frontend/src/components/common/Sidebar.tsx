@@ -172,6 +172,13 @@ const navItems: NavItem[] = [
     requiredPermission: Permission.AGENT_VIEW,
     badge: 'Phase 4.14',
   },
+  {
+    label: 'Agent Governance',
+    path: ROUTES.AGENT_GOVERNANCE,
+    icon: ShieldCheck,
+    requiredPermission: Permission.AGENT_VIEW,
+    badge: 'Phase 4.16',
+  },
   { label: 'Meeting Intelligence', path: ROUTES.MEETINGS, icon: Video },
   { label: 'Analytics & Graph', path: ROUTES.ANALYTICS, icon: BarChart3, requiredPermission: Permission.ANALYTICS_VIEW },
   {

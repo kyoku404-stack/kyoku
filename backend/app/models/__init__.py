@@ -31,6 +31,18 @@ from backend.app.models.agent_evaluation import (
     EvaluationTraceModel,
 )
 from backend.app.models.agent_execution import AgentCheckpoint, AgentExecution
+from backend.app.models.agent_governance import (
+    GovernanceAssessmentModel,
+    GovernanceAuditEventModel,
+    GovernanceDecisionModel,
+    GovernanceEvidenceModel,
+    GovernanceFindingModel,
+    GovernanceRequirementModel,
+    GovernanceReviewModel,
+    GovernanceTargetModel,
+    RiskMitigationModel,
+    RiskRegisterModel,
+)
 from backend.app.models.agent_intelligence import (
     IntelligenceAuditEventModel,
     IntelligenceEvidenceModel,
@@ -213,6 +225,14 @@ __all__ = [
     "EventAuditLogModel",
     "EventDeliveryModel",
     "ExecutionDiagnosticModel",
+    "GovernanceAssessmentModel",
+    "GovernanceAuditEventModel",
+    "GovernanceDecisionModel",
+    "GovernanceEvidenceModel",
+    "GovernanceFindingModel",
+    "GovernanceRequirementModel",
+    "GovernanceReviewModel",
+    "GovernanceTargetModel",
     "IngestionJob",
     "IntelligenceAuditEventModel",
     "IntelligenceEvidenceModel",
@@ -246,6 +266,8 @@ __all__ = [
     "ResearchEvidence",
     "ResearchFindingModel",
     "ResearchRun",
+    "RiskMitigationModel",
+    "RiskRegisterModel",
     "SecurityAIGovernanceLog",
     "SecurityAlertModel",
     "SecurityAuditEventModel",

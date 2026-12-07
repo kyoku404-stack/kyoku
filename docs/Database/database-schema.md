@@ -2950,3 +2950,22 @@ Append-only security decision audit trail and deterministic threat alerts.
 | :--- | :--- | :--- |
 | `security_audit_events` | `event_id`, `tenant_id`, `principal_id`, `execution_id`, `action`, `resource_id`, `decision`, `policy_id`, `policy_version`, `reason_code`, `correlation_id`, `created_at` | Auditable allow/deny/approval decisions |
 | `security_alerts` | `alert_id`, `tenant_id`, `rule_id`, `severity`, `principal_id`, `execution_id`, `status`, `details`, `created_at` | Detected threat incidents |
+
+---
+
+### 3.39 Phase 4.16 — Agent Governance, Compliance & Risk Management Tables
+
+10 tenant-scoped tables supporting versioned requirements, risk register, evidence references, decisions, reviews, and audit trails:
+
+| Table | Key Columns | Purpose |
+| :--- | :--- | :--- |
+| `governance_targets` | `target_id`, `tenant_id`, `target_type`, `external_ref_id`, `name`, `purpose`, `owner_id`, `metadata`, `activation_status` | Registry of governed agents, tools, and workflows |
+| `governance_requirements` | `requirement_id`, `tenant_id`, `title`, `category`, `severity`, `applicable_to`, `required_evidence_types`, `version`, `enabled` | Versioned governance requirements |
+| `governance_assessments` | `assessment_id`, `tenant_id`, `target_id`, `requirement_version`, `status`, `applicable_requirement_ids`, `summary`, `created_at` | Assessment runs and outcomes |
+| `governance_findings` | `finding_id`, `tenant_id`, `assessment_id`, `requirement_id`, `severity`, `status`, `title`, `details`, `created_at` | Identified gaps and control failures |
+| `governance_decisions` | `decision_id`, `tenant_id`, `target_id`, `target_type`, `status`, `requirement_version`, `evidence_ids`, `conditions`, `reviewer_id`, `rationale`, `created_at` | Immutable historical review decisions |
+| `governance_evidence` | `evidence_id`, `tenant_id`, `target_id`, `source_type`, `source_record_id`, `requirement_id`, `source_version`, `status`, `collected_at`, `expires_at` | Evidence references and verification status |
+| `risk_register` | `risk_id`, `tenant_id`, `target_type`, `target_id`, `title`, `likelihood`, `impact`, `inherent_score`, `residual_score`, `severity`, `owner_id`, `status`, `acceptance_details` | AI risk register and scoring |
+| `risk_mitigations` | `mitigation_id`, `tenant_id`, `risk_id`, `action_plan`, `owner_id`, `due_date`, `status`, `completed_at` | Risk remediation plans and due dates |
+| `governance_reviews` | `review_id`, `tenant_id`, `target_id`, `reviewer_id`, `scheduled_for`, `completed_at`, `status`, `notes` | Scheduled and completed periodic reviews |
+| `governance_audit_events` | `event_id`, `tenant_id`, `entity_type`, `entity_id`, `action`, `actor_id`, `details`, `created_at` | Append-only governance change history |

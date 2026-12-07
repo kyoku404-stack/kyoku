@@ -225,6 +225,16 @@ class AgentErrorCode(str, Enum):
     AGENT_SECURITY_POLICY_NOT_FOUND = "AGENT_SECURITY_POLICY_NOT_FOUND"
     AGENT_SECURITY_PRINCIPAL_NOT_FOUND = "AGENT_SECURITY_PRINCIPAL_NOT_FOUND"
 
+    # Phase 4.16 Agent Governance, Compliance & Risk Management error codes
+    GOVERNANCE_TARGET_NOT_FOUND = "GOVERNANCE_TARGET_NOT_FOUND"
+    GOVERNANCE_ASSESSMENT_NOT_FOUND = "GOVERNANCE_ASSESSMENT_NOT_FOUND"
+    GOVERNANCE_DECISION_NOT_FOUND = "GOVERNANCE_DECISION_NOT_FOUND"
+    GOVERNANCE_DECISION_BLOCKED = "GOVERNANCE_DECISION_BLOCKED"
+    GOVERNANCE_TENANT_MISMATCH = "GOVERNANCE_TENANT_MISMATCH"
+    GOVERNANCE_RISK_NOT_FOUND = "GOVERNANCE_RISK_NOT_FOUND"
+    GOVERNANCE_EVIDENCE_INVALID = "GOVERNANCE_EVIDENCE_INVALID"
+    GOVERNANCE_ACTIVATION_DENIED = "GOVERNANCE_ACTIVATION_DENIED"
+
 
 class AgentErrorDetail(BaseModel):
     """Structured, sanitized error payload embedded in failed AgentResults and messages."""
@@ -2091,4 +2101,104 @@ class AgentSecurityPolicyNotFoundError(AgentLayerError, KeyError):
             code=AgentErrorCode.AGENT_SECURITY_POLICY_NOT_FOUND,
             http_status=404,
             details={"policy_id": policy_id},
+        )
+
+
+# ---------------------------------------------------------------------------
+# Phase 4.16 — Agent Governance, Compliance & Risk Management Exceptions
+# ---------------------------------------------------------------------------
+
+
+class GovernanceTargetNotFoundError(AgentLayerError, KeyError):
+    """Raised when a governed target cannot be found in the tenant."""
+
+    def __init__(self, target_id: str) -> None:
+        super().__init__(
+            f"Governance target '{target_id}' not found.",
+            code=AgentErrorCode.GOVERNANCE_TARGET_NOT_FOUND,
+            http_status=404,
+            details={"target_id": target_id},
+        )
+
+
+class GovernanceAssessmentNotFoundError(AgentLayerError, KeyError):
+    """Raised when a governance assessment cannot be found in the tenant."""
+
+    def __init__(self, assessment_id: str) -> None:
+        super().__init__(
+            f"Governance assessment '{assessment_id}' not found.",
+            code=AgentErrorCode.GOVERNANCE_ASSESSMENT_NOT_FOUND,
+            http_status=404,
+            details={"assessment_id": assessment_id},
+        )
+
+
+class GovernanceDecisionNotFoundError(AgentLayerError, KeyError):
+    """Raised when a governance decision cannot be found in the tenant."""
+
+    def __init__(self, decision_id: str) -> None:
+        super().__init__(
+            f"Governance decision '{decision_id}' not found.",
+            code=AgentErrorCode.GOVERNANCE_DECISION_NOT_FOUND,
+            http_status=404,
+            details={"decision_id": decision_id},
+        )
+
+
+class GovernanceDecisionBlockedError(AgentLayerError, ValueError):
+    """Raised when an unconditional approval is blocked by missing evidence or open critical risks."""
+
+    def __init__(self, message: str, details: dict[str, Any] | None = None) -> None:
+        super().__init__(
+            message,
+            code=AgentErrorCode.GOVERNANCE_DECISION_BLOCKED,
+            http_status=422,
+            details=details or {},
+        )
+
+
+class GovernanceTenantMismatchError(AgentLayerError, PermissionError):
+    """Raised when evidence or governance records belong to a different tenant."""
+
+    def __init__(self, message: str = "Cross-tenant governance or evidence access is forbidden.") -> None:
+        super().__init__(
+            message,
+            code=AgentErrorCode.GOVERNANCE_TENANT_MISMATCH,
+            http_status=403,
+        )
+
+
+class GovernanceRiskNotFoundError(AgentLayerError, KeyError):
+    """Raised when a risk record cannot be found in the tenant."""
+
+    def __init__(self, risk_id: str) -> None:
+        super().__init__(
+            f"Risk record '{risk_id}' not found.",
+            code=AgentErrorCode.GOVERNANCE_RISK_NOT_FOUND,
+            http_status=404,
+            details={"risk_id": risk_id},
+        )
+
+
+class GovernanceEvidenceInvalidError(AgentLayerError, ValueError):
+    """Raised when submitted compliance evidence fails validation or authorization."""
+
+    def __init__(self, message: str, details: dict[str, Any] | None = None) -> None:
+        super().__init__(
+            message,
+            code=AgentErrorCode.GOVERNANCE_EVIDENCE_INVALID,
+            http_status=422,
+            details=details or {},
+        )
+
+
+class GovernanceActivationDeniedError(AgentLayerError, PermissionError):
+    """Raised when a governed workflow or agent is blocked from activation by governance status."""
+
+    def __init__(self, target_id: str, status: str, message: str | None = None) -> None:
+        super().__init__(
+            message or f"Target '{target_id}' cannot activate under governance status '{status}'.",
+            code=AgentErrorCode.GOVERNANCE_ACTIVATION_DENIED,
+            http_status=403,
+            details={"target_id": target_id, "governance_status": status},
         )

@@ -5748,3 +5748,25 @@ All agent security endpoints require JWT authentication, strict tenant scoping, 
 - `POST /api/v1/security/check` — Run a diagnostic policy simulation without bypassing internal enforcement (`agent.view`).
 - `GET /api/v1/security/audit-events` — Search permitted security audit events (`agent.manage`).
 - `GET /api/v1/security/alerts` — Inspect detected agent security threat alerts (`agent.manage`).
+
+---
+
+## 35. Phase 4.16 — Agent Governance, Compliance & Risk Management Endpoints
+
+All governance endpoints require JWT authentication, strict tenant scoping, and `ApiResponse[T]` envelopes. Mounted under `/api/v1/governance/*` and `/api/governance/*`.
+
+### 35.1 Targets, Requirements, Assessments, Decisions, Risks, Evidence & Reports
+- `POST /api/v1/governance/targets` — Register an agent, tool, or workflow for governance (`agent.manage`).
+- `GET /api/v1/governance/targets/{target_id}` — Retrieve a target's governance profile, current decision, and activation status (`agent.view`).
+- `GET /api/v1/governance/requirements` — List applicable versioned governance requirements (`agent.view`).
+- `POST /api/v1/governance/assessments` — Start a governance assessment for a registered target (`agent.manage`).
+- `GET /api/v1/governance/assessments/{assessment_id}` — Retrieve assessment findings and evidence verification status (`agent.view`).
+- `GET /api/v1/governance/decisions` — List tenant-scoped governance decisions (`agent.view`).
+- `POST /api/v1/governance/decisions` — Record an authorized governance review decision (`agent.manage`).
+- `POST /api/v1/governance/decisions/{decision_id}/suspend` — Suspend an existing governance approval (`agent.manage`).
+- `GET /api/v1/governance/risks` — Search the tenant risk register (`agent.view`).
+- `POST /api/v1/governance/risks` — Create a risk record with likelihood/impact scoring (`agent.manage`).
+- `PATCH /api/v1/governance/risks/{risk_id}` — Update risk score, owner, mitigation, or status (`agent.manage`).
+- `GET /api/v1/governance/evidence` — Search compliance evidence references (`agent.view`).
+- `POST /api/v1/governance/evidence` — Attach and validate an evidence reference (`agent.manage`).
+- `POST /api/v1/governance/reports` — Generate a traceable governance summary report (`agent.view`).
