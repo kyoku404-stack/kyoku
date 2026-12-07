@@ -58,6 +58,15 @@ from backend.app.models.agent_research import (
     ResearchFindingModel,
     ResearchRun,
 )
+from backend.app.models.agent_security import (
+    SecurityAlertModel,
+    SecurityAuditEventModel,
+    SecurityPolicyModel,
+    SecurityPrincipalAssignmentModel,
+    SecurityPrincipalModel,
+    SecurityRoleModel,
+    SecurityRolePermissionModel,
+)
 from backend.app.models.agent_tool import (
     ToolAuditLogModel,
     ToolInvocationModel,
@@ -238,6 +247,8 @@ __all__ = [
     "ResearchFindingModel",
     "ResearchRun",
     "SecurityAIGovernanceLog",
+    "SecurityAlertModel",
+    "SecurityAuditEventModel",
     "SecurityAuditLog",
     "SecurityAuditRecord",
     "SecurityCompliancePolicy",
@@ -245,6 +256,11 @@ __all__ = [
     "SecurityDataRetentionRule",
     "SecurityErasureRequest",
     "SecurityMFACredential",
+    "SecurityPolicyModel",
+    "SecurityPrincipalAssignmentModel",
+    "SecurityPrincipalModel",
+    "SecurityRoleModel",
+    "SecurityRolePermissionModel",
     "SecurityThreatAlert",
     "SystemAuditLog",
     "SystemBackup",
