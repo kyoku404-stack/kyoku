@@ -19,17 +19,21 @@ from backend.app.agents.incidents.lifecycle import (
     validate_incident_transition,
 )
 from backend.app.agents.incidents.ownership import validate_owner_assignment
+from backend.app.agents.incidents.repository import SqlAlchemyIncidentRepository
+from backend.app.agents.incidents.service import IncidentManagementService
 from backend.app.agents.incidents.severity import classify_incident_severity
 
 __all__ = [
     "ALLOWED_INCIDENT_TRANSITIONS",
     "Incident",
     "IncidentEvent",
+    "IncidentManagementService",
     "IncidentPostmortem",
     "IncidentResourceLink",
     "IncidentSeverity",
     "IncidentStatus",
     "IncidentVerification",
+    "SqlAlchemyIncidentRepository",
     "classify_incident_severity",
     "compute_dedup_fingerprint",
     "is_active_incident",
