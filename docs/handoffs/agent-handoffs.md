@@ -7667,3 +7667,18 @@ COMPLETED ✓
 #### Summary of Deliverables
 - Mounted all Phase 4.15 REST endpoints in `backend/app/api/v1/agent_security.py` (`/api/v1/security/*` + `/api/security/*` compatibility mount in `backend/app/main.py`, registered in `backend/app/api/v1/router.py`).
 - Authored integration & QA suite `tests/integration/test_phase4_15_agent_security_api.py` (2/2 passed) proving RBAC, policy versioning & revocation, cross-tenant isolation, authorized research, Phase 4.12 approval binding & revalidation, audit events, and deterministic threat alerts.
+
+---
+
+### Handoff Entry — Phase 4.16 Member 1: Governance Contracts, Policy Versioning & Decision Engine
+
+- **Date:** 2026-12-07
+- **Author:** Member 1 (Governance Policy & Requirements Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.16-agent-governance-compliance-risk`
+- **Status:** COMPLETED — Ready for Member 2 (Risk Register, ORM & Migration)
+
+#### Summary of Deliverables
+- Authored architecture spec `docs/Architecture/phase-4.16-agent-governance-compliance-risk.md`, ADRs (`ADR-113`..`ADR-115`), API contract (`Section 35`), and DB schema (`Section 3.39`).
+- Added Phase 4.16 error codes and exception classes to `backend/app/agents/errors.py`.
+- Implemented `backend/app/agents/governance/` (`contracts.py`, `requirements.py`, `policy_registry.py`, `applicability.py`, `decision_engine.py`, `review_scheduler.py`) and compatibility alias `backend/app/governance/__init__.py`.
+- Authored unit tests `tests/unit/test_phase4_16_governance_policies.py` (5/5 passed).

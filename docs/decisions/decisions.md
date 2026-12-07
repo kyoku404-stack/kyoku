@@ -3029,17 +3029,52 @@ ACCEPTED
 
 ---
 
-### ADR-112: Deterministic Threat Detection & Telemetry-Independent Security Enforcement
+### ADR-113: Separation of Organizational Governance from Runtime Security Enforcement
 
 #### Date
 2026-12-07
 
 #### Context
-Security controls must remain operational even when external observability exporters are degraded, and must detect anomalous behavior deterministically without delegating security decisions to a second LLM.
+Phase 4.15 enforces runtime RBAC/ABAC on every protected agent/tool action. Phase 4.16 introduces organizational governance, compliance evidence, and risk management. Conflating the two would weaken runtime checks or turn governance into ad-hoc permission overrides.
 
 #### Decision
-1. Implement deterministic threat rules (`ThreatDetector`) for repeated permission denials, cross-tenant probing, unknown/disabled tool calls, and prompt-injection payloads.
-2. Execute security policy checks and persistent audit recording independently of Phase 4.14 telemetry export health.
+1. Keep the Governance Engine (`backend/app/agents/governance/`) decoupled from Phase 4.15 `AgentPolicyEngine`.
+2. Governance decisions (`approved`, `conditionally_approved`, `rejected`, `suspended`, `expired`) control deployment/activation readiness via explicit `GovernanceActivationGuard` checks, while Phase 4.15 continues to enforce every runtime action.
+
+#### Status
+ACCEPTED
+
+---
+
+### ADR-114: Reference-Only Compliance Evidence with Freshness & Tenant Validation
+
+#### Date
+2026-12-07
+
+#### Context
+Copying sensitive evaluation payloads, security logs, or approval data into governance tables would duplicate PII/secrets and create stale copies.
+
+#### Decision
+1. Store only `EvidenceReference` pointers (`source_type`, `source_record_id`, `source_version`, `requirement_id`, `status`, `collected_at`) in `governance_evidence`.
+2. Validate tenant ownership, source authority, freshness (`stale` triggers reassessment), and caller permission at verification/read time.
+3. Missing evidence is reported as `unknown` / `not_demonstrated`, never silently treated as passing.
+
+#### Status
+ACCEPTED
+
+---
+
+### ADR-115: Versioned Requirements & Immutable Historical Governance Decisions
+
+#### Date
+2026-12-07
+
+#### Context
+Requirements evolve over time. Overwriting past decisions or mutating requirement versions in-place would destroy auditability.
+
+#### Decision
+1. Version `governance_requirements` monotonically and bind each `GovernanceAssessment` and `GovernanceDecision` to the evaluated `requirement_version`.
+2. Preserve historical `governance_decisions` rows and record every state transition in `governance_audit_events` within the same database transaction.
 
 #### Status
 ACCEPTED
