@@ -75,6 +75,7 @@ from backend.app.api.v1.autonomous_workflows import (
 )
 from backend.app.api.v1.evaluation import router as evaluation_router
 from backend.app.api.v1.events import router as events_router
+from backend.app.api.v1.governance import router as governance_router
 from backend.app.api.v1.health import router as health_router
 from backend.app.api.v1.intelligence import router as intelligence_router
 from backend.app.api.v1.memory import router as memory_router
@@ -462,6 +463,9 @@ app.include_router(observability_router, prefix="/api")
 
 # 16. Mount Phase 4.15 Agent Security Compatibility Router (/api/security/*)
 app.include_router(agent_security_router, prefix="/api")
+
+# 17. Mount Phase 4.16 Agent Governance Compatibility Router (/api/governance/*)
+app.include_router(governance_router, prefix="/api")
 
 # 6. Mount Root-Level Observability & Health Probes (/health, /health/*)
 app.include_router(health_router)

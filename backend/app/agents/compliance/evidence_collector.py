@@ -34,7 +34,7 @@ async def verify_source_record_tenant(
         "evaluation": (EvaluationRunModel, EvaluationRunModel.run_id),
         "security_policy": (SecurityPolicyModel, SecurityPolicyModel.policy_id),
         "security_audit": (SecurityAuditEventModel, SecurityAuditEventModel.event_id),
-        "approval": (ApprovalRequestModel, ApprovalRequestModel.request_id),
+        "approval": (ApprovalRequestModel, ApprovalRequestModel.approval_id),
         "observability": (ExecutionDiagnosticModel, ExecutionDiagnosticModel.execution_id),
     }
     entry = model_map.get(source_type)

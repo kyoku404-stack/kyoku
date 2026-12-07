@@ -26,6 +26,7 @@ from backend.app.api.v1.departments import router as departments_router
 from backend.app.api.v1.documents import router as documents_router
 from backend.app.api.v1.evaluation import router as evaluation_router
 from backend.app.api.v1.events import router as events_router
+from backend.app.api.v1.governance import router as governance_router
 from backend.app.api.v1.graph import router as graph_router
 from backend.app.api.v1.health import router as health_router
 from backend.app.api.v1.ingestion import router as ingestion_router
@@ -93,6 +94,7 @@ api_v1_router.include_router(approvals_router)
 api_v1_router.include_router(evaluation_router)
 api_v1_router.include_router(observability_router)
 api_v1_router.include_router(agent_security_router)
+api_v1_router.include_router(governance_router)
 api_v1_router.include_router(events_router)
 api_v1_router.include_router(security_router)
 api_v1_router.include_router(workflows_router)

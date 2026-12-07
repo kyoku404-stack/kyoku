@@ -7712,3 +7712,17 @@ COMPLETED ✓
 - Implemented `backend/app/agents/compliance/` (`contracts.py`, `evidence_validation.py`, `evidence_collector.py`, `evidence_registry.py`, `requirement_mapping.py`, `reporting.py`, `export.py`) and compatibility alias `backend/app/compliance/__init__.py`.
 - Implemented `GovernanceActivationGuard` (`backend/app/agents/governance/enforcement.py`) and `GovernanceService` (`backend/app/agents/governance/service.py`).
 - Authored unit tests `tests/unit/test_phase4_16_compliance_evidence.py` (3/3 passed; 11/11 across Phase 4.16 unit tests).
+
+---
+
+### Handoff Entry — Phase 4.16 Member 4: Governance APIs, Demo Scenario & Backend QA
+
+- **Date:** 2026-12-07
+- **Author:** Member 4 (Governance Integration, API & QA Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.16-agent-governance-compliance-risk`
+- **Status:** COMPLETED — Ready for Stage 5 (`UI_MODE = YES`)
+
+#### Summary of Deliverables
+- Mounted all Phase 4.16 REST endpoints in `backend/app/api/v1/governance.py` (`/api/v1/governance/*` in `backend/app/api/v1/router.py` and `/api/governance/*` compatibility mount in `backend/app/main.py`).
+- Authored integration & QA suite `tests/integration/test_phase4_16_governance_api.py` covering all 10 Acceptance Checklist items and the 9-step Final Demonstration Scenario.
+- Verified `ruff check backend/ tests/` (0 errors), `tests/unit/` (679 passed), and `test_db_migrations.py` + `test_phase4_15_agent_security_api.py` + `test_phase4_16_governance_api.py` (7 passed).
