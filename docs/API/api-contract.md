@@ -5731,3 +5731,20 @@ All operational observability endpoints require JWT authentication, strict tenan
 - `GET /api/v1/observability/dependencies` — Return dependency health and error summaries (`agent.view`).
 - `GET /api/v1/observability/alerts` — List deduplicated operational alerts visible to the caller's tenant (`agent.view`).
 - `GET /api/v1/observability/health` — Return application and telemetry subsystem health (`agent.view`).
+
+---
+
+## 34. Phase 4.15 — Agent Security, Permissions & Governance Endpoints
+
+All agent security endpoints require JWT authentication, strict tenant scoping, and `ApiResponse[T]` envelopes. Mounted under `/api/v1/security/*` and `/api/security/*`.
+
+### 34.1 Identity, Permissions, Policies, Audit & Alerts
+- `GET /api/v1/security/me` — Inspect the caller's effective server-verified identity and permissions (`agent.view`).
+- `GET /api/v1/security/agents/{agent_id}/permissions` — Inspect an agent's effective permissions within the tenant (`agent.view`).
+- `PUT /api/v1/security/agents/{agent_id}/permissions` — Update agent permission grants (`agent.manage`).
+- `GET /api/v1/security/policies` — List tenant-scoped security policies (`agent.manage`).
+- `POST /api/v1/security/policies` — Create a versioned security policy (`agent.manage`).
+- `PUT /api/v1/security/policies/{policy_id}` — Update a security policy and increment version (`agent.manage`).
+- `POST /api/v1/security/check` — Run a diagnostic policy simulation without bypassing internal enforcement (`agent.view`).
+- `GET /api/v1/security/audit-events` — Search permitted security audit events (`agent.manage`).
+- `GET /api/v1/security/alerts` — Inspect detected agent security threat alerts (`agent.manage`).

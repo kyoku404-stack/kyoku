@@ -2885,3 +2885,68 @@ Lightweight durable link connecting KEEP execution/workflow IDs to distributed t
 | `outcome` | `VARCHAR(32)` | NOT NULL | `running`, `succeeded`, `failed`, `awaiting_approval`, `timed_out`, `cancelled` |
 | `error_code` | `VARCHAR(64)` | NULL | Sanitized error code |
 | `created_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Record creation timestamp |
+
+---
+
+### 3.38 Phase 4.15 — Agent Security, Permissions & Governance Tables
+
+#### Table: `security_principals`
+Represents verified users, services, and AI agent principals scoped by tenant.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `principal_id` | `VARCHAR(128)` | NOT NULL, INDEX | Principal identifier |
+| `tenant_id` | `VARCHAR(128)` | NOT NULL, INDEX | Tenant isolation boundary |
+| `principal_type` | `VARCHAR(32)` | NOT NULL | `user`, `service`, `agent` |
+| `status` | `VARCHAR(32)` | NOT NULL | `active`, `suspended`, `revoked` |
+| `created_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Creation timestamp |
+
+Unique Constraint: `uq_sec_principals_tenant_id` on `(tenant_id, principal_id)`.
+
+#### Table: `security_roles` & `security_role_permissions`
+Defines reusable least-privilege roles and explicit action permission grants.
+
+| Table | Key Columns | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `security_roles` | `role_id`, `tenant_id`, `name`, `version` | `uq_sec_roles_tenant_role` | Role definitions |
+| `security_role_permissions` | `role_id`, `tenant_id`, `permission`, `scope` | `uq_sec_role_perms` | Explicit action grants |
+
+#### Table: `security_principal_assignments`
+Maps principals to roles or explicit scoped grants with optional expiry.
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `assignment_id` | `VARCHAR(128)` | UNIQUE, NOT NULL | Assignment ID |
+| `tenant_id` | `VARCHAR(128)` | NOT NULL, INDEX | Tenant isolation boundary |
+| `principal_id` | `VARCHAR(128)` | NOT NULL, INDEX | Target principal |
+| `role_id` | `VARCHAR(128)` | NULL | Assigned role |
+| `explicit_permissions` | `JSONB` | NOT NULL, DEFAULT '[]' | Direct scoped grants |
+| `resource_scope` | `VARCHAR(255)` | NULL | Optional resource constraint |
+| `expires_at` | `TIMESTAMP WITH TIME ZONE` | NULL | Optional validity deadline |
+
+#### Table: `security_policies`
+Stores versioned authorization policies (`allow`, `deny`, `require_approval`).
+
+| Column | Type | Constraints | Purpose |
+| :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK | Internal primary key |
+| `policy_id` | `VARCHAR(128)` | UNIQUE, NOT NULL | Policy ID (`pol_...`) |
+| `tenant_id` | `VARCHAR(128)` | NOT NULL, INDEX | Tenant isolation boundary |
+| `version` | `INTEGER` | NOT NULL, DEFAULT 1 | Monotonic policy version |
+| `effect` | `VARCHAR(32)` | NOT NULL | `allow`, `deny`, `require_approval` |
+| `action` | `VARCHAR(128)` | NOT NULL, INDEX | Target action pattern |
+| `resource_type` | `VARCHAR(64)` | NOT NULL | Resource type |
+| `conditions` | `JSONB` | NOT NULL, DEFAULT '{}' | ABAC conditions |
+| `enabled` | `BOOLEAN` | NOT NULL, DEFAULT TRUE | Active toggle |
+| `updated_by` | `VARCHAR(128)` | NOT NULL | Modifying administrator |
+| `updated_at` | `TIMESTAMP WITH TIME ZONE` | NOT NULL, DEFAULT NOW() | Update timestamp |
+
+#### Table: `security_audit_events` & `security_alerts`
+Append-only security decision audit trail and deterministic threat alerts.
+
+| Table | Key Columns | Purpose |
+| :--- | :--- | :--- |
+| `security_audit_events` | `event_id`, `tenant_id`, `principal_id`, `execution_id`, `action`, `resource_id`, `decision`, `policy_id`, `policy_version`, `reason_code`, `correlation_id`, `created_at` | Auditable allow/deny/approval decisions |
+| `security_alerts` | `alert_id`, `tenant_id`, `rule_id`, `severity`, `principal_id`, `execution_id`, `status`, `details`, `created_at` | Detected threat incidents |

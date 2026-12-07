@@ -216,6 +216,15 @@ class AgentErrorCode(str, Enum):
     OBSERVABILITY_TENANT_VIOLATION = "OBSERVABILITY_TENANT_VIOLATION"
     OBSERVABILITY_EXPORTER_UNAVAILABLE = "OBSERVABILITY_EXPORTER_UNAVAILABLE"
 
+    # Phase 4.15 Agent Security, Permissions & Governance error codes
+    AGENT_SECURITY_INVALID_IDENTITY = "AGENT_SECURITY_INVALID_IDENTITY"
+    AGENT_SECURITY_TENANT_MISMATCH = "AGENT_SECURITY_TENANT_MISMATCH"
+    AGENT_SECURITY_POLICY_DENIED = "AGENT_SECURITY_POLICY_DENIED"
+    AGENT_SECURITY_APPROVAL_REQUIRED = "AGENT_SECURITY_APPROVAL_REQUIRED"
+    AGENT_SECURITY_THREAT_DETECTED = "AGENT_SECURITY_THREAT_DETECTED"
+    AGENT_SECURITY_POLICY_NOT_FOUND = "AGENT_SECURITY_POLICY_NOT_FOUND"
+    AGENT_SECURITY_PRINCIPAL_NOT_FOUND = "AGENT_SECURITY_PRINCIPAL_NOT_FOUND"
+
 
 class AgentErrorDetail(BaseModel):
     """Structured, sanitized error payload embedded in failed AgentResults and messages."""
@@ -2019,4 +2028,67 @@ class ObservabilityTenantViolationError(AgentLayerError, PermissionError):
             message,
             code=AgentErrorCode.OBSERVABILITY_TENANT_VIOLATION,
             http_status=403,
+        )
+
+
+# ---------------------------------------------------------------------------
+# Phase 4.15 — Agent Security, Permissions & Governance Exceptions
+# ---------------------------------------------------------------------------
+
+
+class AgentSecurityIdentityError(AgentLayerError, PermissionError):
+    """Raised when an agent or user security context is missing, unverified, or invalid."""
+
+    def __init__(self, message: str = "Invalid or unverified security principal.") -> None:
+        super().__init__(
+            message,
+            code=AgentErrorCode.AGENT_SECURITY_INVALID_IDENTITY,
+            http_status=403,
+        )
+
+
+class AgentSecurityTenantMismatchError(AgentLayerError, PermissionError):
+    """Raised when a cross-tenant agent security operation is attempted."""
+
+    def __init__(self, message: str = "Cross-tenant security access is forbidden.") -> None:
+        super().__init__(
+            message,
+            code=AgentErrorCode.AGENT_SECURITY_TENANT_MISMATCH,
+            http_status=403,
+        )
+
+
+class AgentSecurityPolicyDeniedError(AgentLayerError, PermissionError):
+    """Raised when the central Policy Enforcement Point denies an action."""
+
+    def __init__(self, reason_code: str, message: str = "Action denied by agent security policy.") -> None:
+        super().__init__(
+            message,
+            code=AgentErrorCode.AGENT_SECURITY_POLICY_DENIED,
+            http_status=403,
+            details={"reason_code": reason_code},
+        )
+
+
+class AgentSecurityThreatDetectedError(AgentLayerError, PermissionError):
+    """Raised when deterministic threat controls block a hostile or anomalous action."""
+
+    def __init__(self, rule_id: str, message: str) -> None:
+        super().__init__(
+            message,
+            code=AgentErrorCode.AGENT_SECURITY_THREAT_DETECTED,
+            http_status=403,
+            details={"rule_id": rule_id},
+        )
+
+
+class AgentSecurityPolicyNotFoundError(AgentLayerError, KeyError):
+    """Raised when a requested security policy cannot be found in the tenant."""
+
+    def __init__(self, policy_id: str) -> None:
+        super().__init__(
+            f"Security policy '{policy_id}' not found.",
+            code=AgentErrorCode.AGENT_SECURITY_POLICY_NOT_FOUND,
+            http_status=404,
+            details={"policy_id": policy_id},
         )

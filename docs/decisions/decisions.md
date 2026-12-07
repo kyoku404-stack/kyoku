@@ -2992,3 +2992,54 @@ Human-in-the-loop approvals (Phase 4.12) can pause workflows for minutes or hour
 
 #### Status
 ACCEPTED
+
+---
+
+### ADR-110: Fail-Closed Central Policy Enforcement Point with Explicit-Deny Precedence
+
+#### Date
+2026-12-07
+
+#### Context
+Checking permissions only at FastAPI endpoints leaves internal tool execution, retrieval, memory, and workflow resumption vulnerable to privilege escalation or confused-deputy attacks.
+
+#### Decision
+1. Centralize authorization inside `AgentPolicyEngine` (`allow`, `deny`, `require_approval`) decoupled from FastAPI request objects so APIs, workers, LangGraph nodes, and `KeepToolExecutor` enforce the same rules.
+2. Enforce explicit-deny precedence and fail closed (`deny`) whenever identity, tenant, or policy resolution fails.
+
+#### Status
+ACCEPTED
+
+---
+
+### ADR-111: Narrow-Only Scoped Delegation for Multi-Agent Subtasks
+
+#### Date
+2026-12-07
+
+#### Context
+Orchestrators and autonomous workflows delegate subtasks to specialized agents (research, synthesis, intelligence). A subtask or replan must never silently escalate authority beyond the parent execution's granted permissions.
+
+#### Decision
+1. Implement `delegate_scoped_context()` so delegated contexts intersect (`&`) requested permissions with the parent's `frozenset[str]` permissions.
+2. Reject spoofed `tenant_id`, `principal_type`, or unverified contexts via `issuer_verified` server-side construction.
+
+#### Status
+ACCEPTED
+
+---
+
+### ADR-112: Deterministic Threat Detection & Telemetry-Independent Security Enforcement
+
+#### Date
+2026-12-07
+
+#### Context
+Security controls must remain operational even when external observability exporters are degraded, and must detect anomalous behavior deterministically without delegating security decisions to a second LLM.
+
+#### Decision
+1. Implement deterministic threat rules (`ThreatDetector`) for repeated permission denials, cross-tenant probing, unknown/disabled tool calls, and prompt-injection payloads.
+2. Execute security policy checks and persistent audit recording independently of Phase 4.14 telemetry export health.
+
+#### Status
+ACCEPTED
