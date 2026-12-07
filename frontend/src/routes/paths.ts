@@ -58,6 +58,7 @@ export const ROUTES = {
   AGENT_OBSERVABILITY: '/agents/observability',
   AGENT_GOVERNANCE: '/agents/governance',
   AGENT_INCIDENTS: '/agents/incidents',
+  AGENT_RELEASES: '/agents/releases',
   RESEARCH: '/research',
   NOT_FOUND: '*',
 } as const;

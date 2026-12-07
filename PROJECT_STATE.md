@@ -4,7 +4,7 @@
 Phase 4 — Multi-Agent Intelligence Platform (Python + FastAPI + LangGraph)
 
 ## Current Sub-Phase
-Phase 4.17 — Agent Incident Management & Recovery (100% COMPLETE ✓)
+Phase 4.18 — Agent Deployment, Versioning & Release Management (100% COMPLETE ✓)
 
 ## Repository Health
 GREEN
@@ -30,6 +30,23 @@ Phase 4.14 (Agent Monitoring & Observability) is 100% COMPLETE across all four m
 Phase 4.15 (Agent Security, Permissions & Governance) is 100% COMPLETE across all four member roles (`UI_MODE = BACKEND_FIRST`, Stage 5 Frontend intentionally skipped).
 Phase 4.16 (Agent Governance, Compliance & Risk Management) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
 Phase 4.17 (Agent Incident Management & Recovery) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
+Phase 4.18 (Agent Deployment, Versioning & Release Management) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
+
+Phase 4.18 Member 1–4 + Stage 5 Frontend deliverables are COMPLETED:
+- Authored Architecture Specification (`docs/Architecture/phase-4.18-agent-deployment-versioning-release.md`), ADRs `ADR-119`–`ADR-121` (`docs/decisions/decisions.md`), API Section 37 (`docs/API/api-contract.md`), and DB Schema Section 3.41 (`docs/Database/database-schema.md`).
+- Implemented `backend/app/agents/releases/`, `backend/app/agents/release_validation/`, and `backend/app/agents/deployments/` (with `backend/app/releases/`, `backend/app/release_validation/`, `backend/app/deployments/` compatibility aliases).
+- Added 10 SQLAlchemy ORM models in `backend/app/models/agent_releases.py` and Alembic migration `backend/migrations/versions/8a9b0c1d2e3f_phase_4_18_agent_releases.py` (`7f8a9b0c1d2e` → `8a9b0c1d2e3f (head)`).
+- Mounted Phase 4.18 REST endpoints in `backend/app/api/v1/releases.py` (`/api/v1/*` and `/api/*`).
+- Built Stage 5 Frontend UI (`frontend/src/pages/AgentReleasesPage.tsx`, `frontend/src/hooks/useAgentReleases.ts`, `frontend/src/services/agentReleaseService.ts`, `frontend/src/types/agentReleases.ts`) wired into routes & `Sidebar.tsx`.
+- Empirical QA Gates:
+  - Ruff check across `backend/` & `tests/`: **0 errors**.
+  - Full unit test suite (`pytest tests/unit/`): **696 passed**.
+  - Integration & Demo QA (`test_db_migrations.py`, `test_phase4_15`..`test_phase4_18`): **9 passed**.
+  - Frontend build (`npm.cmd run build`), Vitest (`npm.cmd run test`), and Playwright Chromium E2E (`e2e/releases.spec.ts`, `1 passed`).
+
+---
+
+### Previous Milestone Archive (Phase 4.17)
 
 Phase 4.17 Member 1–4 + Stage 5 Frontend deliverables are COMPLETED:
 - Authored Architecture Specification (`docs/Architecture/phase-4.17-agent-incident-management-recovery.md`), ADRs `ADR-116`–`ADR-118` (`docs/decisions/decisions.md`), API Section 36 (`docs/API/api-contract.md`), and DB Schema Section 3.40 (`docs/Database/database-schema.md`).
