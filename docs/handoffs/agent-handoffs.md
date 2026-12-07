@@ -7800,3 +7800,17 @@ COMPLETED ✓
 - Mounted all 11 Phase 4.17 REST endpoints in `backend/app/api/v1/incidents.py` (`/api/v1/incidents/*` in `backend/app/api/v1/router.py` and `/api/incidents/*` compatibility mount in `backend/app/main.py`).
 - Authored integration & QA suite `tests/integration/test_phase4_17_incidents_api.py` covering all 10 Acceptance Checklist items and both Final Demonstration Scenarios.
 - Verified `ruff check backend/ tests/` (0 errors), `tests/unit/` (688 passed), and `test_db_migrations.py` + `test_phase4_15_agent_security_api.py` + `test_phase4_16_governance_api.py` + `test_phase4_17_incidents_api.py` (8 passed).
+
+---
+
+### Handoff Entry — Phase 4.17 Stage 5: Incident Management & Recovery Frontend UI
+
+- **Date:** 2026-12-08
+- **Author:** Frontend UI Lead (`UI_MODE = YES`)
+- **Branch:** `agent/ai-lead/feature/phase-4.17-agent-incident-management-recovery`
+- **Status:** COMPLETED — All 5 Stages Verified & Ready for Review
+
+#### Summary of Deliverables
+- Created `frontend/src/types/agentIncidents.ts`, `frontend/src/services/agentIncidentService.ts`, `frontend/src/hooks/useAgentIncidents.ts`, and `frontend/src/pages/AgentIncidentsPage.tsx`.
+- Wired `/agents/incidents` into `frontend/src/routes/paths.ts`, `frontend/src/routes/index.tsx`, and `frontend/src/components/common/Sidebar.tsx`.
+- Authored Vitest component test `frontend/src/tests/phase4_17_incidents.test.tsx` (passed) and Playwright Chromium E2E test `frontend/e2e/incidents.spec.ts` (`1 passed` in headless Chromium).
