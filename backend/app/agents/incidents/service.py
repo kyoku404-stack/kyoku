@@ -7,8 +7,6 @@ from datetime import UTC, datetime
 from typing import Any
 
 from backend.app.agents.incident_detection.contracts import IncidentSignal
-from backend.app.agents.incident_detection.rules import evaluate_signal
-from backend.app.agents.incident_detection.signal_ingestion import validate_signal
 from backend.app.agents.incidents.contracts import (
     Incident,
     IncidentEvent,
@@ -93,6 +91,11 @@ class IncidentManagementService:
         expected_tenant_id: str,
     ) -> tuple[Incident, bool]:
         """Validate, deduplicate, and ingest an incident signal. Returns (incident, deduplicated)."""
+        from backend.app.agents.incident_detection.rules import evaluate_signal
+        from backend.app.agents.incident_detection.signal_ingestion import (
+            validate_signal,
+        )
+
         clean = validate_signal(signal, expected_tenant_id=expected_tenant_id)
         fp = compute_dedup_fingerprint(
             tenant_id=clean.tenant_id,

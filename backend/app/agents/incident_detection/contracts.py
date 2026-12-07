@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Literal
 
-from backend.app.agents.incidents.contracts import IncidentSeverity
+IncidentSeverity = Literal["low", "medium", "high", "critical"]
 
 
 @dataclass(frozen=True)

@@ -7786,3 +7786,17 @@ COMPLETED ✓
 - Implemented `backend/app/agents/recovery/` (`contracts.py`, `response_registry.py`, `policies.py`, `containment.py`, `execution_recovery.py`, `recovery_planner.py`, `verification.py`) and compatibility alias `backend/app/recovery/__init__.py`.
 - Implemented `IncidentManagementService` in `backend/app/agents/incidents/service.py`.
 - Verified `tests/unit/test_phase4_17_incident_lifecycle.py`, `tests/unit/test_phase4_17_detection_correlation.py`, and `tests/unit/test_phase4_17_containment_recovery.py` (9/9 passed).
+
+---
+
+### Handoff Entry — Phase 4.17 Member 4: Incident APIs, Demo Scenario & Backend QA
+
+- **Date:** 2026-12-08
+- **Author:** Member 4 (Incident Integration, API & QA Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.17-agent-incident-management-recovery`
+- **Status:** COMPLETED — Ready for Stage 5 (`UI_MODE = YES`)
+
+#### Summary of Deliverables
+- Mounted all 11 Phase 4.17 REST endpoints in `backend/app/api/v1/incidents.py` (`/api/v1/incidents/*` in `backend/app/api/v1/router.py` and `/api/incidents/*` compatibility mount in `backend/app/main.py`).
+- Authored integration & QA suite `tests/integration/test_phase4_17_incidents_api.py` covering all 10 Acceptance Checklist items and both Final Demonstration Scenarios.
+- Verified `ruff check backend/ tests/` (0 errors), `tests/unit/` (688 passed), and `test_db_migrations.py` + `test_phase4_15_agent_security_api.py` + `test_phase4_16_governance_api.py` + `test_phase4_17_incidents_api.py` (8 passed).

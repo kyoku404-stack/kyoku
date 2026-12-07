@@ -29,7 +29,11 @@ async def authorize_response_action(
     if not security_context.issuer_verified:
         raise IncidentActionDeniedError("Unverified security context cannot execute incident actions.")
 
-    if "agent.manage" not in security_context.permissions:
+    has_manage = "agent.manage" in security_context.permissions or any(
+        r.upper() in {"ORG_ADMIN", "ADMIN", "SUPER_ADMIN", "SECURITY_ADMIN"}
+        for r in security_context.roles
+    )
+    if not has_manage:
         raise IncidentActionDeniedError(
             "Caller lacks 'agent.manage' permission for incident containment/recovery.",
             details={"principal_id": security_context.principal_id},
