@@ -44,6 +44,7 @@ from backend.app.api.v1.plugins import router as plugins_router
 from backend.app.api.v1.projects import router as projects_router
 from backend.app.api.v1.rag import router as rag_router
 from backend.app.api.v1.release import router as release_router
+from backend.app.api.v1.releases import router as releases_router
 from backend.app.api.v1.research import router as research_router
 from backend.app.api.v1.search import router as search_router
 from backend.app.api.v1.security import router as security_router
@@ -97,6 +98,7 @@ api_v1_router.include_router(observability_router)
 api_v1_router.include_router(agent_security_router)
 api_v1_router.include_router(governance_router)
 api_v1_router.include_router(incidents_router)
+api_v1_router.include_router(releases_router)
 api_v1_router.include_router(events_router)
 api_v1_router.include_router(security_router)
 api_v1_router.include_router(workflows_router)

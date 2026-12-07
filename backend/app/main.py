@@ -81,6 +81,7 @@ from backend.app.api.v1.incidents import router as incidents_router
 from backend.app.api.v1.intelligence import router as intelligence_router
 from backend.app.api.v1.memory import router as memory_router
 from backend.app.api.v1.observability import router as observability_router
+from backend.app.api.v1.releases import router as releases_router
 from backend.app.api.v1.triggers import router as triggers_router
 from backend.app.core.config import settings
 from backend.app.core.logging import get_logger, setup_logging
@@ -470,6 +471,9 @@ app.include_router(governance_router, prefix="/api")
 
 # 18. Mount Phase 4.17 Agent Incident Management Compatibility Router (/api/incidents/*)
 app.include_router(incidents_router, prefix="/api")
+
+# 19. Mount Phase 4.18 Agent Deployment & Releases Compatibility Router (/api/releases/*, /api/deployments/*)
+app.include_router(releases_router, prefix="/api")
 
 # 6. Mount Root-Level Observability & Health Probes (/health, /health/*)
 app.include_router(health_router)
