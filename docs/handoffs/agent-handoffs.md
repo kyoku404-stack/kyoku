@@ -7741,3 +7741,18 @@ COMPLETED ✓
 - Wired `/agents/governance` into `frontend/src/routes/paths.ts`, `frontend/src/routes/index.tsx`, and `frontend/src/components/common/Sidebar.tsx`.
 - Authored Vitest component test `frontend/src/tests/phase4_16_governance.test.tsx` (passed; full Vitest suite: 57 files, 400 passed).
 - Authored Playwright Chromium E2E test `frontend/e2e/governance.spec.ts` (`1 passed` in headless Chromium).
+
+---
+
+### Handoff Entry — Phase 4.17 Member 1: Incident Contracts, Lifecycle & Deduplication
+
+- **Date:** 2026-12-08
+- **Author:** Member 1 (Incident Registry & Lifecycle Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.17-agent-incident-management-recovery`
+- **Status:** COMPLETED — Ready for Member 2 (Detection, ORM & Migration)
+
+#### Summary of Deliverables
+- Authored architecture spec `docs/Architecture/phase-4.17-agent-incident-management-recovery.md`, ADRs (`ADR-116`..`ADR-118`), API contract (`Section 36`), and DB schema (`Section 3.40`).
+- Extended `backend/app/agents/errors.py` with Phase 4.17 error codes and exception classes.
+- Implemented `backend/app/agents/incidents/` (`contracts.py`, `severity.py`, `lifecycle.py`, `deduplication.py`, `correlation.py`, `ownership.py`) and compatibility alias `backend/app/incidents/__init__.py`.
+- Authored unit tests `tests/unit/test_phase4_17_incident_lifecycle.py` (3/3 passed).

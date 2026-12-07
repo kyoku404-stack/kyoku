@@ -235,6 +235,16 @@ class AgentErrorCode(str, Enum):
     GOVERNANCE_EVIDENCE_INVALID = "GOVERNANCE_EVIDENCE_INVALID"
     GOVERNANCE_ACTIVATION_DENIED = "GOVERNANCE_ACTIVATION_DENIED"
 
+    # Phase 4.17 Agent Incident Management & Recovery error codes
+    INCIDENT_NOT_FOUND = "INCIDENT_NOT_FOUND"
+    INCIDENT_INVALID_TRANSITION = "INCIDENT_INVALID_TRANSITION"
+    INCIDENT_TENANT_MISMATCH = "INCIDENT_TENANT_MISMATCH"
+    INCIDENT_ACTION_DENIED = "INCIDENT_ACTION_DENIED"
+    INCIDENT_ACTION_APPROVAL_REQUIRED = "INCIDENT_ACTION_APPROVAL_REQUIRED"
+    INCIDENT_ACTION_FAILED = "INCIDENT_ACTION_FAILED"
+    INCIDENT_VERIFICATION_REQUIRED = "INCIDENT_VERIFICATION_REQUIRED"
+    INCIDENT_DUPLICATE_SIDE_EFFECT = "INCIDENT_DUPLICATE_SIDE_EFFECT"
+
 
 class AgentErrorDetail(BaseModel):
     """Structured, sanitized error payload embedded in failed AgentResults and messages."""
@@ -2201,4 +2211,81 @@ class GovernanceActivationDeniedError(AgentLayerError, PermissionError):
             code=AgentErrorCode.GOVERNANCE_ACTIVATION_DENIED,
             http_status=403,
             details={"target_id": target_id, "governance_status": status},
+        )
+
+
+# ---------------------------------------------------------------------------
+# Phase 4.17 — Agent Incident Management & Recovery Exceptions
+# ---------------------------------------------------------------------------
+
+
+class IncidentNotFoundError(AgentLayerError, KeyError):
+    """Raised when an incident cannot be found in the caller's tenant."""
+
+    def __init__(self, incident_id: str) -> None:
+        super().__init__(
+            f"Incident '{incident_id}' not found.",
+            code=AgentErrorCode.INCIDENT_NOT_FOUND,
+            http_status=404,
+            details={"incident_id": incident_id},
+        )
+
+
+class IncidentInvalidTransitionError(AgentLayerError, ValueError):
+    """Raised when an incident lifecycle transition is not permitted."""
+
+    def __init__(self, current_status: str, target_status: str) -> None:
+        super().__init__(
+            f"Cannot transition incident from '{current_status}' to '{target_status}'.",
+            code=AgentErrorCode.INCIDENT_INVALID_TRANSITION,
+            http_status=422,
+            details={"current_status": current_status, "target_status": target_status},
+        )
+
+
+class IncidentActionDeniedError(AgentLayerError, PermissionError):
+    """Raised when a containment or recovery action is unauthorized or not allowlisted."""
+
+    def __init__(self, message: str, details: dict[str, Any] | None = None) -> None:
+        super().__init__(
+            message,
+            code=AgentErrorCode.INCIDENT_ACTION_DENIED,
+            http_status=403,
+            details=details or {},
+        )
+
+
+class IncidentActionApprovalRequiredError(AgentLayerError, PermissionError):
+    """Raised when a high-impact recovery action requires Phase 4.12 human approval."""
+
+    def __init__(self, action_type: str, approval_id: str | None = None) -> None:
+        super().__init__(
+            f"Recovery action '{action_type}' requires Phase 4.12 human approval.",
+            code=AgentErrorCode.INCIDENT_ACTION_APPROVAL_REQUIRED,
+            http_status=403,
+            details={"action_type": action_type, "approval_id": approval_id},
+        )
+
+
+class IncidentVerificationRequiredError(AgentLayerError, ValueError):
+    """Raised when resolving or closing an incident without passing recovery verification."""
+
+    def __init__(self, incident_id: str) -> None:
+        super().__init__(
+            f"Incident '{incident_id}' cannot be resolved without a passing recovery verification.",
+            code=AgentErrorCode.INCIDENT_VERIFICATION_REQUIRED,
+            http_status=422,
+            details={"incident_id": incident_id},
+        )
+
+
+class IncidentDuplicateSideEffectError(AgentLayerError, ValueError):
+    """Raised when a retry would duplicate an already-completed external side effect."""
+
+    def __init__(self, target_id: str, side_effect_key: str) -> None:
+        super().__init__(
+            f"Retry blocked: external side effect '{side_effect_key}' already completed for '{target_id}'.",
+            code=AgentErrorCode.INCIDENT_DUPLICATE_SIDE_EFFECT,
+            http_status=409,
+            details={"target_id": target_id, "side_effect_key": side_effect_key},
         )

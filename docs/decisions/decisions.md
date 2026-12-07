@@ -3078,3 +3078,54 @@ Requirements evolve over time. Overwriting past decisions or mutating requiremen
 
 #### Status
 ACCEPTED
+
+---
+
+### ADR-116: Allowlisted, Policy-Controlled Containment & Recovery Handlers
+
+#### Date
+2026-12-08
+
+#### Context
+Incident signals and diagnostic payloads often originate from external webhooks, failing tools, or untrusted prompts. Allowing arbitrary recovery commands or bypassing Phase 4.15 security would create severe privilege-escalation risks.
+
+#### Decision
+1. Represent containment and recovery operations strictly as allowlisted `ResponseAction` types (`cancel_execution`, `pause_workflow`, `disable_tool`, `quarantine_connector`, `health_check_connector`, `retry_execution`, `resume_workflow`) in `ResponseRegistry`.
+2. Require Phase 4.15 permission checks (`agent.manage`) and Phase 4.12 approval gating for configured high-impact recovery actions.
+
+#### Status
+ACCEPTED
+
+---
+
+### ADR-117: Idempotent Recovery Dispatch & Side-Effect Guards
+
+#### Date
+2026-12-08
+
+#### Context
+LangGraph checkpointing restores workflow state but does not guarantee exactly-once external side effects (e.g., report publishing, external API writes).
+
+#### Decision
+1. Persist every `ResponseAction` with a tenant-scoped `idempotency_key` before dispatch and record `incident_action_attempts`.
+2. Check completed side-effect markers before retrying an operation so completed external side effects are never duplicated.
+
+#### Status
+ACCEPTED
+
+---
+
+### ADR-118: Verification-Gated Incident Resolution & Deterministic Deduplication
+
+#### Date
+2026-12-08
+
+#### Context
+Alert storms from failing connectors or repeated policy denials can flood responders, while premature closure hides recurring defects.
+
+#### Decision
+1. Deduplicate incoming `IncidentSignal` records by `(tenant_id, fingerprint)` onto active incidents without merging distinct resources or categories.
+2. Require recorded `incident_verifications` before transitioning an incident to `resolved` or `closed`, and preserve the full `incident_events` timeline.
+
+#### Status
+ACCEPTED
