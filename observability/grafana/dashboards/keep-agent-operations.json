@@ -1,0 +1,37 @@
+{
+  "title": "KEEP Agent Operations Dashboard (Phase 4.14)",
+  "uid": "keep-agent-ops-414",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Workflow Throughput (executions/min)",
+      "type": "timeseries",
+      "targets": [{ "expr": "rate(keep_workflow_executions_total[5m]) * 60" }]
+    },
+    {
+      "id": 2,
+      "title": "Workflow Latency (p95)",
+      "type": "timeseries",
+      "targets": [{ "expr": "histogram_quantile(0.95, rate(keep_workflow_duration_seconds_bucket[5m]))" }]
+    },
+    {
+      "id": 3,
+      "title": "Tool Call Error Rate & Retries",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(keep_tool_calls_total{outcome!=\"succeeded\"}[5m])" },
+        { "expr": "rate(keep_agent_retries_total[5m])" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Pending Approvals & LLM Token Usage",
+      "type": "stat",
+      "targets": [
+        { "expr": "keep_approval_pending" },
+        { "expr": "sum(rate(keep_llm_tokens_total[5m]))" }
+      ]
+    }
+  ]
+}

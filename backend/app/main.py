@@ -77,6 +77,7 @@ from backend.app.api.v1.events import router as events_router
 from backend.app.api.v1.health import router as health_router
 from backend.app.api.v1.intelligence import router as intelligence_router
 from backend.app.api.v1.memory import router as memory_router
+from backend.app.api.v1.observability import router as observability_router
 from backend.app.api.v1.triggers import router as triggers_router
 from backend.app.core.config import settings
 from backend.app.core.logging import get_logger, setup_logging
@@ -454,6 +455,9 @@ app.include_router(approvals_router, prefix="/api")
 
 # 14. Mount Phase 4.13 Evaluation Compatibility Router (/api/evaluation/*)
 app.include_router(evaluation_router, prefix="/api")
+
+# 15. Mount Phase 4.14 Agent Observability Compatibility Router (/api/observability/*)
+app.include_router(observability_router, prefix="/api")
 
 # 6. Mount Root-Level Observability & Health Probes (/health, /health/*)
 app.include_router(health_router)

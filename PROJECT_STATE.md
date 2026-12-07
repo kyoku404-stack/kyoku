@@ -4,7 +4,7 @@
 Phase 4 — Multi-Agent Intelligence Platform (Python + FastAPI + LangGraph)
 
 ## Current Sub-Phase
-Phase 4.13 — Agent Evaluation & Benchmarking (100% COMPLETE ✓)
+Phase 4.14 — Agent Monitoring & Observability (100% COMPLETE ✓)
 
 ## Repository Health
 GREEN
@@ -26,6 +26,42 @@ Phase 4.10 (Event-Driven & Trigger-Based Agents) is 100% COMPLETE across all fou
 Phase 4.11 (Proactive Enterprise Intelligence) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
 Phase 4.12 (Human-in-the-Loop (HITL) & Approval System) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
 Phase 4.13 (Agent Evaluation & Benchmarking) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
+Phase 4.14 (Agent Monitoring & Observability) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
+
+Phase 4.14 Member 1 (Distributed Tracing, Context Propagation & Redaction) deliverables are COMPLETED:
+- Authored master Architecture Specification (`docs/Architecture/phase-4.14-agent-monitoring-observability.md`), ADRs `ADR-107`–`ADR-109` (`docs/decisions/decisions.md`), REST API Section 33 (`docs/API/api-contract.md`), and Schema Section 3.37 (`docs/Database/database-schema.md`).
+- Extended `backend/app/agents/errors.py` with 5 Phase 4.14 error codes and typed exception classes.
+- Implemented `config.py`, `attributes.py`, `redaction.py`, `context.py`, and `tracing.py` (`KeepTracer` with bounded backpressure & exporter outage resilience) under `backend/app/agents/observability/` with compatibility alias `backend/app/observability/`.
+- Authored unit tests `tests/unit/test_phase4_14_tracing.py` (2/2 passed).
+
+Phase 4.14 Member 2 (Agent Metrics, ORM Models, Alembic Migration & Dashboards) deliverables are COMPLETED:
+- Implemented `ExecutionDiagnosticModel` (`execution_diagnostics`) in `backend/app/models/agent_observability.py`, exported in `backend/app/models/__init__.py`.
+- Created Alembic migration `backend/migrations/versions/4c5d6e7f8a9b_phase_4_14_agent_observability.py` (`3b4c5d6e7f8a` → `4c5d6e7f8a9b (head)`).
+- Implemented `AgentObservabilityMetrics` (`metrics.py`) with bounded-label Prometheus collectors and `BaseObservabilityRepository` / `InMemoryObservabilityRepository` / `SqlAlchemyObservabilityRepository` (`repository.py`), plus Prometheus & Grafana configs under `observability/`.
+- Authored unit tests `tests/unit/test_phase4_14_metrics.py` (2/2 passed).
+
+Phase 4.14 Member 3 (Structured Logs, Alerts, Health & Diagnostics Service) deliverables are COMPLETED:
+- Implemented `CorrelatedJsonLogger` (`logging_config.py`), `AlertRuleEngine` (`alerts.py`), `ObservabilityHealthChecker` (`health.py`), and `ExecutionDiagnosticsService` (`diagnostics.py`).
+- Authored unit tests `tests/unit/test_phase4_14_alerts_logs.py` (2/2 passed).
+
+Phase 4.14 Member 4 (KEEP Operations API, Demo Scenario & Backend QA) deliverables are COMPLETED:
+- Mounted REST endpoints in `backend/app/api/v1/observability.py` (`/api/v1/observability/*` + `/api/observability/*` compatibility mount in `backend/app/main.py`, registered in `backend/app/api/v1/router.py`).
+- Authored integration & QA suite `tests/integration/test_phase4_14_observability_api.py` (1/1 passed) proving distributed parent/child trace lookup, log correlation, alert triggering, secret redaction, and cross-tenant/RBAC isolation.
+
+Phase 4.14 Stage 5 (Frontend UI, Vitest & Playwright E2E) deliverables are COMPLETED:
+- Created types (`frontend/src/types/agentObservability.ts`), API service (`frontend/src/services/agentObservabilityService.ts`), React hook (`frontend/src/hooks/useAgentObservability.ts`), modular components (`ObservabilityOverviewCards`, `ExecutionDiagnosticsList`, `TraceAndEventsInspector`), and `AgentObservabilityPage` mounted at `/agents/observability` with `Agent Observability` (`Phase 4.14`) Sidebar link.
+- Empirical QA Gates:
+  - Ruff check across `backend/` & `tests/`: **0 errors**.
+  - Alembic head: **`4c5d6e7f8a9b (head)`** (`tests/integration/test_db_migrations.py` **4/4 passed**).
+  - Full unit test suite (`pytest tests/unit/`): **663/663 passed**.
+  - Integration & security suite (`test_phase4_14_observability_api.py`, `test_db_migrations.py`, security isolation suites): **45/45 passed**.
+  - Frontend build (`tsc && vite build`): **0 errors** (1,923 modules).
+  - Vitest (`npx vitest run`): **56/56 files, 399/399 tests passed**.
+  - Playwright Chromium (`tests/e2e/phase4_14_agent_observability.spec.ts`): **1/1 passed**.
+
+---
+
+### Previous Milestone Archive (Phase 4.13)
 
 Phase 4.13 Member 1 (Evaluation Contracts, Datasets & Anti-Leakage) deliverables are COMPLETED:
 - Authored master Architecture Specification (`docs/Architecture/phase-4.13-agent-evaluation-benchmarking.md`), ADRs `ADR-104`–`ADR-106` (`docs/decisions/decisions.md`), REST API Section 32 (`docs/API/api-contract.md`), and Schema Section 3.36 (`docs/Database/database-schema.md`).

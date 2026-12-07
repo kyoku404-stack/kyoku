@@ -34,6 +34,7 @@ from backend.app.api.v1.members import router as members_router
 from backend.app.api.v1.memory import router as memory_router
 from backend.app.api.v1.metrics import router as metrics_router
 from backend.app.api.v1.notifications import router as notifications_router
+from backend.app.api.v1.observability import router as observability_router
 from backend.app.api.v1.organizations import router as organizations_router
 from backend.app.api.v1.planning import router as planning_router
 from backend.app.api.v1.plugins import router as plugins_router
@@ -89,6 +90,7 @@ api_v1_router.include_router(triggers_router)
 api_v1_router.include_router(intelligence_router)
 api_v1_router.include_router(approvals_router)
 api_v1_router.include_router(evaluation_router)
+api_v1_router.include_router(observability_router)
 api_v1_router.include_router(events_router)
 api_v1_router.include_router(security_router)
 api_v1_router.include_router(workflows_router)

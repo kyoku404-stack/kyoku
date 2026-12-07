@@ -76,6 +76,11 @@ const AgentEvaluationPage = lazy(() =>
     default: m.AgentEvaluationPage,
   }))
 );
+const AgentObservabilityPage = lazy(() =>
+  import('@/pages/AgentObservabilityPage').then((m) => ({
+    default: m.AgentObservabilityPage,
+  }))
+);
 const DashboardPage = lazy(() =>
 
   import('@/pages/DashboardPage').then((m) => ({ default: m.DashboardPage }))
@@ -524,6 +529,14 @@ export const router = createBrowserRouter([
         element: (
           <SuspenseWrapper>
             <AgentEvaluationPage />
+          </SuspenseWrapper>
+        ),
+      },
+      {
+        path: 'agents/observability',
+        element: (
+          <SuspenseWrapper>
+            <AgentObservabilityPage />
           </SuspenseWrapper>
         ),
       },
