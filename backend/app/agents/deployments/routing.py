@@ -14,8 +14,8 @@ def route_execution_release(
     execution_key: str,
 ) -> str:
     """Deterministically route an execution between candidate and previous release."""
-    if deployment.status == "rolled_back" and deployment.previous_release_id:
-        return deployment.previous_release_id
+    if deployment.status == "rolled_back":
+        return deployment.release_id
     if deployment.status == "paused" and deployment.previous_release_id:
         return deployment.previous_release_id
     if deployment.rollout_percentage >= 100 or not deployment.previous_release_id:

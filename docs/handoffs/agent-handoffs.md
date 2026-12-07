@@ -7859,3 +7859,17 @@ COMPLETED ✓
 - Implemented `backend/app/agents/deployments/` (`models.py`, `rollout.py`, `routing.py`, `health_checks.py`, `rollback.py`, `repository.py`, `service.py`) and compatibility alias `backend/app/deployments/__init__.py`.
 - Verified optimistic revision locking, canary routing (`5% → 25% → 50% → 100%`), health regression thresholds, execution version pinning, and compatibility-checked rollback.
 - Verified `tests/unit/test_phase4_18_release_registry.py`, `tests/unit/test_phase4_18_validation_pipeline.py`, and `tests/unit/test_phase4_18_deployments.py` (8/8 passed).
+
+---
+
+### Handoff Entry — Phase 4.18 Member 4: Release/Deployment APIs, Demo Scenario & Backend QA
+
+- **Date:** 2026-12-08
+- **Author:** Member 4 (Release Integration, API & QA Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.18-agent-deployment-versioning-release`
+- **Status:** COMPLETED — Ready for Stage 5 (`UI_MODE = YES`)
+
+#### Summary of Deliverables
+- Mounted all Phase 4.18 REST endpoints in `backend/app/api/v1/releases.py` (`/api/v1/*` in `backend/app/api/v1/router.py` and `/api/*` compatibility mount in `backend/app/main.py`).
+- Authored integration & QA suite `tests/integration/test_phase4_18_releases_api.py` covering all 10 Acceptance Checklist items and the 9-step Research Agent release lifecycle demo.
+- Verified `ruff check backend/ tests/` (0 errors), `tests/unit/` (696 passed), and `test_db_migrations.py` + `test_phase4_15`..`test_phase4_18` integration suites (9 passed).
