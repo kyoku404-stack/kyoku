@@ -63,6 +63,7 @@ class TestDatabaseMigrations:
             "5d6e7f8a9b0c",
             "6e7f8a9b0c1d",
             "7f8a9b0c1d2e",
+            "8a9b0c1d2e3f",
         )
 
     def test_schema_metadata_tables_completeness(self):
@@ -209,6 +210,16 @@ class TestDatabaseMigrations:
             "incident_action_attempts",
             "incident_verifications",
             "incident_postmortems",
+            "agent_releases",
+            "workflow_releases",
+            "release_artifacts",
+            "release_validation_runs",
+            "release_validation_checks",
+            "deployments",
+            "deployment_revisions",
+            "deployment_rollouts",
+            "deployment_health_checks",
+            "release_audit_events",
         }
 
         missing_tables = expected_tables - table_names
