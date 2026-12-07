@@ -6,6 +6,7 @@ Mounts and registers all v1 modular sub-routers.
 from backend.app.api.v1.activity import router as activity_router
 from backend.app.api.v1.agent_collaboration import router as agent_collaboration_router
 from backend.app.api.v1.agent_executions import router as agent_executions_router
+from backend.app.api.v1.agent_security import router as agent_security_router
 from backend.app.api.v1.agent_workflows import router as agent_workflows_router
 from backend.app.api.v1.agents import router as agents_router
 from backend.app.api.v1.ai import router as ai_router
@@ -91,6 +92,7 @@ api_v1_router.include_router(intelligence_router)
 api_v1_router.include_router(approvals_router)
 api_v1_router.include_router(evaluation_router)
 api_v1_router.include_router(observability_router)
+api_v1_router.include_router(agent_security_router)
 api_v1_router.include_router(events_router)
 api_v1_router.include_router(security_router)
 api_v1_router.include_router(workflows_router)

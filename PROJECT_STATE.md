@@ -4,7 +4,7 @@
 Phase 4 — Multi-Agent Intelligence Platform (Python + FastAPI + LangGraph)
 
 ## Current Sub-Phase
-Phase 4.14 — Agent Monitoring & Observability (100% COMPLETE ✓)
+Phase 4.15 — Agent Security, Permissions & Governance (100% COMPLETE ✓)
 
 ## Repository Health
 GREEN
@@ -27,6 +27,36 @@ Phase 4.11 (Proactive Enterprise Intelligence) is 100% COMPLETE across all four 
 Phase 4.12 (Human-in-the-Loop (HITL) & Approval System) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
 Phase 4.13 (Agent Evaluation & Benchmarking) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
 Phase 4.14 (Agent Monitoring & Observability) is 100% COMPLETE across all four member roles + Stage 5 Frontend UI (`UI_MODE = YES`).
+Phase 4.15 (Agent Security, Permissions & Governance) is 100% COMPLETE across all four member roles (`UI_MODE = BACKEND_FIRST`, Stage 5 Frontend intentionally skipped).
+
+Phase 4.15 Member 1 (Identity, Security Context & Least-Privilege Roles) deliverables are COMPLETED:
+- Authored master Architecture Specification (`docs/Architecture/phase-4.15-agent-security-permissions-governance.md`), ADRs `ADR-110`–`ADR-112` (`docs/decisions/decisions.md`), REST API Section 34 (`docs/API/api-contract.md`), and Schema Section 3.38 (`docs/Database/database-schema.md`).
+- Extended `backend/app/agents/errors.py` with 7 Phase 4.15 error codes and typed exception classes.
+- Implemented `permissions.py`, `roles.py`, `identities.py`, and `context.py` (`SecurityContext`, narrow-only `delegate_scoped_context`, and `verify_worker_context`) under `backend/app/agents/security/` with compatibility alias `backend/app/security/`.
+- Authored unit tests `tests/unit/test_phase4_15_identity.py` (2/2 passed).
+
+Phase 4.15 Member 2 (Policy Engine, ORM Models, Migration & Repository) deliverables are COMPLETED:
+- Implemented 7 SQLAlchemy ORM models (`SecurityPrincipalModel`, `SecurityRoleModel`, `SecurityRolePermissionModel`, `SecurityPrincipalAssignmentModel`, `SecurityPolicyModel`, `SecurityAuditEventModel`, `SecurityAlertModel`) in `backend/app/models/agent_security.py`, exported in `backend/app/models/__init__.py`.
+- Created Alembic migration `backend/migrations/versions/5d6e7f8a9b0c_phase_4_15_agent_security.py` (`4c5d6e7f8a9b` → `5d6e7f8a9b0c (head)`).
+- Implemented `policy_models.py`, `policy_registry.py`, `policy_engine.py` (`AgentPolicyEngine`), and `repository.py` (`InMemoryAgentSecurityRepository`, `SqlAlchemyAgentSecurityRepository`).
+- Authored unit tests `tests/unit/test_phase4_15_policy_engine.py` (1/1 passed).
+
+Phase 4.15 Member 3 (Policy Enforcement Point, Threat Protection & Audit) deliverables are COMPLETED:
+- Implemented `redaction.py`, `audit.py` (`SecurityAuditService`), `tenant_isolation.py`, `resource_access.py` (`ResourceAccessGuard`), `approval_guard.py` (`ApprovalRevalidationGuard`), `threat_detection.py` (`DeterministicThreatDetector`), and `enforcement.py` (`PolicyEnforcementPoint`, `execute_authorized_tool`).
+- Authored unit tests `tests/unit/test_phase4_15_enforcement_threats.py` (2/2 passed).
+
+Phase 4.15 Member 4 (Security Admin APIs, Demo Scenario & Backend QA) deliverables are COMPLETED:
+- Mounted REST endpoints in `backend/app/api/v1/agent_security.py` (`/api/v1/security/*` + `/api/security/*` compatibility mount in `backend/app/main.py`, registered in `backend/app/api/v1/router.py`).
+- Authored integration & QA suite `tests/integration/test_phase4_15_agent_security_api.py` (2/2 passed) proving RBAC, policy versioning & revocation, cross-tenant isolation, authorized research, Phase 4.12 approval binding & revalidation, audit events, and deterministic threat alerts.
+- Empirical QA Gates:
+  - Ruff check across `backend/` & `tests/`: **0 errors**.
+  - Alembic head: **`5d6e7f8a9b0c (head)`** (`tests/integration/test_db_migrations.py` **4/4 passed**).
+  - Full unit test suite (`pytest tests/unit/`): **668/668 passed**.
+  - Integration & security suite (`test_phase4_15_agent_security_api.py`, `test_db_migrations.py`, security isolation suites): **46/46 passed**.
+
+---
+
+### Previous Milestone Archive (Phase 4.14)
 
 Phase 4.14 Member 1 (Distributed Tracing, Context Propagation & Redaction) deliverables are COMPLETED:
 - Authored master Architecture Specification (`docs/Architecture/phase-4.14-agent-monitoring-observability.md`), ADRs `ADR-107`–`ADR-109` (`docs/decisions/decisions.md`), REST API Section 33 (`docs/API/api-contract.md`), and Schema Section 3.37 (`docs/Database/database-schema.md`).

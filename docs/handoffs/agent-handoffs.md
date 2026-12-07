@@ -7611,3 +7611,59 @@ COMPLETED ✓
 #### Summary of Deliverables
 - Implemented `frontend/src/types/agentObservability.ts`, `frontend/src/services/agentObservabilityService.ts`, `frontend/src/hooks/useAgentObservability.ts`, `frontend/src/components/observability/{ObservabilityOverviewCards,ExecutionDiagnosticsList,TraceAndEventsInspector}.tsx`, and `frontend/src/pages/AgentObservabilityPage.tsx` mounted at `/agents/observability` with `Agent Observability` (`Phase 4.14`) Sidebar link.
 - Verified `tsc && vite build` (0 errors, 1,923 modules), Vitest (`56/56` files, `399/399` tests passed), and Playwright Chromium (`tests/e2e/phase4_14_agent_observability.spec.ts`, `1/1` passed).
+
+---
+
+### Handoff Entry — Phase 4.15 Member 1: Agent Identity, Security Context & Least-Privilege Roles
+
+- **Date:** 2026-12-07
+- **Author:** Member 1 (Identity & Security Context Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.15-agent-security-permissions-governance`
+- **Status:** COMPLETED — Ready for Member 2 (Policy Engine, ORM Models & Migrations)
+
+#### Summary of Deliverables
+- Authored `docs/Architecture/phase-4.15-agent-security-permissions-governance.md`, ADRs `ADR-110`–`ADR-112`, API contract §34, and DB schema §3.38.
+- Extended `backend/app/agents/errors.py` with 7 Phase 4.15 error codes and typed exception classes.
+- Implemented `permissions.py`, `roles.py`, `identities.py`, and `context.py` (`SecurityContext`, narrow-only `delegate_scoped_context`, and `verify_worker_context`) under `backend/app/agents/security/` with compatibility alias `backend/app/security/`.
+- Authored unit tests `tests/unit/test_phase4_15_identity.py` (2/2 passed).
+
+---
+
+### Handoff Entry — Phase 4.15 Member 2: Policy Engine, ORM Models, Migration & Repository
+
+- **Date:** 2026-12-07
+- **Author:** Member 2 (Permissions & Policy Engine Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.15-agent-security-permissions-governance`
+- **Status:** COMPLETED — Ready for Member 3 (Enforcement, Threat Protection & Audit)
+
+#### Summary of Deliverables
+- Implemented 7 SQLAlchemy ORM models (`SecurityPrincipalModel`, `SecurityRoleModel`, `SecurityRolePermissionModel`, `SecurityPrincipalAssignmentModel`, `SecurityPolicyModel`, `SecurityAuditEventModel`, `SecurityAlertModel`) in `backend/app/models/agent_security.py`, exported in `backend/app/models/__init__.py`.
+- Created Alembic migration `backend/migrations/versions/5d6e7f8a9b0c_phase_4_15_agent_security.py` (`4c5d6e7f8a9b` → `5d6e7f8a9b0c (head)`).
+- Implemented `policy_models.py`, `policy_registry.py`, `policy_engine.py` (`AgentPolicyEngine`), and `repository.py` (`InMemoryAgentSecurityRepository`, `SqlAlchemyAgentSecurityRepository`).
+- Authored unit tests `tests/unit/test_phase4_15_policy_engine.py` (1/1 passed).
+
+---
+
+### Handoff Entry — Phase 4.15 Member 3: Policy Enforcement Point, Threat Protection & Audit
+
+- **Date:** 2026-12-07
+- **Author:** Member 3 (Enforcement, Threat Protection & Audit Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.15-agent-security-permissions-governance`
+- **Status:** COMPLETED — Ready for Member 4 (Security Admin APIs & QA)
+
+#### Summary of Deliverables
+- Implemented `redaction.py`, `audit.py` (`SecurityAuditService`), `tenant_isolation.py`, `resource_access.py` (`ResourceAccessGuard`), `approval_guard.py` (`ApprovalRevalidationGuard`), `threat_detection.py` (`DeterministicThreatDetector`), and `enforcement.py` (`PolicyEnforcementPoint` + `execute_authorized_tool`).
+- Authored unit tests `tests/unit/test_phase4_15_enforcement_threats.py` (2/2 passed).
+
+---
+
+### Handoff Entry — Phase 4.15 Member 4: Security Admin APIs, Demo Scenario & Backend QA
+
+- **Date:** 2026-12-07
+- **Author:** Member 4 (KEEP Integration, API & Security QA Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.15-agent-security-permissions-governance`
+- **Status:** COMPLETED — Ready for Review (`UI_MODE = BACKEND_FIRST`, Stage 5 skipped)
+
+#### Summary of Deliverables
+- Mounted all Phase 4.15 REST endpoints in `backend/app/api/v1/agent_security.py` (`/api/v1/security/*` + `/api/security/*` compatibility mount in `backend/app/main.py`, registered in `backend/app/api/v1/router.py`).
+- Authored integration & QA suite `tests/integration/test_phase4_15_agent_security_api.py` (2/2 passed) proving RBAC, policy versioning & revocation, cross-tenant isolation, authorized research, Phase 4.12 approval binding & revalidation, audit events, and deterministic threat alerts.
