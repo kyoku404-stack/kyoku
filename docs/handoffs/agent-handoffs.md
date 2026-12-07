@@ -7756,3 +7756,19 @@ COMPLETED ✓
 - Extended `backend/app/agents/errors.py` with Phase 4.17 error codes and exception classes.
 - Implemented `backend/app/agents/incidents/` (`contracts.py`, `severity.py`, `lifecycle.py`, `deduplication.py`, `correlation.py`, `ownership.py`) and compatibility alias `backend/app/incidents/__init__.py`.
 - Authored unit tests `tests/unit/test_phase4_17_incident_lifecycle.py` (3/3 passed).
+
+---
+
+### Handoff Entry — Phase 4.17 Member 2: Detection, Correlation, ORM Models & Migration
+
+- **Date:** 2026-12-08
+- **Author:** Member 2 (Detection & Persistence Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.17-agent-incident-management-recovery`
+- **Status:** COMPLETED — Ready for Member 3 (Containment & Recovery Engine)
+
+#### Summary of Deliverables
+- Created 8 SQLAlchemy ORM models in `backend/app/models/agent_incidents.py` and exported in `backend/app/models/__init__.py`.
+- Created Alembic migration `backend/migrations/versions/7f8a9b0c1d2e_phase_4_17_agent_incidents.py` and updated `tests/integration/test_db_migrations.py`.
+- Implemented `backend/app/agents/incident_detection/` (`contracts.py`, `rules.py`, `observability_adapter.py`, `security_adapter.py`, `evaluation_adapter.py`, `signal_ingestion.py`) and compatibility alias `backend/app/incident_detection/__init__.py`.
+- Implemented `SqlAlchemyIncidentRepository` in `backend/app/agents/incidents/repository.py`.
+- Verified `tests/unit/test_phase4_17_incident_lifecycle.py`, `tests/unit/test_phase4_17_detection_correlation.py`, and `tests/integration/test_db_migrations.py` (9/9 passed).
