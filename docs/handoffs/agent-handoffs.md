@@ -7682,3 +7682,19 @@ COMPLETED ✓
 - Added Phase 4.16 error codes and exception classes to `backend/app/agents/errors.py`.
 - Implemented `backend/app/agents/governance/` (`contracts.py`, `requirements.py`, `policy_registry.py`, `applicability.py`, `decision_engine.py`, `review_scheduler.py`) and compatibility alias `backend/app/governance/__init__.py`.
 - Authored unit tests `tests/unit/test_phase4_16_governance_policies.py` (5/5 passed).
+
+---
+
+### Handoff Entry — Phase 4.16 Member 2: Risk Register, ORM Models, Migration & Repositories
+
+- **Date:** 2026-12-07
+- **Author:** Member 2 (Risk Register & Persistence Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.16-agent-governance-compliance-risk`
+- **Status:** COMPLETED — Ready for Member 3 (Compliance Evidence & Reporting)
+
+#### Summary of Deliverables
+- Created 10 SQLAlchemy ORM models in `backend/app/models/agent_governance.py` and exported in `backend/app/models/__init__.py`.
+- Created Alembic migration `backend/migrations/versions/6e7f8a9b0c1d_phase_4_16_agent_governance.py` and updated `tests/integration/test_db_migrations.py`.
+- Implemented `backend/app/agents/risk/` (`contracts.py`, `scoring.py`, `mitigation.py`, `risk_registry.py`, `repository.py`) and compatibility alias `backend/app/risk/__init__.py`.
+- Implemented `SqlAlchemyGovernanceRepository` in `backend/app/agents/governance/repository.py`.
+- Verified `tests/unit/test_phase4_16_risk_register.py` and `tests/integration/test_db_migrations.py` (7/7 passed).
