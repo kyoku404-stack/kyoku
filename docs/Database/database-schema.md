@@ -2969,3 +2969,20 @@ Append-only security decision audit trail and deterministic threat alerts.
 | `risk_mitigations` | `mitigation_id`, `tenant_id`, `risk_id`, `action_plan`, `owner_id`, `due_date`, `status`, `completed_at` | Risk remediation plans and due dates |
 | `governance_reviews` | `review_id`, `tenant_id`, `target_id`, `reviewer_id`, `scheduled_for`, `completed_at`, `status`, `notes` | Scheduled and completed periodic reviews |
 | `governance_audit_events` | `event_id`, `tenant_id`, `entity_type`, `entity_id`, `action`, `actor_id`, `details`, `created_at` | Append-only governance change history |
+
+---
+
+### 3.40 Phase 4.17 — Agent Incident Management & Recovery Tables
+
+8 tenant-scoped tables supporting incident lifecycle, signal deduplication, timelines, response actions, attempts, verification, and postmortems:
+
+| Table | Key Columns | Purpose |
+| :--- | :--- | :--- |
+| `incidents` | `incident_id`, `tenant_id`, `title`, `severity`, `status`, `category`, `source_type`, `source_id`, `owner_id`, `fingerprint`, `correlation_id`, `version` | Current incident state and ownership |
+| `incident_signals` | `signal_id`, `tenant_id`, `incident_id`, `source`, `signal_type`, `resource_type`, `resource_id`, `fingerprint`, `correlation_id`, `occurred_at`, `details` | Source signals linked to incidents |
+| `incident_events` | `event_id`, `tenant_id`, `incident_id`, `event_type`, `actor_id`, `summary`, `details`, `created_at` | Append-oriented incident timeline |
+| `incident_resource_links` | `link_id`, `tenant_id`, `incident_id`, `resource_type`, `resource_id`, `impact_level`, `created_at` | Affected executions, agents, tools, and dependencies |
+| `incident_response_actions` | `action_id`, `tenant_id`, `incident_id`, `action_type`, `target_type`, `target_id`, `status`, `requested_by`, `idempotency_key`, `approval_id`, `details` | Requested containment and recovery actions |
+| `incident_action_attempts` | `attempt_id`, `tenant_id`, `action_id`, `attempt_number`, `status`, `outcome`, `error_message`, `created_at` | Attempt results, retries, and uncertain outcomes |
+| `incident_verifications` | `verification_id`, `tenant_id`, `incident_id`, `verified_by`, `passed`, `evidence_summary`, `checks`, `created_at` | Evidence that recovery succeeded |
+| `incident_postmortems` | `postmortem_id`, `tenant_id`, `incident_id`, `root_cause`, `impact_summary`, `corrective_actions`, `lessons_learned`, `author_id`, `created_at` | Root cause, impact, and corrective actions |

@@ -29,6 +29,7 @@ from backend.app.api.v1.events import router as events_router
 from backend.app.api.v1.governance import router as governance_router
 from backend.app.api.v1.graph import router as graph_router
 from backend.app.api.v1.health import router as health_router
+from backend.app.api.v1.incidents import router as incidents_router
 from backend.app.api.v1.ingestion import router as ingestion_router
 from backend.app.api.v1.intelligence import router as intelligence_router
 from backend.app.api.v1.invitations import router as invitations_router
@@ -95,6 +96,7 @@ api_v1_router.include_router(evaluation_router)
 api_v1_router.include_router(observability_router)
 api_v1_router.include_router(agent_security_router)
 api_v1_router.include_router(governance_router)
+api_v1_router.include_router(incidents_router)
 api_v1_router.include_router(events_router)
 api_v1_router.include_router(security_router)
 api_v1_router.include_router(workflows_router)

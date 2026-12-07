@@ -43,6 +43,16 @@ from backend.app.models.agent_governance import (
     RiskMitigationModel,
     RiskRegisterModel,
 )
+from backend.app.models.agent_incidents import (
+    IncidentActionAttemptModel,
+    IncidentEventModel,
+    IncidentModel,
+    IncidentPostmortemModel,
+    IncidentResourceLinkModel,
+    IncidentResponseActionModel,
+    IncidentSignalModel,
+    IncidentVerificationModel,
+)
 from backend.app.models.agent_intelligence import (
     IntelligenceAuditEventModel,
     IntelligenceEvidenceModel,
@@ -233,6 +243,14 @@ __all__ = [
     "GovernanceRequirementModel",
     "GovernanceReviewModel",
     "GovernanceTargetModel",
+    "IncidentActionAttemptModel",
+    "IncidentEventModel",
+    "IncidentModel",
+    "IncidentPostmortemModel",
+    "IncidentResourceLinkModel",
+    "IncidentResponseActionModel",
+    "IncidentSignalModel",
+    "IncidentVerificationModel",
     "IngestionJob",
     "IntelligenceAuditEventModel",
     "IntelligenceEvidenceModel",

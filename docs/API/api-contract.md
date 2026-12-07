@@ -5770,3 +5770,22 @@ All governance endpoints require JWT authentication, strict tenant scoping, and 
 - `GET /api/v1/governance/evidence` — Search compliance evidence references (`agent.view`).
 - `POST /api/v1/governance/evidence` — Attach and validate an evidence reference (`agent.manage`).
 - `POST /api/v1/governance/reports` — Generate a traceable governance summary report (`agent.view`).
+
+---
+
+## 36. Phase 4.17 — Agent Incident Management & Recovery Endpoints
+
+All incident endpoints require JWT authentication, strict tenant scoping, and `ApiResponse[T]` envelopes. Mounted under `/api/v1/incidents/*` and `/api/incidents/*`.
+
+### 36.1 Signals, Incidents, Containment, Recovery, Resolution & Postmortems
+- `POST /api/v1/incidents/signals` — Ingest an authenticated incident signal with deduplication (`agent.manage`).
+- `GET /api/v1/incidents` — List incidents within the caller's tenant (`agent.view`).
+- `POST /api/v1/incidents` — Create an incident manually (`agent.manage`).
+- `GET /api/v1/incidents/{incident_id}` — Retrieve incident details, linked resources, verifications, and postmortem (`agent.view`).
+- `GET /api/v1/incidents/{incident_id}/timeline` — Inspect chronological `incident_events` timeline (`agent.view`).
+- `POST /api/v1/incidents/{incident_id}/assign` — Assign an incident owner (`agent.manage`).
+- `POST /api/v1/incidents/{incident_id}/contain` — Execute an authorized allowlisted containment action (`agent.manage`).
+- `POST /api/v1/incidents/{incident_id}/recover` — Execute an approved, idempotent recovery action (`agent.manage`).
+- `GET /api/v1/incidents/{incident_id}/actions` — Inspect response actions and attempt outcomes (`agent.view`).
+- `POST /api/v1/incidents/{incident_id}/resolve` — Record verification and resolve an incident (`agent.manage`).
+- `POST /api/v1/incidents/{incident_id}/close` — Close an incident with postmortem root cause and corrective actions (`agent.manage`).

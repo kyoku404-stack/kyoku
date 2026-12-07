@@ -7741,3 +7741,76 @@ COMPLETED ✓
 - Wired `/agents/governance` into `frontend/src/routes/paths.ts`, `frontend/src/routes/index.tsx`, and `frontend/src/components/common/Sidebar.tsx`.
 - Authored Vitest component test `frontend/src/tests/phase4_16_governance.test.tsx` (passed; full Vitest suite: 57 files, 400 passed).
 - Authored Playwright Chromium E2E test `frontend/e2e/governance.spec.ts` (`1 passed` in headless Chromium).
+
+---
+
+### Handoff Entry — Phase 4.17 Member 1: Incident Contracts, Lifecycle & Deduplication
+
+- **Date:** 2026-12-08
+- **Author:** Member 1 (Incident Registry & Lifecycle Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.17-agent-incident-management-recovery`
+- **Status:** COMPLETED — Ready for Member 2 (Detection, ORM & Migration)
+
+#### Summary of Deliverables
+- Authored architecture spec `docs/Architecture/phase-4.17-agent-incident-management-recovery.md`, ADRs (`ADR-116`..`ADR-118`), API contract (`Section 36`), and DB schema (`Section 3.40`).
+- Extended `backend/app/agents/errors.py` with Phase 4.17 error codes and exception classes.
+- Implemented `backend/app/agents/incidents/` (`contracts.py`, `severity.py`, `lifecycle.py`, `deduplication.py`, `correlation.py`, `ownership.py`) and compatibility alias `backend/app/incidents/__init__.py`.
+- Authored unit tests `tests/unit/test_phase4_17_incident_lifecycle.py` (3/3 passed).
+
+---
+
+### Handoff Entry — Phase 4.17 Member 2: Detection, Correlation, ORM Models & Migration
+
+- **Date:** 2026-12-08
+- **Author:** Member 2 (Detection & Persistence Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.17-agent-incident-management-recovery`
+- **Status:** COMPLETED — Ready for Member 3 (Containment & Recovery Engine)
+
+#### Summary of Deliverables
+- Created 8 SQLAlchemy ORM models in `backend/app/models/agent_incidents.py` and exported in `backend/app/models/__init__.py`.
+- Created Alembic migration `backend/migrations/versions/7f8a9b0c1d2e_phase_4_17_agent_incidents.py` and updated `tests/integration/test_db_migrations.py`.
+- Implemented `backend/app/agents/incident_detection/` (`contracts.py`, `rules.py`, `observability_adapter.py`, `security_adapter.py`, `evaluation_adapter.py`, `signal_ingestion.py`) and compatibility alias `backend/app/incident_detection/__init__.py`.
+- Implemented `SqlAlchemyIncidentRepository` in `backend/app/agents/incidents/repository.py`.
+- Verified `tests/unit/test_phase4_17_incident_lifecycle.py`, `tests/unit/test_phase4_17_detection_correlation.py`, and `tests/integration/test_db_migrations.py` (9/9 passed).
+
+---
+
+### Handoff Entry — Phase 4.17 Member 3: Containment, Recovery, Idempotency & Verification
+
+- **Date:** 2026-12-08
+- **Author:** Member 3 (Containment & Recovery Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.17-agent-incident-management-recovery`
+- **Status:** COMPLETED — Ready for Member 4 (Incident APIs & QA)
+
+#### Summary of Deliverables
+- Implemented `backend/app/agents/recovery/` (`contracts.py`, `response_registry.py`, `policies.py`, `containment.py`, `execution_recovery.py`, `recovery_planner.py`, `verification.py`) and compatibility alias `backend/app/recovery/__init__.py`.
+- Implemented `IncidentManagementService` in `backend/app/agents/incidents/service.py`.
+- Verified `tests/unit/test_phase4_17_incident_lifecycle.py`, `tests/unit/test_phase4_17_detection_correlation.py`, and `tests/unit/test_phase4_17_containment_recovery.py` (9/9 passed).
+
+---
+
+### Handoff Entry — Phase 4.17 Member 4: Incident APIs, Demo Scenario & Backend QA
+
+- **Date:** 2026-12-08
+- **Author:** Member 4 (Incident Integration, API & QA Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.17-agent-incident-management-recovery`
+- **Status:** COMPLETED — Ready for Stage 5 (`UI_MODE = YES`)
+
+#### Summary of Deliverables
+- Mounted all 11 Phase 4.17 REST endpoints in `backend/app/api/v1/incidents.py` (`/api/v1/incidents/*` in `backend/app/api/v1/router.py` and `/api/incidents/*` compatibility mount in `backend/app/main.py`).
+- Authored integration & QA suite `tests/integration/test_phase4_17_incidents_api.py` covering all 10 Acceptance Checklist items and both Final Demonstration Scenarios.
+- Verified `ruff check backend/ tests/` (0 errors), `tests/unit/` (688 passed), and `test_db_migrations.py` + `test_phase4_15_agent_security_api.py` + `test_phase4_16_governance_api.py` + `test_phase4_17_incidents_api.py` (8 passed).
+
+---
+
+### Handoff Entry — Phase 4.17 Stage 5: Incident Management & Recovery Frontend UI
+
+- **Date:** 2026-12-08
+- **Author:** Frontend UI Lead (`UI_MODE = YES`)
+- **Branch:** `agent/ai-lead/feature/phase-4.17-agent-incident-management-recovery`
+- **Status:** COMPLETED — All 5 Stages Verified & Ready for Review
+
+#### Summary of Deliverables
+- Created `frontend/src/types/agentIncidents.ts`, `frontend/src/services/agentIncidentService.ts`, `frontend/src/hooks/useAgentIncidents.ts`, and `frontend/src/pages/AgentIncidentsPage.tsx`.
+- Wired `/agents/incidents` into `frontend/src/routes/paths.ts`, `frontend/src/routes/index.tsx`, and `frontend/src/components/common/Sidebar.tsx`.
+- Authored Vitest component test `frontend/src/tests/phase4_17_incidents.test.tsx` (passed) and Playwright Chromium E2E test `frontend/e2e/incidents.spec.ts` (`1 passed` in headless Chromium).
