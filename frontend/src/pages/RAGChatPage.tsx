@@ -90,7 +90,7 @@ export const RAGChatPage: React.FC = () => {
                 AI Knowledge Search &amp; Q&amp;A
               </h1>
               <Badge variant="outline" className="text-[10px] text-primary border-primary/30">
-                Phase 2.2 Active
+                RAG Active
               </Badge>
             </div>
             <p className="text-xs text-muted-foreground">

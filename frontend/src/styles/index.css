@@ -92,3 +92,48 @@
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(51, 65, 85, 0.8);
 }
+
+/* Harmonize dark-only slate surfaces when Light Mode is active */
+html.light main .bg-slate-950,
+html.light main .bg-gray-950 {
+  background-color: hsl(var(--background)) !important;
+}
+
+html.light main .bg-slate-950\/60,
+html.light main .bg-slate-950\/80,
+html.light main .bg-slate-900\/40,
+html.light main .bg-slate-900\/50,
+html.light main .bg-slate-900\/60,
+html.light main .bg-slate-900\/80 {
+  background-color: hsl(var(--muted) / 0.55) !important;
+}
+
+html.light main .bg-slate-900,
+html.light main .bg-gray-900 {
+  background-color: hsl(var(--card)) !important;
+}
+
+html.light main .border-slate-800,
+html.light main .border-slate-800\/80,
+html.light main .border-slate-700,
+html.light main .border-gray-800 {
+  border-color: hsl(var(--border)) !important;
+}
+
+html.light main .text-slate-100,
+html.light main .text-slate-200,
+html.light main .text-slate-300 {
+  color: hsl(var(--foreground)) !important;
+}
+
+html.light main .text-slate-400 {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+html.light main h1.text-white,
+html.light main h2.text-white,
+html.light main h3.text-white,
+html.light main .bg-slate-900 .text-white:not(.bg-indigo-600):not(.bg-emerald-600):not(.bg-rose-600):not(.bg-primary),
+html.light main .bg-slate-950 .text-white:not(.bg-indigo-600):not(.bg-emerald-600):not(.bg-rose-600):not(.bg-primary) {
+  color: hsl(var(--foreground)) !important;
+}

@@ -328,6 +328,98 @@ class DefaultRAGReranker(BaseRAGReranker):
         return reranked_list[:top_k]
 
 
+class CrossEncoderRAGReranker(BaseRAGReranker):
+    """Neural Cross-Encoder reranker (BAAI/bge-reranker-large) with relevance threshold filtering.
+
+    Lazily loads sentence_transformers.CrossEncoder('BAAI/bge-reranker-large') when available
+    and falls back to DefaultRAGReranker in constrained/offline test environments.
+    """
+
+    def __init__(
+        self,
+        model_name: str = "BAAI/bge-reranker-large",
+        min_score_threshold: float = 0.15,
+        fallback: DefaultRAGReranker | None = None,
+    ):
+        self.model_name = model_name
+        self.min_score_threshold = min_score_threshold
+        self.fallback = fallback or DefaultRAGReranker()
+        self._model: Any = None
+        self._model_load_attempted = False
+
+    def _get_model(self) -> Any:
+        if self._model_load_attempted:
+            return self._model
+        self._model_load_attempted = True
+        try:
+            from sentence_transformers import CrossEncoder
+
+            self._model = CrossEncoder(self.model_name)
+        except Exception:  # noqa: BLE001
+            self._model = None
+        return self._model
+
+    @staticmethod
+    def _sigmoid(x: float) -> float:
+        return 1.0 / (1.0 + math.exp(-max(-50.0, min(50.0, x))))
+
+    def rerank(
+        self,
+        query: str,
+        candidates: list[HybridCandidateChunk],
+        user_department_id: UUID | None = None,
+        user_project_id: UUID | None = None,
+        top_k: int = 5,
+    ) -> list[RerankedChunk]:
+        if not candidates:
+            return []
+
+        model = self._get_model()
+        if model is None:
+            return self.fallback.rerank(
+                query=query,
+                candidates=candidates,
+                user_department_id=user_department_id,
+                user_project_id=user_project_id,
+                top_k=top_k,
+            )
+
+        pairs = [(query, cand.content) for cand in candidates]
+        raw_scores = model.predict(pairs)
+
+        reranked: list[RerankedChunk] = []
+        for cand, raw in zip(candidates, raw_scores, strict=False):
+            prob = round(self._sigmoid(float(raw)), 4)
+            if prob < self.min_score_threshold:
+                continue
+            reranked.append(
+                RerankedChunk(
+                    candidate=cand,
+                    semantic_score=prob,
+                    freshness_score=1.0,
+                    scope_score=1.0,
+                    final_score=prob,
+                )
+            )
+
+        # Ensure at least top candidate is kept if all scores fell below threshold
+        if not reranked and candidates:
+            best_idx = max(range(len(raw_scores)), key=lambda i: float(raw_scores[i]))
+            prob = round(self._sigmoid(float(raw_scores[best_idx])), 4)
+            reranked.append(
+                RerankedChunk(
+                    candidate=candidates[best_idx],
+                    semantic_score=prob,
+                    freshness_score=1.0,
+                    scope_score=1.0,
+                    final_score=prob,
+                )
+            )
+
+        reranked.sort(key=lambda r: r.final_score, reverse=True)
+        return reranked[:top_k]
+
+
 # ==============================================================================
 # 4. Context Builder & Token Budgeting (ADR-037)
 # ==============================================================================

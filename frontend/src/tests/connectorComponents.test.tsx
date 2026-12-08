@@ -57,7 +57,7 @@ describe('Phase 3.1 Connector UI Components', () => {
     );
 
     expect(screen.getByText('Enterprise Integrations')).toBeInTheDocument();
-    expect(screen.getByText('Phase 3.1')).toBeInTheDocument();
+    expect(screen.getByText('Connectors')).toBeInTheDocument();
     expect(screen.getByText('1,250')).toBeInTheDocument();
 
     const addBtn = screen.getByText('Connect Platform');

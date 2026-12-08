@@ -31,7 +31,7 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-border bg-card/95 backdrop-blur-md shadow-2xl transition-transform duration-300"
+      className="w-full md:w-[420px] lg:w-[480px] shrink-0 flex flex-col border-l border-border bg-card/95 backdrop-blur-md shadow-xl transition-all duration-300 h-full overflow-hidden"
       data-testid="citation-drawer"
     >
       {/* Header */}
@@ -112,7 +112,33 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
               className="rounded-xl border border-border/80 bg-background/70 p-4 text-xs font-normal leading-relaxed text-foreground/90 whitespace-pre-wrap select-text shadow-inner"
               data-testid="citation-full-content"
             >
-              {citation.full_content}
+              {(() => {
+                const full = citation.full_content || '';
+                const highlight = (citation as RAGCitationDetail & { highlighted_excerpt?: string }).highlighted_excerpt;
+                if (highlight && full.includes(highlight)) {
+                  const idx = full.indexOf(highlight);
+                  return (
+                    <>
+                      {full.slice(0, idx)}
+                      <mark
+                        className="bg-amber-200/80 dark:bg-amber-500/30 text-foreground px-1 py-0.5 rounded font-medium ring-1 ring-amber-400/50"
+                        data-testid="citation-highlighted-passage"
+                      >
+                        {highlight}
+                      </mark>
+                      {full.slice(idx + highlight.length)}
+                    </>
+                  );
+                }
+                return (
+                  <mark
+                    className="bg-amber-200/60 dark:bg-amber-500/25 text-foreground px-1 py-0.5 rounded"
+                    data-testid="citation-highlighted-passage"
+                  >
+                    {full}
+                  </mark>
+                );
+              })()}
             </div>
           )}
         </div>

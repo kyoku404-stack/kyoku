@@ -22,11 +22,12 @@ from backend.app.services.ai.ingestion import (
     SemanticChunkSpec,
 )
 from backend.app.services.rag.contracts import (
+    BaseRAGReranker,
+    CrossEncoderRAGReranker,
     DefaultHallucinationGuard,
     DefaultQueryPreprocessor,
     DefaultRAGCitationEngine,
     DefaultRAGContextBuilder,
-    DefaultRAGReranker,
     HybridSearchConfig,
     RAGCitation,
     RAGQueryRequestPayload,
@@ -46,7 +47,7 @@ class RAGService:
         self,
         preprocessor: DefaultQueryPreprocessor | None = None,
         hybrid_search: HybridSearchService | None = None,
-        reranker: DefaultRAGReranker | None = None,
+        reranker: BaseRAGReranker | None = None,
         context_builder: DefaultRAGContextBuilder | None = None,
         hallucination_guard: DefaultHallucinationGuard | None = None,
         citation_engine: DefaultRAGCitationEngine | None = None,
@@ -54,7 +55,7 @@ class RAGService:
     ):
         self.preprocessor = preprocessor or DefaultQueryPreprocessor()
         self.hybrid_search = hybrid_search or HybridSearchService()
-        self.reranker = reranker or DefaultRAGReranker()
+        self.reranker = reranker or CrossEncoderRAGReranker()
         self.context_builder = context_builder or DefaultRAGContextBuilder()
         self.hallucination_guard = hallucination_guard or DefaultHallucinationGuard()
         self.citation_engine = citation_engine or DefaultRAGCitationEngine()

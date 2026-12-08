@@ -121,7 +121,7 @@ export const AuditLogsPage: React.FC = () => {
               Security Audit Trail
             </h1>
             <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20">
-              Phase 1.6 RBAC
+              RBAC
             </Badge>
           </div>
           <p className="text-sm text-muted-foreground mt-1">

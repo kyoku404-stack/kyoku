@@ -463,10 +463,10 @@ export const AgentGovernancePage: React.FC = () => {
                       onChange={(e) => setSourceType(e.target.value)}
                       className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white"
                     >
-                      <option value="evaluation">Phase 4.13 Evaluation</option>
-                      <option value="security_policy">Phase 4.15 Security Policy</option>
-                      <option value="approval">Phase 4.12 Approval</option>
-                      <option value="observability">Phase 4.14 Observability</option>
+                      <option value="evaluation">Evaluation</option>
+                      <option value="security_policy">Security Policy</option>
+                      <option value="approval">Approval</option>
+                      <option value="observability">Observability</option>
                     </select>
                     <input
                       type="text"

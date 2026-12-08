@@ -72,9 +72,6 @@ export const EnterpriseIntelligencePage: React.FC = () => {
             <div>
               <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
                 Enterprise Intelligence & Predictive Analytics
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
-                  Phase 2.5
-                </span>
               </h1>
               <p className="text-xs text-slate-400 mt-1">
                 Real-time institutional knowledge health, capacity runways, and AI decision support

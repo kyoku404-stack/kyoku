@@ -70,9 +70,6 @@ export const AssistantPage: React.FC = () => {
             <div>
               <div className="flex items-center space-x-2">
                 <h1 className="text-lg font-bold text-white tracking-tight">Enterprise AI Assistant</h1>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                  Phase 2.3
-                </span>
               </div>
               <p className="text-xs text-slate-400">
                 Agentic task execution, DAG workflows, tool calls & human-in-the-loop governance

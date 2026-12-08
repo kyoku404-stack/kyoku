@@ -208,9 +208,32 @@ export const ChatThread: React.FC<ChatThreadProps> = ({
                     </div>
                   )}
 
-                  {/* Message Content */}
+                  {/* Message Content with Verifiable In-Text Citation Badges */}
                   <div className="whitespace-pre-wrap leading-relaxed select-text text-sm">
-                    {msg.content}
+                    {!isUser && citations.length > 0
+                      ? msg.content.split(/(\[\d+\])/g).map((part, pIdx) => {
+                          const match = /^\[(\d+)\]$/.exec(part);
+                          if (match) {
+                            const citeIdx = Number(match[1]) - 1;
+                            const cite = citations[citeIdx];
+                            if (cite) {
+                              return (
+                                <button
+                                  key={`${pIdx}-${citeIdx}`}
+                                  type="button"
+                                  onClick={() => onSelectCitation(cite)}
+                                  title={`${cite.document_title}${cite.page_number ? ` (p.${cite.page_number})` : ''}`}
+                                  data-testid={`inline-citation-badge-${citeIdx}`}
+                                  className="inline-flex items-center justify-center mx-0.5 px-1.5 py-0.2 rounded-md bg-primary/15 text-primary hover:bg-primary hover:text-primary-foreground font-mono text-[11px] font-bold align-baseline transition-colors cursor-pointer"
+                                >
+                                  [{match[1]}]
+                                </button>
+                              );
+                            }
+                          }
+                          return <React.Fragment key={pIdx}>{part}</React.Fragment>;
+                        })
+                      : msg.content}
                   </div>
 
                   {/* Grounded Citation Chips */}

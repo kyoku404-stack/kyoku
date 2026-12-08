@@ -78,6 +78,7 @@ class EmbeddingModelProvider(str, Enum):
 class OCRProcessingEngine(str, Enum):
     """Optical character recognition execution engine."""
 
+    EASY_OCR = "EASY_OCR"
     PADDLE_OCR = "PADDLE_OCR"
     TESSERACT = "TESSERACT"
     CLOUD_VISION = "CLOUD_VISION"

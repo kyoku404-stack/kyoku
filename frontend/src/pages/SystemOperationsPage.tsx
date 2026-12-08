@@ -75,11 +75,8 @@ export const SystemOperationsPage: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-2xl font-bold text-white tracking-tight">System Operations</h1>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                  Phase 3.6
-                </span>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-800 text-slate-400">
-                  v{version?.version ?? '3.6.0'} ({version?.git_commit ?? '599b185'})
+                  v{version?.version ?? '1.0.0'} ({version?.git_commit ?? '599b185'})
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-1">

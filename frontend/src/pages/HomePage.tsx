@@ -21,7 +21,7 @@ export const HomePage: React.FC = () => {
       <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-card/80 to-muted/20 p-8 sm:p-12 shadow-sm">
         <div className="relative z-10 max-w-3xl space-y-6">
           <Badge variant="processing" className="px-3 py-1">
-            Phase 1.1 Development Baseline
+            Enterprise Knowledge Platform
           </Badge>
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground">
             Knowledge Extraction & Enterprise Platform
@@ -119,7 +119,7 @@ export const HomePage: React.FC = () => {
               <CheckCircle2 className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="font-semibold text-foreground">Phase 1.1 Initialization Complete</h3>
+              <h3 className="font-semibold text-foreground">Platform Services Online</h3>
               <p className="text-sm text-muted-foreground">
                 FastAPI Backend (Port 8000) &bull; React Vite Frontend (Port 3000) &bull; PostgreSQL 16
               </p>

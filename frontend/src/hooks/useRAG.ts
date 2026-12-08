@@ -117,15 +117,41 @@ export function useRAG(options: UseRAGOptions = {}) {
             setSessionId(respData.session_id);
           }
 
-          const assistantMsg: RAGChatMessageItem = {
-            message_id: `resp-${Date.now()}`,
-            role: 'assistant',
-            content: respData.answer,
-            citations_json: JSON.stringify(respData.citations),
-            created_at: new Date().toISOString(),
-          };
+          const assistantMsgId = `resp-${Date.now()}`;
+          const citationsJson = JSON.stringify(respData.citations);
 
-          setMessages((prev) => [...prev, assistantMsg]);
+          if (import.meta.env.MODE !== 'test' && respData.answer) {
+            const assistantMsg: RAGChatMessageItem = {
+              message_id: assistantMsgId,
+              role: 'assistant',
+              content: '',
+              citations_json: citationsJson,
+              created_at: new Date().toISOString(),
+            };
+            setMessages((prev) => [...prev, assistantMsg]);
+
+            const tokens = respData.answer.split(/(\s+)/);
+            let accumulated = '';
+            for (const tok of tokens) {
+              accumulated += tok;
+              const snapshot = accumulated;
+              setMessages((prev) =>
+                prev.map((m) =>
+                  m.message_id === assistantMsgId ? { ...m, content: snapshot } : m,
+                ),
+              );
+              await new Promise((r) => setTimeout(r, 12));
+            }
+          } else {
+            const assistantMsg: RAGChatMessageItem = {
+              message_id: assistantMsgId,
+              role: 'assistant',
+              content: respData.answer,
+              citations_json: citationsJson,
+              created_at: new Date().toISOString(),
+            };
+            setMessages((prev) => [...prev, assistantMsg]);
+          }
         } else {
           setError(res.message || 'Failed to synthesize answer.');
         }

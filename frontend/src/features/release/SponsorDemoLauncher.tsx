@@ -35,7 +35,7 @@ export const SponsorDemoLauncher: React.FC = () => {
   const demoPillars: DemoPillar[] = [
     {
       title: 'Multi-Tenant RAG & Semantic Search',
-      category: 'Phase 2.2 / Phase 3.1',
+      category: 'RAG & Search',
       description: 'Hybrid BM25 + dense embedding vector search with organization-level security boundaries and pgvector indexing.',
       route: PATHS.DOCUMENTS,
       icon: <Layers className="w-5 h-5 text-indigo-500" />,
@@ -43,7 +43,7 @@ export const SponsorDemoLauncher: React.FC = () => {
     },
     {
       title: 'Enterprise AI Assistant & Citations',
-      category: 'Phase 2.3 / Phase 2.4',
+      category: 'AI Assistant',
       description: 'Multi-turn context-aware assistant with streaming tokens, citation attribution cards, and conversation branching.',
       route: PATHS.ASSISTANT,
       icon: <Bot className="w-5 h-5 text-purple-500" />,
@@ -51,7 +51,7 @@ export const SponsorDemoLauncher: React.FC = () => {
     },
     {
       title: 'Interactive Knowledge Graph Explorer',
-      category: 'Phase 2.5',
+      category: 'Knowledge Graph',
       description: 'Force-directed graph visualization revealing enterprise entity relationships, document co-occurrences, and graph RAG paths.',
       route: PATHS.KNOWLEDGE_GRAPH,
       icon: <Network className="w-5 h-5 text-teal-500" />,
@@ -59,7 +59,7 @@ export const SponsorDemoLauncher: React.FC = () => {
     },
     {
       title: 'Real-Time Multi-User Collaboration',
-      category: 'Phase 3.2',
+      category: 'Collaboration',
       description: 'Live presence tracking, multi-user document comments, threaded discussions, and collaborative versioning.',
       route: PATHS.COLLABORATION,
       icon: <Share2 className="w-5 h-5 text-amber-500" />,
@@ -67,7 +67,7 @@ export const SponsorDemoLauncher: React.FC = () => {
     },
     {
       title: 'Sandboxed Plugin & Tool Marketplace',
-      category: 'Phase 3.5',
+      category: 'Plugin SDK',
       description: 'Extensible plugin architecture with capability grants, AST safety isolation, and community catalog management.',
       route: PATHS.PLUGINS,
       icon: <Puzzle className="w-5 h-5 text-rose-500" />,
@@ -75,7 +75,7 @@ export const SponsorDemoLauncher: React.FC = () => {
     },
     {
       title: 'Observability & High-Availability Operations',
-      category: 'Phase 3.6',
+      category: 'Operations',
       description: 'Real-time Prometheus telemetry, live log stream, multi-tier cache administration, and automated disaster recovery.',
       route: PATHS.SYSTEM,
       icon: <Activity className="w-5 h-5 text-emerald-500" />,

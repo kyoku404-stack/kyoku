@@ -60,7 +60,7 @@ describe('Phase 1.10 — Frontend Production Readiness & Deployment Verification
       expect(
         screen.getByText(/Frontend Production Deployment & Ingress Topology/i)
       ).toBeInTheDocument();
-      expect(screen.getByText(/PHASE 1.10 READY/i)).toBeInTheDocument();
+      expect(screen.getByText(/PRODUCTION READY/i)).toBeInTheDocument();
       expect(screen.getByText(/Reverse Proxy Ingress/i)).toBeInTheDocument();
       expect(screen.getByText(/Bundle Splitting & Caching/i)).toBeInTheDocument();
       expect(screen.getByText(/Defense-in-Depth Headers/i)).toBeInTheDocument();

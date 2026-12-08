@@ -19,7 +19,6 @@ import {
   ImpactAnalysisWidget,
   ExpertiseDirectory,
 } from '@/features/graph';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   Network,
@@ -74,9 +73,6 @@ export const KnowledgeGraphPage: React.FC = () => {
             <h1 className="text-2xl font-bold tracking-tight text-foreground">
               Knowledge Graph & Enterprise Intelligence
             </h1>
-            <Badge variant="secondary" className="text-xs font-semibold px-2 py-0.5 bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20">
-              Phase 2.4
-            </Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-1">
             Constructed semantic relational network mapping organizational hierarchies, operational initiatives, document triples, and subject-matter expertise.

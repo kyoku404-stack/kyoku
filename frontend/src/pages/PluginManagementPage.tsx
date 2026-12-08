@@ -69,9 +69,6 @@ export const PluginManagementPage: React.FC = () => {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-bold text-white tracking-tight">Plugin SDK & Ecosystem</h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                Phase 3.5
-              </span>
             </div>
             <p className="text-sm text-slate-400">
               Manage extensions, sandboxed LLM connectors, ERP adapters, and bidirectional runtime hooks.

@@ -98,7 +98,7 @@ export const ObservabilityPage: React.FC = () => {
                   System Observability & Monitoring
                 </h1>
                 <Badge variant="success" className="font-mono text-[10px] py-0.5 px-2">
-                  Phase 1.10 Ready
+                  System Ready
                 </Badge>
               </div>
               <p className="text-sm text-muted-foreground mt-0.5">

@@ -18,7 +18,6 @@ import {
   StartIngestionModal,
 } from '@/features/ingestion';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   Cpu,
@@ -84,9 +83,6 @@ export const IngestionPage: React.FC = () => {
                 <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
                   AI Knowledge Ingestion Pipeline
                 </h1>
-                <Badge variant="default" className="font-mono text-[10px] py-0.5 px-2 bg-primary/20 text-primary border-primary/30">
-                  Phase 2.1
-                </Badge>
               </div>
               <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
                 Real-time monitoring and orchestration for multimodal document parsing, OCR, semantic chunking, and vector indexing.

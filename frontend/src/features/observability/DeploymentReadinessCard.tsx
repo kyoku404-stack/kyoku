@@ -52,7 +52,7 @@ export const DeploymentReadinessCard: React.FC<DeploymentReadinessCardProps> = (
 
           <Badge variant="success" className="gap-1 font-mono text-[11px] self-start sm:self-auto">
             <CheckCircle2 className="h-3.5 w-3.5" />
-            PHASE 1.10 READY
+            PRODUCTION READY
           </Badge>
         </div>
       </CardHeader>

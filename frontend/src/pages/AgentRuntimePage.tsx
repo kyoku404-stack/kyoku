@@ -74,9 +74,6 @@ export const AgentRuntimePage: React.FC = () => {
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
                 Agent Runtime &amp; Execution Engine
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
-                Phase 4.2
-              </span>
             </div>
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
               Durable agent execution lifecycle, bounded retries, cooperative cancellation, and LangGraph checkpointing.

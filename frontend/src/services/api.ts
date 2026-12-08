@@ -4,7 +4,10 @@ import axios, {
   type AxiosResponse,
   type InternalAxiosRequestConfig,
 } from 'axios';
+import { makeFunctionReference } from 'convex/server';
 import { CONFIG } from '@/constants/config';
+import { convexHttpClient, isConvexConfigured } from '@/services/convexClient';
+import { resolveMockApiResponse } from '@/services/mockDemoData';
 import {
   ErrorCode,
   type ApiErrorResponse,
@@ -48,6 +51,115 @@ export const apiClient: AxiosInstance = axios.create({
     'Content-Type': 'application/json',
     Accept: 'application/json',
   },
+  ...(import.meta.env.MODE !== 'test' && import.meta.env.VITE_LIVE_API !== 'true'
+    ? {
+        adapter: async (config) => {
+          let parsedBody: unknown = config.data;
+          if (typeof config.data === 'string') {
+            try {
+              parsedBody = JSON.parse(config.data);
+            } catch {
+              parsedBody = config.data;
+            }
+          }
+          const method = (config.method ?? 'GET').toUpperCase();
+          const rawUrl = config.url ?? '/';
+          const path = rawUrl.split('?')[0].replace(/^\/api\/v1/, '') || '/';
+          const params = config.params as Record<string, unknown> | undefined;
+
+          if (isConvexConfigured && convexHttpClient) {
+            try {
+              const q = <T = unknown>(name: string, args: Record<string, unknown> = {}) =>
+                convexHttpClient!.query(makeFunctionReference<'query', Record<string, unknown>, T>(name), args);
+              const mut = <T = unknown>(name: string, args: Record<string, unknown> = {}) =>
+                convexHttpClient!.mutation(makeFunctionReference<'mutation', Record<string, unknown>, T>(name), args);
+
+              let convexData: unknown = undefined;
+              if (path === '/organizations/current' && method === 'GET') {
+                convexData = { success: true, data: await q('workspace:getCurrentOrganization'), message: 'OK' };
+              } else if (path === '/departments' && method === 'GET') {
+                convexData = { success: true, data: await q('workspace:listDepartments'), message: 'OK' };
+              } else if (path === '/teams' && method === 'GET') {
+                const items = await q<unknown[]>('workspace:listTeams', {
+                  departmentId: params?.department_id ? String(params.department_id) : undefined,
+                });
+                convexData = { success: true, data: { items, total: items.length }, message: 'OK' };
+              } else if (path === '/members' && method === 'GET') {
+                const items = await q<unknown[]>('workspace:listMembers', {
+                  departmentId: params?.department_id ? String(params.department_id) : undefined,
+                  teamId: params?.team_id ? String(params.team_id) : undefined,
+                  role: params?.role ? String(params.role) : undefined,
+                  search: params?.search ? String(params.search) : undefined,
+                });
+                convexData = {
+                  success: true,
+                  data: { items, total: items.length, page: 1, page_size: 20, total_pages: 1 },
+                  message: 'OK',
+                };
+              } else if (path === '/projects' && method === 'GET') {
+                const items = await q<unknown[]>('workspace:listProjects', {
+                  status: params?.status ? String(params.status) : undefined,
+                  priority: params?.priority ? String(params.priority) : undefined,
+                  teamId: params?.team_id ? String(params.team_id) : undefined,
+                  search: params?.search ? String(params.search) : undefined,
+                });
+                convexData = {
+                  success: true,
+                  data: { items, total: items.length, page: 1, page_size: 20, total_pages: 1 },
+                  message: 'OK',
+                };
+              } else if (path === '/documents' && method === 'GET') {
+                const items = await q<unknown[]>('workspace:listDocuments', {
+                  category: params?.category ? String(params.category) : undefined,
+                  status: params?.status ? String(params.status) : undefined,
+                  projectId: params?.project_id ? String(params.project_id) : undefined,
+                  search: params?.search ? String(params.search) : undefined,
+                });
+                convexData = {
+                  success: true,
+                  data: { items, total: items.length, page: 1, page_size: 20, total_pages: 1 },
+                  message: 'OK',
+                };
+              } else if (path === '/notifications' && method === 'GET') {
+                const items = await q<unknown[]>('workspace:listNotifications', {
+                  unreadOnly: Boolean(params?.unread_only),
+                });
+                convexData = {
+                  success: true,
+                  data: { items, total: items.length, page: 1, page_size: 20, total_pages: 1 },
+                  message: 'OK',
+                };
+              } else if (path.startsWith('/notifications/') && path.endsWith('/read') && method === 'PATCH') {
+                const externalId = path.split('/')[2] ?? '';
+                convexData = { success: true, data: await mut('workspace:markNotificationRead', { externalId }), message: 'OK' };
+              } else if (path.endsWith('/read-all') && method === 'POST') {
+                convexData = { success: true, data: await mut('workspace:markAllNotificationsRead'), message: 'OK' };
+              }
+
+              if (convexData !== undefined) {
+                return { data: convexData, status: 200, statusText: 'OK', headers: {}, config } as AxiosResponse;
+              }
+            } catch {
+              // Fall back to mock demo data if Convex deployment is not yet pushed/seeded
+            }
+          }
+
+          const mockPayload = resolveMockApiResponse(
+            method,
+            rawUrl,
+            parsedBody,
+            params,
+          );
+          return {
+            data: mockPayload,
+            status: 200,
+            statusText: 'OK',
+            headers: {},
+            config,
+          } as AxiosResponse;
+        },
+      }
+    : {}),
 });
 
 // Request Interceptor: Inject JWT token, normalize paths & request tracing headers

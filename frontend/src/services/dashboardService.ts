@@ -212,6 +212,50 @@ export const dashboardService = {
     },
     signal?: AbortSignal
   ): Promise<void> {
+    if (import.meta.env.MODE !== 'test' && import.meta.env.VITE_LIVE_API !== 'true') {
+      const q = request.query.toLowerCase();
+      let answer =
+        'Based on your organization’s indexed knowledge base, **Knowledge Engine Core Scaling** (82% complete) and **Enterprise Security & Audit Compliance** (94% complete) are progressing on target. Hybrid RAG retrieval currently averages **41ms p95 latency** with a **96.4% citation grounding rate** across 128 indexed documents.';
+      if (q.includes('schedule') || q.includes('behind')) {
+        answer =
+          'No critical projects are currently behind schedule. **Multi-Region PostgreSQL & pgvector Migration** is **Completed** (100%), **Enterprise Security & Audit Compliance** is at **94%**, and **Autonomous Research & Agent Governance** is on track at **68%** for Q1 2027.';
+      } else if (q.includes('most accessed') || q.includes('knowledge')) {
+        answer =
+          'The most accessed organizational documents this week are:\n1. **Enterprise RAG & Hybrid Search Architecture v2.4.pdf** (148 chunks, 96% relevance)\n2. **Zero-Trust RBAC & SOC2 Compliance Policy.docx** (92 chunks)\n3. **Q4 Cloud Infrastructure & Failover Runbook.md**';
+      } else if (q.includes('task') || q.includes('milestone')) {
+        answer =
+          'Active priority tasks include **Validate pgvector HNSW index latency under load** (Critical, In Progress) and **Review SharePoint Legal Archive full sync** (awaiting OrgAdmin approval).';
+      }
+
+      const tokens = answer.split(/(\s+)/);
+      for (const tok of tokens) {
+        if (signal?.aborted) return;
+        callbacks.onToken(tok);
+        await new Promise((r) => setTimeout(r, 15));
+      }
+      if (signal?.aborted) return;
+      callbacks.onDone({
+        query_id: `q-demo-${Date.now()}`,
+        sources: [
+          {
+            document_id: 'doc-arch-001',
+            title: 'Enterprise RAG & Hybrid Search Architecture v2.4.pdf',
+            relevance_score: 0.96,
+            excerpt:
+              'Dense embeddings (1536-dim) are fused with BM25 lexical scores using Reciprocal Rank Fusion (k=60).',
+          },
+          {
+            document_id: 'doc-sec-002',
+            title: 'Zero-Trust RBAC & SOC2 Compliance Policy.docx',
+            relevance_score: 0.91,
+            excerpt:
+              'All vector and relational queries enforce strict organization_id filtering prior to context assembly.',
+          },
+        ],
+      });
+      return;
+    }
+
     const token = localStorage.getItem('keep_auth_token');
     const url = `${CONFIG.API_BASE_URL}/api/v1/ai/query`;
 

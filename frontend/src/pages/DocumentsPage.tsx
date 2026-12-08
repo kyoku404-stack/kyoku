@@ -72,7 +72,7 @@ export const DocumentsPage: React.FC = () => {
         {[
           { icon: Layers, label: 'Multi-format support', sub: 'PDF, DOCX, PPTX, XLSX, TXT, MD, images' },
           { icon: Shield, label: 'Secure storage', sub: 'SHA-256 checksums · Org-isolated' },
-          { icon: Zap, label: 'AI-ready pipeline', sub: 'Auto-queued for ingestion in Phase 2' },
+          { icon: Zap, label: 'AI-ready pipeline', sub: 'Auto-queued for semantic ingestion' },
         ].map(({ icon: Icon, label, sub }) => (
           <div key={label} className="flex items-center gap-2 rounded-full border border-border bg-muted/30 px-3 py-1.5">
             <Icon className="h-3.5 w-3.5 text-primary" />

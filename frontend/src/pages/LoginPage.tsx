@@ -31,7 +31,7 @@ export const LoginPage: React.FC = () => {
           is_active: true,
           created_at: new Date().toISOString(),
         },
-        'mock_jwt_access_token_phase_1_1'
+        'mock_jwt_access_token_demo'
       );
       setLoading(false);
       navigate(ROUTES.HOME);
@@ -99,7 +99,7 @@ export const LoginPage: React.FC = () => {
 
           <div className="flex items-center justify-center space-x-1 text-xs text-muted-foreground">
             <KeyRound className="h-3.5 w-3.5" />
-            <span>Full SSO & OAuth integration scheduled for Phase 1.4</span>
+            <span>Enterprise SSO &amp; RBAC Role Simulation Enabled</span>
           </div>
         </CardFooter>
       </form>

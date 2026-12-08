@@ -81,7 +81,7 @@ export const AIAssistantWidget: React.FC = () => {
                   AI Knowledge Assistant
                 </CardTitle>
                 <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-primary/30 text-primary bg-primary/5">
-                  Phase 1.7 Shell
+                  AI Assistant
                 </Badge>
               </div>
               <CardDescription className="text-xs text-muted-foreground">

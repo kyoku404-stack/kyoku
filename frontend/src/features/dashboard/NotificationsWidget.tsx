@@ -122,7 +122,7 @@ export const NotificationsWidget: React.FC = () => {
         </div>
       </CardHeader>
 
-      <CardContent className="flex-1 p-0 overflow-y-auto max-h-[360px]">
+      <CardContent className="flex-1 p-0 overflow-y-auto max-h-[320px]">
         {isLoading ? (
           <div className="p-4 space-y-3">
             {[1, 2, 3, 4].map((i) => (

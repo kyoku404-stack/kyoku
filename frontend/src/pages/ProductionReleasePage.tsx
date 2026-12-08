@@ -61,7 +61,7 @@ export const ProductionReleasePage: React.FC = () => {
                   Production Release & Quality Assurance
                 </h1>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300">
-                  Phase 3.7 (v1.0.0)
+                  v1.0.0
                 </span>
               </div>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">

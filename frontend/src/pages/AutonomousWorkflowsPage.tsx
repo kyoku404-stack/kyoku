@@ -43,7 +43,7 @@ export const AutonomousWorkflowsPage: React.FC = () => {
           <div className="mb-1.5 flex items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-semibold text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300">
               <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
-              Phase 4.9
+              Autonomous
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />

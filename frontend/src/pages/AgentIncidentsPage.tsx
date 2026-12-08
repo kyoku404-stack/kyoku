@@ -163,9 +163,9 @@ export const AgentIncidentsPage: React.FC = () => {
               onChange={(e) => setSource(e.target.value)}
               className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
             >
-              <option value="observability">Phase 4.14 Observability</option>
-              <option value="security">Phase 4.15 Security</option>
-              <option value="evaluation">Phase 4.13 Evaluation</option>
+              <option value="observability">Observability</option>
+              <option value="security">Security</option>
+              <option value="evaluation">Evaluation</option>
             </select>
             <input
               type="text"

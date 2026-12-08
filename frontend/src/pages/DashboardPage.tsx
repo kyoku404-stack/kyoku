@@ -70,7 +70,7 @@ const MOCK_MEETINGS: Meeting[] = [
     organization_id: 'org-enterprise-01',
     project_id: 'proj-1111-2222-3333',
     organizer_id: 'user-001',
-    title: 'Phase 1.3 Database Architecture Review',
+    title: 'Database Architecture & Vector Indexing Review',
     scheduled_start: '2026-10-08T14:00:00Z',
     scheduled_end: '2026-10-08T15:00:00Z',
     recording_url: 'https://storage.enterprise.com/recordings/meet-1.mp4',
@@ -259,38 +259,28 @@ export const DashboardPageContent: React.FC = () => {
           {/* Chapter 8: KPI Cards */}
           <KPICardGrid />
 
-          {/* Chapter 4 & 21: Enterprise Main Workspace Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Left & Center Columns (Span 2) */}
-            <div className="lg:col-span-2 space-y-6">
-              {/* Active Projects Widget */}
-              <ProjectsWidget />
+          {/* Enterprise Main Workspace Bento Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            {/* Active Projects & AI Knowledge Assistant */}
+            <ProjectsWidget />
+            <AIAssistantWidget />
 
-              {/* Recent Documents Widget */}
-              <DocumentsWidget />
+            {/* Recent Documents & Notifications */}
+            <DocumentsWidget />
+            <NotificationsWidget />
 
-              {/* Recent Activity Feed */}
+            {/* Recent Activity & Organizational Analytics */}
+            <div className={canViewAnalytics ? '' : 'lg:col-span-2'}>
               <ActivityFeedWidget />
-
-              {/* Analytics Widget (OrgAdmin / SuperAdmin) */}
-              <PermissionGate
-                permission="analytics.view"
-                fallback={
-                  canViewAnalytics ? <AnalyticsWidget /> : null
-                }
-              >
-                <AnalyticsWidget />
-              </PermissionGate>
             </div>
-
-            {/* Right Column / Assistant & Notification Lane (Span 1) */}
-            <div className="space-y-6">
-              {/* Chapter 12: Lightweight AI Assistant Widget */}
-              <AIAssistantWidget />
-
-              {/* Chapter 13: Notifications Center Widget */}
-              <NotificationsWidget />
-            </div>
+            <PermissionGate
+              permission="analytics.view"
+              fallback={
+                canViewAnalytics ? <AnalyticsWidget /> : null
+              }
+            >
+              <AnalyticsWidget />
+            </PermissionGate>
           </div>
         </div>
       )}

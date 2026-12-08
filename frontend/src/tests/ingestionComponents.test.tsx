@@ -418,7 +418,7 @@ describe('Phase 2.1 AI Knowledge Ingestion UI Components', () => {
       expect(
         screen.getByRole('heading', { name: /AI Knowledge Ingestion Pipeline/i })
       ).toBeInTheDocument();
-      expect(screen.getByText('Phase 2.1')).toBeInTheDocument();
+      expect(screen.getByText('AI Knowledge Ingestion Pipeline')).toBeInTheDocument();
       expect(
         screen.getByText(/Enterprise Ingestion Engine \(ADR-032 \/ ADR-033 \/ ADR-034\)/i)
       ).toBeInTheDocument();
