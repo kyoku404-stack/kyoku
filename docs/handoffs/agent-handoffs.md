@@ -7814,3 +7814,76 @@ COMPLETED ✓
 - Created `frontend/src/types/agentIncidents.ts`, `frontend/src/services/agentIncidentService.ts`, `frontend/src/hooks/useAgentIncidents.ts`, and `frontend/src/pages/AgentIncidentsPage.tsx`.
 - Wired `/agents/incidents` into `frontend/src/routes/paths.ts`, `frontend/src/routes/index.tsx`, and `frontend/src/components/common/Sidebar.tsx`.
 - Authored Vitest component test `frontend/src/tests/phase4_17_incidents.test.tsx` (passed) and Playwright Chromium E2E test `frontend/e2e/incidents.spec.ts` (`1 passed` in headless Chromium).
+
+---
+
+### Handoff Entry — Phase 4.18 Member 1: Version Registry, Artifact Digests & Compatibility
+
+- **Date:** 2026-12-08
+- **Author:** Member 1 (Version Registry & Artifact Metadata Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.18-agent-deployment-versioning-release`
+- **Status:** COMPLETED — Ready for Member 2 (Validation Pipeline, ORM & Migration)
+
+#### Summary of Deliverables
+- Authored architecture spec `docs/Architecture/phase-4.18-agent-deployment-versioning-release.md`, ADRs (`ADR-119`..`ADR-121`), API contract (`Section 37`), and DB schema (`Section 3.41`).
+- Extended `backend/app/agents/errors.py` with Phase 4.18 error codes and exception classes.
+- Implemented `backend/app/agents/releases/` (`contracts.py`, `artifact_digest.py`, `manifest.py`, `compatibility.py`, `registry.py`) and compatibility alias `backend/app/releases/__init__.py`.
+- Authored unit tests `tests/unit/test_phase4_18_release_registry.py` (3/3 passed).
+
+---
+
+### Handoff Entry — Phase 4.18 Member 2: Validation Pipeline, ORM Models & Migration
+
+- **Date:** 2026-12-08
+- **Author:** Member 2 (Release Validation & Persistence Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.18-agent-deployment-versioning-release`
+- **Status:** COMPLETED — Ready for Member 3 (Deployment Controller & Rollback)
+
+#### Summary of Deliverables
+- Created 10 SQLAlchemy ORM models in `backend/app/models/agent_releases.py` and exported in `backend/app/models/__init__.py`.
+- Created Alembic migration `backend/migrations/versions/8a9b0c1d2e3f_phase_4_18_agent_releases.py` and updated `tests/integration/test_db_migrations.py`.
+- Implemented `backend/app/agents/release_validation/` (`results.py`, `evaluation_adapter.py`, `security_adapter.py`, `gates.py`, `pipeline.py`) and compatibility alias `backend/app/release_validation/__init__.py`.
+- Implemented `SqlAlchemyReleaseRepository` in `backend/app/agents/releases/repository.py`.
+- Verified `tests/unit/test_phase4_18_release_registry.py`, `tests/unit/test_phase4_18_validation_pipeline.py`, and `tests/integration/test_db_migrations.py` (9/9 passed).
+
+---
+
+### Handoff Entry — Phase 4.18 Member 3: Deployment Controller, Rollout, Pinning & Rollback
+
+- **Date:** 2026-12-08
+- **Author:** Member 3 (Deployment Controller Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.18-agent-deployment-versioning-release`
+- **Status:** COMPLETED — Ready for Member 4 (Release/Deployment APIs & QA)
+
+#### Summary of Deliverables
+- Implemented `backend/app/agents/deployments/` (`models.py`, `rollout.py`, `routing.py`, `health_checks.py`, `rollback.py`, `repository.py`, `service.py`) and compatibility alias `backend/app/deployments/__init__.py`.
+- Verified optimistic revision locking, canary routing (`5% → 25% → 50% → 100%`), health regression thresholds, execution version pinning, and compatibility-checked rollback.
+- Verified `tests/unit/test_phase4_18_release_registry.py`, `tests/unit/test_phase4_18_validation_pipeline.py`, and `tests/unit/test_phase4_18_deployments.py` (8/8 passed).
+
+---
+
+### Handoff Entry — Phase 4.18 Member 4: Release/Deployment APIs, Demo Scenario & Backend QA
+
+- **Date:** 2026-12-08
+- **Author:** Member 4 (Release Integration, API & QA Lead)
+- **Branch:** `agent/ai-lead/feature/phase-4.18-agent-deployment-versioning-release`
+- **Status:** COMPLETED — Ready for Stage 5 (`UI_MODE = YES`)
+
+#### Summary of Deliverables
+- Mounted all Phase 4.18 REST endpoints in `backend/app/api/v1/releases.py` (`/api/v1/*` in `backend/app/api/v1/router.py` and `/api/*` compatibility mount in `backend/app/main.py`).
+- Authored integration & QA suite `tests/integration/test_phase4_18_releases_api.py` covering all 10 Acceptance Checklist items and the 9-step Research Agent release lifecycle demo.
+- Verified `ruff check backend/ tests/` (0 errors), `tests/unit/` (696 passed), and `test_db_migrations.py` + `test_phase4_15`..`test_phase4_18` integration suites (9 passed).
+
+---
+
+### Handoff Entry — Phase 4.18 Stage 5: Releases & Deployments Frontend UI
+
+- **Date:** 2026-12-08
+- **Author:** Frontend UI Lead (`UI_MODE = YES`)
+- **Branch:** `agent/ai-lead/feature/phase-4.18-agent-deployment-versioning-release`
+- **Status:** COMPLETED — All 5 Stages Verified & Ready for Review
+
+#### Summary of Deliverables
+- Created `frontend/src/types/agentReleases.ts`, `frontend/src/services/agentReleaseService.ts`, `frontend/src/hooks/useAgentReleases.ts`, and `frontend/src/pages/AgentReleasesPage.tsx`.
+- Wired `/agents/releases` into `frontend/src/routes/paths.ts`, `frontend/src/routes/index.tsx`, and `frontend/src/components/common/Sidebar.tsx`.
+- Authored Vitest component test `frontend/src/tests/phase4_18_releases.test.tsx` (passed) and Playwright Chromium E2E test `frontend/e2e/releases.spec.ts` (`1 passed` in headless Chromium).

@@ -91,6 +91,11 @@ const AgentIncidentsPage = lazy(() =>
     default: m.AgentIncidentsPage,
   }))
 );
+const AgentReleasesPage = lazy(() =>
+  import('@/pages/AgentReleasesPage').then((m) => ({
+    default: m.AgentReleasesPage,
+  }))
+);
 const DashboardPage = lazy(() =>
 
   import('@/pages/DashboardPage').then((m) => ({ default: m.DashboardPage }))
@@ -563,6 +568,14 @@ export const router = createBrowserRouter([
         element: (
           <SuspenseWrapper>
             <AgentIncidentsPage />
+          </SuspenseWrapper>
+        ),
+      },
+      {
+        path: 'agents/releases',
+        element: (
+          <SuspenseWrapper>
+            <AgentReleasesPage />
           </SuspenseWrapper>
         ),
       },

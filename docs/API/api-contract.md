@@ -5789,3 +5789,23 @@ All incident endpoints require JWT authentication, strict tenant scoping, and `A
 - `GET /api/v1/incidents/{incident_id}/actions` — Inspect response actions and attempt outcomes (`agent.view`).
 - `POST /api/v1/incidents/{incident_id}/resolve` — Record verification and resolve an incident (`agent.manage`).
 - `POST /api/v1/incidents/{incident_id}/close` — Close an incident with postmortem root cause and corrective actions (`agent.manage`).
+
+---
+
+## 37. Phase 4.18 — Agent Deployment, Versioning & Release Management Endpoints
+
+All release and deployment endpoints require JWT authentication, strict tenant scoping, and `ApiResponse[T]` envelopes. Mounted under `/api/v1/*` and `/api/*`.
+
+### 37.1 Releases, Validation & Deployments
+- `POST /api/v1/releases` — Register an immutable agent or workflow release (`agent.manage`).
+- `GET /api/v1/releases` — List tenant-accessible releases (`agent.view`).
+- `GET /api/v1/releases/{release_id}` — Inspect immutable release manifest and digests (`agent.view`).
+- `POST /api/v1/releases/{release_id}/validate` — Run release validation gates (`agent.manage`).
+- `GET /api/v1/releases/{release_id}/validation` — Retrieve individual gate results (`agent.view`).
+- `POST /api/v1/deployments` — Create an environment deployment (`agent.manage`).
+- `GET /api/v1/deployments/{deployment_id}` — Inspect deployment state, revision, and rollout percentage (`agent.view`).
+- `POST /api/v1/deployments/{deployment_id}/promote` — Promote deployment to next rollout stage or environment (`agent.manage`).
+- `POST /api/v1/deployments/{deployment_id}/pause` — Pause an active canary rollout (`agent.manage`).
+- `POST /api/v1/deployments/{deployment_id}/rollback` — Roll back to a compatible previous release (`agent.manage`).
+- `GET /api/v1/deployments/{deployment_id}/health` — Retrieve release health metrics and regression status (`agent.view`).
+- `GET /api/v1/agents/{agent_id}/releases` — List all immutable versions of a specific agent (`agent.view`).

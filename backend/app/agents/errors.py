@@ -245,6 +245,16 @@ class AgentErrorCode(str, Enum):
     INCIDENT_VERIFICATION_REQUIRED = "INCIDENT_VERIFICATION_REQUIRED"
     INCIDENT_DUPLICATE_SIDE_EFFECT = "INCIDENT_DUPLICATE_SIDE_EFFECT"
 
+    # Phase 4.18 Agent Deployment, Versioning & Release Management error codes
+    RELEASE_NOT_FOUND = "RELEASE_NOT_FOUND"
+    RELEASE_ALREADY_EXISTS = "RELEASE_ALREADY_EXISTS"
+    RELEASE_IMMUTABLE = "RELEASE_IMMUTABLE"
+    RELEASE_VALIDATION_FAILED = "RELEASE_VALIDATION_FAILED"
+    DEPLOYMENT_NOT_FOUND = "DEPLOYMENT_NOT_FOUND"
+    DEPLOYMENT_CONFLICT = "DEPLOYMENT_CONFLICT"
+    DEPLOYMENT_APPROVAL_REQUIRED = "DEPLOYMENT_APPROVAL_REQUIRED"
+    DEPLOYMENT_INCOMPATIBLE = "DEPLOYMENT_INCOMPATIBLE"
+
 
 class AgentErrorDetail(BaseModel):
     """Structured, sanitized error payload embedded in failed AgentResults and messages."""
@@ -2288,4 +2298,97 @@ class IncidentDuplicateSideEffectError(AgentLayerError, ValueError):
             code=AgentErrorCode.INCIDENT_DUPLICATE_SIDE_EFFECT,
             http_status=409,
             details={"target_id": target_id, "side_effect_key": side_effect_key},
+        )
+
+
+# ---------------------------------------------------------------------------
+# Phase 4.18 — Agent Deployment, Versioning & Release Management Exceptions
+# ---------------------------------------------------------------------------
+
+
+class ReleaseNotFoundError(AgentLayerError, KeyError):
+    """Raised when a requested release cannot be found in the tenant."""
+
+    def __init__(self, release_id: str) -> None:
+        super().__init__(
+            f"Release '{release_id}' not found.",
+            code=AgentErrorCode.RELEASE_NOT_FOUND,
+            http_status=404,
+            details={"release_id": release_id},
+        )
+
+
+class ReleaseAlreadyExistsError(AgentLayerError, ValueError):
+    """Raised when attempting to overwrite or re-register an immutable release version."""
+
+    def __init__(self, agent_id: str, version: str) -> None:
+        super().__init__(
+            f"Release '{agent_id}@{version}' is immutable and already exists.",
+            code=AgentErrorCode.RELEASE_ALREADY_EXISTS,
+            http_status=409,
+            details={"agent_id": agent_id, "version": version},
+        )
+
+
+class ReleaseValidationFailedError(AgentLayerError, ValueError):
+    """Raised when promotion is blocked because mandatory release validation gates failed."""
+
+    def __init__(self, release_id: str, failed_checks: list[str] | None = None) -> None:
+        super().__init__(
+            f"Release '{release_id}' failed mandatory validation gates.",
+            code=AgentErrorCode.RELEASE_VALIDATION_FAILED,
+            http_status=422,
+            details={"release_id": release_id, "failed_checks": failed_checks or []},
+        )
+
+
+class DeploymentNotFoundError(AgentLayerError, KeyError):
+    """Raised when a requested deployment cannot be found in the tenant."""
+
+    def __init__(self, deployment_id: str) -> None:
+        super().__init__(
+            f"Deployment '{deployment_id}' not found.",
+            code=AgentErrorCode.DEPLOYMENT_NOT_FOUND,
+            http_status=404,
+            details={"deployment_id": deployment_id},
+        )
+
+
+class DeploymentConflictError(AgentLayerError, ValueError):
+    """Raised when an optimistic concurrency lock detects a concurrent deployment change."""
+
+    def __init__(self, deployment_id: str, expected_rev: int, actual_rev: int) -> None:
+        super().__init__(
+            f"Concurrent modification on deployment '{deployment_id}' (expected rev {expected_rev}, actual {actual_rev}).",
+            code=AgentErrorCode.DEPLOYMENT_CONFLICT,
+            http_status=409,
+            details={
+                "deployment_id": deployment_id,
+                "expected_revision": expected_rev,
+                "actual_revision": actual_rev,
+            },
+        )
+
+
+class DeploymentApprovalRequiredError(AgentLayerError, PermissionError):
+    """Raised when production promotion or rollback requires Phase 4.12 human approval."""
+
+    def __init__(self, deployment_id: str, action: str) -> None:
+        super().__init__(
+            f"Deployment '{deployment_id}' action '{action}' requires Phase 4.12 approval.",
+            code=AgentErrorCode.DEPLOYMENT_APPROVAL_REQUIRED,
+            http_status=403,
+            details={"deployment_id": deployment_id, "action": action},
+        )
+
+
+class DeploymentIncompatibleError(AgentLayerError, ValueError):
+    """Raised when a rollback target release is incompatible with current tools/policies."""
+
+    def __init__(self, release_id: str, reason: str) -> None:
+        super().__init__(
+            f"Release '{release_id}' is incompatible for deployment/rollback: {reason}",
+            code=AgentErrorCode.DEPLOYMENT_INCOMPATIBLE,
+            http_status=422,
+            details={"release_id": release_id, "reason": reason},
         )
